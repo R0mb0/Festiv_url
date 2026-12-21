@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greeting Card</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+  <main id="app" class="app-container">
+    
+    <!-- Schermata di apertura interattiva (Busta / Pacco) -->
+    <section id="intro-stage" class="stage hidden" aria-live="polite">
+      <button id="open-trigger" class="opener-btn" type="button">
+        <span id="opener-icon" class="opener-icon" aria-hidden="true">✉️</span>
+        <span id="opener-to" class="opener-to hidden"></span>
+        <span id="opener-cta" class="opener-cta">Open</span>
+      </button>
+    </section>
+
+    <!-- Biglietto di auguri vero e proprio -->
+    <article id="card-stage" class="card hidden" aria-live="polite">
+      <div id="card-icon" class="card-icon" aria-hidden="true"></div>
+      <p id="card-to" class="card-to hidden"></p>
+      <h1 id="card-title" class="card-title"></h1>
+      <p id="card-message" class="card-message"></p>
+      <p id="card-from" class="card-from hidden"></p>
+    </article>
+
+    <!-- Gestione errori elegante -->
+    <section id="error-stage" class="card hidden" role="alert">
+      <div class="card-icon" aria-hidden="true">🔍</div>
+      <h1 class="card-title">Festival not found</h1>
+      <p id="error-message" class="card-message"></p>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

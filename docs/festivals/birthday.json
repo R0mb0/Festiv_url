@@ -1,0 +1,75 @@
+{
+  "id": "birthday",
+  "icon": "🎂",
+  "defaults": {
+    "intro": "gift",
+    "font": "sans"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 255, 255, 0.9)",
+      "textPrimary": "#2d1b4e",
+      "textSecondary": "#5b4878",
+      "accent": "#e11d74",
+      "cardBorder": "rgba(225, 29, 116, 0.15)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)",
+        "pastel": "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(24, 18, 43, 0.88)",
+      "textPrimary": "#f8f7ff",
+      "textSecondary": "#c4b5fd",
+      "accent": "#f472b6",
+      "cardBorder": "rgba(244, 114, 182, 0.25)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #1a103c 0%, #3b1d5e 50%, #5c246e 100%)",
+        "midnight": "radial-gradient(circle at top, #2e1065 0%, #090617 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Compleanno!",
+      "defaultMessage": "Ti auguro una giornata piena di gioia, sorrisi e momenti indimenticabili.",
+      "toLabel": "A",
+      "fromLabel": "Con affetto,",
+      "forRecipient": "Un pensiero per",
+      "openCta": "Apri gli auguri"
+    },
+    "en": {
+      "title": "Happy Birthday!",
+      "defaultMessage": "Wishing you a day filled with joy, laughter, and unforgettable moments.",
+      "toLabel": "To",
+      "fromLabel": "Warmly,",
+      "forRecipient": "A wish for",
+      "openCta": "Open your wish"
+    },
+    "es": {
+      "title": "¡Feliz Cumpleaños!",
+      "defaultMessage": "Te deseo un día lleno de alegría, risas y momentos inolvidables.",
+      "toLabel": "Para",
+      "fromLabel": "Con cariño,",
+      "forRecipient": "Un deseo para",
+      "openCta": "Abrir felicitación"
+    },
+    "ja": {
+      "title": "お誕生日おめでとう！",
+      "defaultMessage": "笑顔と幸せあふれる素晴らしい一年になりますように。",
+      "toLabel": "宛先:",
+      "fromLabel": "差出人:",
+      "forRecipient": "特別なメッセージ:",
+      "openCta": "メッセージを開く"
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد ميلاد سعيد!",
+      "defaultMessage": "أتمنى لك يوماً مليئاً بالفرح والابتسامات ولحظات لا تُنسى.",
+      "toLabel": "إلى",
+      "fromLabel": "مع أطيب التمنيات،",
+      "forRecipient": "تهنئة خاصة إلى",
+      "openCta": "افتح التهنئة"
+    }
+  }
+}
