@@ -36,80 +36,80 @@
   },
   "translations": {
     "it": {
-      "title": "Buon {year}!",
+      "title": "Buon Anno!",
       "messages": [
-        "Che il {year} ti porti salute, nuove opportunità e tanta felicità.",
+        "Che questo nuovo anno ti porti salute, nuove opportunità e tanta felicità.",
         "Brindiamo a un nuovo inizio pieno di energia, sogni e soddisfazioni!"
       ]
     },
     "en": {
-      "title": "Happy New Year {year}!",
+      "title": "Happy New Year!",
       "messages": [
-        "May {year} bring you health, fresh opportunities, and endless happiness.",
+        "May this new year bring you health, fresh opportunities, and endless happiness.",
         "Cheers to a bright new beginning full of energy, dreams, and success!"
       ]
     },
     "es": {
-      "title": "¡Feliz Año Nuevo {year}!",
+      "title": "¡Feliz Año Nuevo!",
       "messages": [
-        "Que el {year} te traiga salud, nuevas oportunidades y mucha felicidad.",
+        "Que este nuevo año te traiga salud, nuevas oportunidades y mucha felicidad.",
         "¡Brindemos por un nuevo comienzo lleno de sueños y alegrías!"
       ]
     },
     "fr": {
-      "title": "Bonne Année {year} !",
+      "title": "Bonne Année !",
       "messages": [
-        "Que {year} t'apporte santé, belles opportunités et beaucoup de bonheur.",
+        "Que cette nouvelle année t'apporte santé, belles opportunités et beaucoup de bonheur.",
         "Place à un nouveau départ rempli d'énergie et de projets réussis !"
       ]
     },
     "de": {
-      "title": "Frohes neues Jahr {year}!",
+      "title": "Frohes neues Jahr!",
       "messages": [
-        "Möge {year} dir Gesundheit, neue Chancen und ganz viel Glück bringen.",
+        "Möge dieses neue Jahr dir Gesundheit, neue Chancen und ganz viel Glück bringen.",
         "Auf einen wunderbaren Neuanfang voller Energie und schöner Momente!"
       ]
     },
     "pt": {
-      "title": "Feliz Ano Novo {year}!",
+      "title": "Feliz Ano Novo!",
       "messages": [
-        "Que {year} traga saúde, novas oportunidades e muita felicidade.",
+        "Que este novo ano traga saúde, novas oportunidades e muita felicidade.",
         "Um brinde a um novo ciclo cheio de conquistas e boas energias!"
       ]
     },
     "uk": {
-      "title": "З Новим {year} роком!",
+      "title": "З Новим роком!",
       "messages": [
-        "Нехай {year} рік принесе мир, здоров'я, натхнення та щастя.",
-        "Нехай новий рік стане часом світлих змін і здійснення мрій!"
+        "Нехай новий рік принесе мир, здоров'я, натхнення та щастя.",
+        "Нехай цей рік стане часом світлих змін і здійснення мрій!"
       ]
     },
     "ar": {
       "dir": "rtl",
-      "title": "سنة جديدة سعيدة {year}!",
+      "title": "سنة جديدة سعيدة!",
       "messages": [
-        "أتمنى أن يحمل لك عام {year} الصحة والنجاح والفرص السعيدة.",
+        "أتمنى أن يحمل لك العام الجديد الصحة والنجاح والفرص السعيدة.",
         "بداية جديدة مليئة بالأمل والطاقة وتحقيق كل ما تتمنى!"
       ]
     },
     "hi": {
-      "title": "नव वर्ष {year} की शुभकामनाएँ!",
+      "title": "नव वर्ष की शुभकामनाएँ!",
       "messages": [
-        "नया साल {year} आपके जीवन में स्वास्थ्य, सफलता और खुशियाँ लेकर आए।",
+        "यह नया साल आपके जीवन में स्वास्थ्य, सफलता और खुशियाँ लेकर आए।",
         "नई शुरुआत, नए सपनों और अनंत सफलताओं की हार्दिक शुभकामनाएँ!"
       ]
     },
     "ja": {
-      "title": "あけましておめでとうございます！ ({year})",
+      "title": "あけましておめでとうございます！",
       "messages": [
-        "{year}年が健康で実り多く、笑顔あふれる一年になりますように。",
-        "新しい一年が素晴らしい挑戦と喜びに満ちたものになりますように！"
+        "新しい一年が健康で実り多く、笑顔あふれるものになりますように。",
+        "素晴らしい挑戦と喜びに満ちた一年にしましょう！"
       ]
     },
     "zh": {
-      "title": "{year} 新年快乐！",
+      "title": "新年快乐！",
       "messages": [
-        "愿 {year} 年为你带来健康、新机遇与满满的幸福。",
+        "愿新的一年为你带来健康、新机遇与满满的幸福。",
         "祝新的一年充满活力、万事顺遂、梦想成真！"
       ]
     }

@@ -36,6 +36,24 @@
       "icon": "🌙",
       "category": "cultural",
       "file": "festivals/eid.json"
+    },
+    {
+      "id": "easter",
+      "icon": "🐣",
+      "category": "seasonal",
+      "file": "festivals/easter.json"
+    },
+    {
+      "id": "epiphany",
+      "icon": "⭐",
+      "category": "cultural",
+      "file": "festivals/epiphany.json"
+    },
+    {
+      "id": "natsu-matsuri",
+      "icon": "🏮",
+      "category": "cultural",
+      "file": "festivals/natsu-matsuri.json"
     }
   ]
 }

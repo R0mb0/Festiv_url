@@ -1,4 +1,4 @@
-const CACHE_NAME = 'greeting-cards-v1';
+const CACHE_NAME = 'greeting-cards-v2';
 
 const PRECACHE_URLS = [
   './',
@@ -18,7 +18,10 @@ const PRECACHE_URLS = [
   './festivals/new-year.json',
   './festivals/lunar-new-year.json',
   './festivals/diwali.json',
-  './festivals/eid.json'
+  './festivals/eid.json',
+  './festivals/easter.json',
+  './festivals/epiphany.json',
+  './festivals/natsu-matsuri.json'
 ];
 
 self.addEventListener('install', (event) => {

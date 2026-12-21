@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "epiphany",
+  "icon": "⭐",
+  "defaults": {
+    "intro": "envelope",
+    "font": "serif",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 252, 245, 0.92)",
+      "textPrimary": "#1e1b4b",
+      "textSecondary": "#475569",
+      "accent": "#b45309",
+      "cardBorder": "rgba(180, 83, 9, 0.22)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #e0e7ff 0%, #f8fafc 50%, #fef3c7 100%)",
+        "hearth": "linear-gradient(135deg, #ffedd5 0%, #fef3c7 55%, #e2e8f0 100%)",
+        "twilight": "linear-gradient(135deg, #ddd6fe 0%, #dbeafe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(15, 23, 42, 0.9)",
+      "textPrimary": "#fefce8",
+      "textSecondary": "#cbd5e1",
+      "accent": "#d97706",
+      "cardBorder": "rgba(251, 191, 36, 0.3)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #1e3a8a 0%, #0f172a 60%, #020617 100%)",
+        "starry-night": "linear-gradient(180deg, #020617 0%, #1e1b4b 65%, #312e81 100%)",
+        "chimney-warmth": "linear-gradient(135deg, #2e1065 0%, #451a03 60%, #0f172a 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buona Epifania e Buona Befana!",
+      "messages": [
+        "Che la Befana ti porti una calza piena di dolcezza, sorrisi e zero carbone!",
+        "Buona Epifania! Che la luce di questa festa chiuda in bellezza le festività e porti serenità."
+      ]
+    },
+    "en": {
+      "title": "Happy Epiphany!",
+      "messages": [
+        "Wishing you a joyful Epiphany filled with light, warmth, and sweet surprises.",
+        "May this day bring peace, wonder, and a bright close to the holiday season."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Día de Reyes!",
+      "messages": [
+        "Que la magia de los Reyes Magos llene tu hogar de ilusión, dulces y alegría.",
+        "Te deseo un día lleno de luz, sorpresas bonitas y momentos inolvidables en familia."
+      ]
+    },
+    "fr": {
+      "title": "Joyeuse Épiphanie !",
+      "messages": [
+        "Je te souhaite une douce Épiphanie pleine de lumière, de partage et de moments chaleureux.",
+        "Belle fête des Rois — en espérant que la fève te porte chance !"
+      ]
+    },
+    "de": {
+      "title": "Frohes Dreikönigsfest!",
+      "messages": [
+        "Ich wünsche dir einen lichtvollen Feiertag voller Ruhe, Wärme und schöner Momente.",
+        "Möge dieses Fest einen wunderbaren Abschluss der Winterzeit und viel Glück bringen."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Dia de Reis!",
+      "messages": [
+        "Que este Dia de Reis traga luz, esperança, doces surpresas e paz ao seu lar.",
+        "Desejo um encerramento mágico para as festas e muita alegria junto de quem você ama."
+      ]
+    },
+    "uk": {
+      "title": "Зі святом Богоявлення!",
+      "messages": [
+        "Бажаю світлого й мирного свята, наповненого теплом, надією та добром.",
+        "Нехай цей день принесе затишок у ваш дім і світлі думки на весь рік."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد غطاس سعيد!",
+      "messages": [
+        "أتمنى لك عيداً مباركاً مليئاً بالنور والسلام واللحظات الدافئة مع أحبائك.",
+        "كل عام وأنتم بخير، أعياد سعيدة مفعمة بالمحبة والبهجة."
+      ]
+    },
+    "hi": {
+      "title": "एपिफ़नी की शुभकामनाएँ!",
+      "messages": [
+        "यह पावन दिन आपके घर में प्रकाश, शांति और मधुर खुशियाँ लेकर आए।",
+        "आपको और आपके परिवार को सुख, आशा और आनंद से भरे दिन की शुभकामनाएँ।"
+      ]
+    },
+    "ja": {
+      "title": "素敵なエピファニーを！",
+      "messages": [
+        "温かな光と小さな幸せに包まれる、穏やかな一日になりますように。",
+        "冬のホリデーシーズンの締めくくりに、優しい笑顔があふれますように。"
+      ]
+    },
+    "zh": {
+      "title": "主显节快乐！",
+      "messages": [
+        "愿这充满光芒的节日为你带来平安、温暖与甜蜜的惊喜。",
+        "祝与家人共度一个宁静愉悦、满怀希望的美好一天。"
+      ]
+    }
+  }
+}
