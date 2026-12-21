@@ -4,7 +4,8 @@
   const RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi']);
   const ALLOWED_FONTS = new Set(['sans', 'serif', 'elegant', 'handwriting', 'display', 'mono']);
   const ALLOWED_INTROS = new Set(['envelope', 'gift', 'seal', 'none']);
-  const ALLOWED_EFFECTS = new Set(['confetti', 'snow', 'fireworks', 'sparkles', 'none']);
+  const ALLOWED_EFFECTS = new Set(['confetti', 'snow', 'fireworks', 'sparkles', 'petals', 'lanterns', 'hearts', 'none']);
+  const AMBIENT_EFFECTS = new Set(['snow', 'sparkles', 'petals', 'lanterns', 'hearts']);
 
   const FALLBACK_UI = {
     toLabel: 'To',
@@ -255,9 +256,8 @@
 
     if (introType === 'none') {
       cardStage.classList.remove('hidden');
-      if (animEnabled && effects) {
+      if (animEnabled && effects && AMBIENT_EFFECTS.has(visualState.effect)) {
         effects.start(visualState.effect, effectOpts);
-        effects.burst(visualState.effect, effectOpts);
       }
       return;
     }
@@ -271,7 +271,7 @@
     document.getElementById('opener-cta').textContent = strings.openCta;
     introStage.classList.remove('hidden');
 
-    if (animEnabled && effects && (visualState.effect === 'snow' || visualState.effect === 'sparkles')) {
+    if (animEnabled && effects && AMBIENT_EFFECTS.has(visualState.effect)) {
       effects.start(visualState.effect, effectOpts);
     }
 

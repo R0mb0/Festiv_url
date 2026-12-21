@@ -11,6 +11,12 @@
     reset: 'Reset',
     sectionMessage: 'Message',
     sectionStyle: 'Appearance & animation',
+    category: 'Category',
+    catAll: 'All categories',
+    catPersonal: 'Personal & Family',
+    catSeasonal: 'Seasonal',
+    catGlobal: 'Global',
+    catCultural: 'Cultural',
     festival: 'Festival',
     language: 'Language',
     autoLang: "Automatic (recipient's browser)",
@@ -40,6 +46,9 @@
     effectSnow: 'Snow',
     effectFireworks: 'Fireworks',
     effectSparkles: 'Sparkles',
+    effectPetals: 'Cherry petals',
+    effectLanterns: 'Floating lanterns',
+    effectHearts: 'Floating hearts',
     effectNone: 'None',
     font: 'Font style',
     fontDefault: 'Package default',
@@ -167,6 +176,12 @@
     el('b-reset-btn').textContent = labels.reset;
     el('b-sec-message').textContent = labels.sectionMessage;
     el('b-sec-style').textContent = labels.sectionStyle;
+    el('b-lbl-category').textContent = labels.category;
+    el('b-opt-cat-all').textContent = labels.catAll;
+    el('b-opt-cat-personal').textContent = labels.catPersonal;
+    el('b-opt-cat-seasonal').textContent = labels.catSeasonal;
+    el('b-opt-cat-global').textContent = labels.catGlobal;
+    el('b-opt-cat-cultural').textContent = labels.catCultural;
     el('b-lbl-festival').textContent = labels.festival;
     el('b-lbl-lang').textContent = labels.language;
     el('b-lbl-year').textContent = labels.year;
@@ -194,6 +209,9 @@
     el('b-opt-effect-snow').textContent = labels.effectSnow;
     el('b-opt-effect-fireworks').textContent = labels.effectFireworks;
     el('b-opt-effect-sparkles').textContent = labels.effectSparkles;
+    el('b-opt-effect-petals').textContent = labels.effectPetals;
+    el('b-opt-effect-lanterns').textContent = labels.effectLanterns;
+    el('b-opt-effect-hearts').textContent = labels.effectHearts;
     el('b-opt-effect-none').textContent = labels.effectNone;
     el('b-lbl-font').textContent = labels.font;
     el('b-opt-font-default').textContent = labels.fontDefault;
@@ -222,6 +240,7 @@
 
     const festivalCache = new Map();
     const state = {
+      category: 'all',
       festivalId: '',
       lang: '',
       theme: 'auto',
@@ -235,7 +254,7 @@
       to: '',
       from: '',
       msg: '',
-      previewMode: 'card' // 'card' | 'intro'
+      previewMode: 'card'
     };
 
     const baseUrl = new URL(window.location.pathname, window.location.origin);
@@ -249,7 +268,6 @@
       box.classList.remove('hidden');
     }
 
-    // Carica catalogo feste e rispettivi JSON
     let catalog = [];
     try {
       const res = await fetch('festivals/index.json');
@@ -278,26 +296,43 @@
       return;
     }
 
-    // Popola select feste con titolo localizzato
     const festSelect = el('b-festival');
-    festSelect.textContent = '';
-    for (const item of loadedFestivals) {
-      const fest = festivalCache.get(item.id);
-      const tLang = resolveLangKey([uiLang, ...getBrowserLanguages()], fest.translations);
-      const rawTitle = fest.translations?.[tLang]?.title || fest.translations?.en?.title || item.id;
-      const cleanTitle = rawTitle.replaceAll('{year}', getAutoYear());
+    const catSelect = el('b-category');
 
-      const opt = document.createElement('option');
-      opt.value = item.id;
-      opt.textContent = `${item.icon || '🎉'} ${cleanTitle}`;
-      festSelect.appendChild(opt);
+    function populateFestivals() {
+      const filtered = state.category === 'all'
+        ? loadedFestivals
+        : loadedFestivals.filter((item) => item.category === state.category);
+
+      const list = filtered.length ? filtered : loadedFestivals;
+      const prevId = state.festivalId;
+
+      festSelect.textContent = '';
+      for (const item of list) {
+        const fest = festivalCache.get(item.id);
+        const tLang = resolveLangKey([uiLang, ...getBrowserLanguages()], fest.translations);
+        const rawTitle = fest.translations?.[tLang]?.title || fest.translations?.en?.title || item.id;
+        const cleanTitle = rawTitle.replaceAll('{year}', getAutoYear());
+
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.icon || '🎉'} ${cleanTitle}`;
+        festSelect.appendChild(opt);
+      }
+
+      if (!list.some((item) => item.id === state.festivalId)) {
+        state.festivalId = list[0].id;
+      }
+      festSelect.value = state.festivalId;
+
+      return prevId !== state.festivalId;
     }
 
     const initialId = options.initialFestivalId && festivalCache.has(options.initialFestivalId)
       ? options.initialFestivalId
       : loadedFestivals[0].id;
     state.festivalId = initialId;
-    festSelect.value = initialId;
+    populateFestivals();
 
     function getCurrentFestival() {
       return festivalCache.get(state.festivalId);
@@ -495,6 +530,18 @@
     }
 
     // --- Event Listeners ---
+    catSelect.addEventListener('change', (e) => {
+      state.category = e.target.value;
+      const changed = populateFestivals();
+      if (changed) {
+        state.messageIndex = 0;
+        state.bg = '';
+        syncAllControlsForFestival();
+        updateShareBar();
+        reloadPreview();
+      }
+    });
+
     festSelect.addEventListener('change', () => {
       state.festivalId = festSelect.value;
       state.messageIndex = 0;
@@ -626,6 +673,7 @@
     });
 
     el('b-reset-btn').addEventListener('click', () => {
+      state.category = 'all';
       state.lang = '';
       state.theme = 'auto';
       state.bg = '';
@@ -641,7 +689,8 @@
       state.previewMode = 'card';
 
       el('b-form').reset();
-      festSelect.value = state.festivalId;
+      catSelect.value = 'all';
+      populateFestivals();
       el('b-msg-count').textContent = '0 / 500';
       syncAllControlsForFestival();
       updatePreviewChips();
@@ -649,7 +698,6 @@
       reloadPreview(true);
     });
 
-    // Inizializzazione iniziale
     syncAllControlsForFestival();
     updatePreviewChips();
     updateShareBar();
