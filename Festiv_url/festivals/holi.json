@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "holi",
+  "icon": "🎨",
+  "defaults": {
+    "intro": "gift",
+    "font": "display",
+    "effect": "confetti",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 255, 255, 0.92)",
+      "textPrimary": "#3b0764",
+      "textSecondary": "#581c87",
+      "accent": "#a21caf",
+      "cardBorder": "rgba(162, 28, 175, 0.22)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fbcfe8 0%, #fde68a 38%, #a5f3fc 72%, #ddd6fe 100%)",
+        "gulal": "linear-gradient(135deg, #fda4af 0%, #fde047 50%, #6ee7b7 100%)",
+        "rainbow-mist": "linear-gradient(135deg, #e0f2fe 0%, #fce7f3 50%, #fef08a 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(25, 13, 44, 0.88)",
+      "textPrimary": "#fdf4ff",
+      "textSecondary": "#f5d0fe",
+      "accent": "#c026d3",
+      "cardBorder": "rgba(232, 121, 249, 0.34)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #701a75 0%, #1e1b4b 58%, #0f172a 100%)",
+        "vibrant-night": "linear-gradient(135deg, #831843 0%, #581c87 48%, #0f766e 100%)",
+        "splash-dusk": "linear-gradient(135deg, #4c1d95 0%, #be123c 55%, #b45309 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Holi!",
+      "messages": [
+        "Che la Festa dei Colori riempia la tua vita di gioia, armonia, amore e sfumature splendenti!",
+        "Ti auguro un Holi pieno di sorrisi, musica, primavera e momenti felici con chi ami."
+      ]
+    },
+    "en": {
+      "title": "Happy Holi!",
+      "messages": [
+        "May the Festival of Colors paint your life with happiness, harmony, love, and bright new beginnings!",
+        "Wishing you a joyful Holi bursting with laughter, warmth, and vibrant memories."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Holi!",
+      "messages": [
+        "Que el Festival de los Colores llene tu vida de alegría, armonía, amor y tonos vibrantes.",
+        "Te deseo un Holi repleto de risas, música y momentos luminosos junto a los tuyos."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Holi !",
+      "messages": [
+        "Que la Fête des Couleurs remplisse ta vie de joie, d'harmonie, d'amour et d'éclat !",
+        "Je te souhaite un Holi vibrant plein de rires, de chaleur et de beaux souvenirs."
+      ]
+    },
+    "de": {
+      "title": "Frohes Holi!",
+      "messages": [
+        "Möge das Fest der Farben dein Leben mit Freude, Harmonie, Liebe und leuchtenden Momenten füllen!",
+        "Ich wünsche dir ein farbenfrohes Holi voller Lachen, Musik und schöner Erinnerungen."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Holi!",
+      "messages": [
+        "Que o Festival das Cores pinte a sua vida de alegria, harmonia, amor e boas vibrações!",
+        "Desejo um Holi cheio de risadas, energia positiva e memórias inesquecíveis."
+      ]
+    },
+    "uk": {
+      "title": "Щасливого Холі!",
+      "messages": [
+        "Нехай Свято фарб розфарбує твоє життя радістю, гармонією, любов'ю та яскравими митями!",
+        "Бажаю веселого Холі, сповненого сміху, весняного тепла й незабутніх емоцій."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "هولي سعيد!",
+      "messages": [
+        "أتمنى أن يلوّن مهرجان الألوان حياتك بالسعادة والوئام والمحبة والبدايات المشرقة!",
+        "عيد هولي مبهج مليء بالضحك والدفء والذكريات الجميلة."
+      ]
+    },
+    "hi": {
+      "title": "होली की हार्दिक शुभकामनाएँ!",
+      "messages": [
+        "रंगों का यह त्योहार आपके जीवन में खुशियाँ, प्रेम, सौहार्द और नई उमंग लेकर आए!",
+        "आपको और आपके परिवार को हँसी, मिठास और इंद्रधनुषी यादों से भरी शुभ होली!"
+      ]
+    },
+    "ja": {
+      "title": "ハッピー・ホーリー！",
+      "messages": [
+        "色彩豊かな春の祭りが、あなたの毎日を喜びと愛、明るい笑顔で彩りますように！",
+        "元気いっぱいで忘れられない、最高のホーリーになりますように。"
+      ]
+    },
+    "zh": {
+      "title": "洒红节快乐！",
+      "messages": [
+        "愿缤纷的色彩节为你的生活绘满喜悦、和谐、爱与希望！",
+        "祝你度过一个充满欢笑、热情与美好回忆的欢乐洒红节！"
+      ]
+    }
+  }
+}

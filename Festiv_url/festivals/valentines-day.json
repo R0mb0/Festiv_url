@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "valentines-day",
+  "icon": "💖",
+  "defaults": {
+    "intro": "seal",
+    "font": "elegant",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 250, 251, 0.92)",
+      "textPrimary": "#4c0519",
+      "textSecondary": "#881337",
+      "accent": "#be123c",
+      "cardBorder": "rgba(190, 18, 60, 0.2)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #ffe4e6 0%, #fecdd3 52%, #fef3c7 100%)",
+        "rose": "linear-gradient(135deg, #fff1f2 0%, #fda4af 100%)",
+        "blush": "linear-gradient(135deg, #fce7f3 0%, #ffedd5 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(45, 10, 24, 0.88)",
+      "textPrimary": "#fff1f2",
+      "textSecondary": "#fecdd3",
+      "accent": "#e11d48",
+      "cardBorder": "rgba(251, 113, 133, 0.3)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #881337 0%, #3b0719 58%, #16040b 100%)",
+        "velvet": "linear-gradient(135deg, #4c0519 0%, #701a75 60%, #1e1b4b 100%)",
+        "candlelight": "linear-gradient(180deg, #2d0a18 0%, #581c36 55%, #1c1917 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon San Valentino!",
+      "messages": [
+        "Ogni giorno insieme a te è speciale. Grazie per rendere la mia vita più luminosa e felice.",
+        "Ti mando un pensiero pieno di affetto, sorrisi e tanto cuore in questa giornata speciale."
+      ]
+    },
+    "en": {
+      "title": "Happy Valentine's Day!",
+      "messages": [
+        "Every day with you is special. Thank you for filling my life with warmth, laughter, and love.",
+        "Sending you heartfelt wishes, warm smiles, and all my love on this special day."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz San Valentín!",
+      "messages": [
+        "Cada día contigo es especial. Gracias por llenar mi vida de luz, cariño y sonrisas.",
+        "Te envío un mensaje lleno de afecto, ternura y mis mejores deseos en este día tan especial."
+      ]
+    },
+    "fr": {
+      "title": "Joyeuse Saint-Valentin !",
+      "messages": [
+        "Chaque jour à tes côtés est spécial. Merci d'illuminer ma vie de douceur et de bonheur.",
+        "Je t'envoie mille pensées tendres et affectueuses en cette belle journée."
+      ]
+    },
+    "de": {
+      "title": "Alles Gute zum Valentinstag!",
+      "messages": [
+        "Jeder Tag mit dir ist etwas Besonderes. Danke, dass du mein Leben mit Wärme und Freude füllst.",
+        "Ich schicke dir von Herzen liebe Grüße, ein Lächeln und ganz viel Zuneigung zu diesem besonderen Tag."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Dia dos Namorados!",
+      "messages": [
+        "Cada dia ao seu lado é especial. Obrigado por encher a minha vida de luz, carinho e sorrisos.",
+        "Envio um pensamento cheio de afeto e os meus melhores desejos neste dia tão especial."
+      ]
+    },
+    "uk": {
+      "title": "З Днем святого Валентина!",
+      "messages": [
+        "Кожен день поруч із тобою особливий. Дякую, що наповнюєш моє життя теплом і радістю.",
+        "Надсилаю тобі найтепліші побажання, щиру усмішку й багато любові у цей особливий день."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد حب سعيد!",
+      "messages": [
+        "كل يوم بجانبك هو يوم مميز. شكراً لك لأنك تملأ حياتي بالدفء والفرح والمحبة.",
+        "أرسل لك أطيب المشاعر وأصدق التمنيات بيوم مليء بالابتسامات واللحظات الجميلة."
+      ]
+    },
+    "hi": {
+      "title": "वैलेंटाइन डे की शुभकामनाएँ!",
+      "messages": [
+        "आपके साथ बिताया हर दिन खास है। मेरी ज़िंदगी में प्यार, अपनापन और खुशियाँ भरने के लिए शुक्रिया।",
+        "इस खास दिन पर आपको ढेर सारा प्यार, मुस्कान और दिल से शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "ハッピーバレンタイン！",
+      "messages": [
+        "毎日が特別なのは、あなたがいてくれるから。いつも温かさと笑顔をありがとう。",
+        "心からの感謝と想いを込めて、素敵な一日になりますように。"
+      ]
+    },
+    "zh": {
+      "title": "情人节快乐！",
+      "messages": [
+        "有你在身边的每一天都很特别，谢谢你让我的生活充满温暖与欢笑。",
+        "在这个特别的日子里，送上我满满的心意与最真挚的祝福。"
+      ]
+    }
+  }
+}

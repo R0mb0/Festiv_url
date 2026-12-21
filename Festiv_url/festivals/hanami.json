@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "hanami",
+  "icon": "🌸",
+  "defaults": {
+    "intro": "envelope",
+    "font": "handwriting",
+    "effect": "confetti",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 251, 252, 0.92)",
+      "textPrimary": "#500724",
+      "textSecondary": "#831843",
+      "accent": "#be185d",
+      "cardBorder": "rgba(190, 24, 93, 0.18)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fce7f3 0%, #fff1f2 52%, #e0f2fe 100%)",
+        "sakura-breeze": "linear-gradient(135deg, #fbcfe8 0%, #ffedd5 100%)",
+        "spring-park": "linear-gradient(135deg, #fce7f3 0%, #dcfce7 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(38, 16, 32, 0.88)",
+      "textPrimary": "#fdf2f8",
+      "textSecondary": "#fbcfe8",
+      "accent": "#be185d",
+      "cardBorder": "rgba(249, 168, 212, 0.3)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #831843 0%, #3b0726 58%, #160614 100%)",
+        "yozakura": "linear-gradient(180deg, #0f172a 0%, #500724 58%, #831843 100%)",
+        "twilight-petals": "linear-gradient(135deg, #1e1b4b 0%, #701a75 55%, #4c0519 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Hanami! (Fioritura dei Ciliegi)",
+      "messages": [
+        "Che la stagione dei ciliegi in fiore porti leggerezza, rinnovamento e nuovi splendidi inizi.",
+        "Ti auguro giornate serene, profumate di primavera e piene di bellezza da condividere."
+      ]
+    },
+    "en": {
+      "title": "Happy Hanami! (Cherry Blossom Season)",
+      "messages": [
+        "May cherry blossom season bring gentle renewal, fresh energy, and bright new beginnings.",
+        "Wishing you peaceful spring days full of beauty, laughter, and sweet moments under the blooms."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Hanami! (Floración de los Cerezos)",
+      "messages": [
+        "Que la temporada de cerezos en flor te traiga calma, renovación y nuevos comienzos luminosos.",
+        "Te deseo días de primavera llenos de belleza, sonrisas y momentos especiales."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Hanami ! (Floraison des cerisiers)",
+      "messages": [
+        "Que la saison des cerisiers en fleurs t'apporte douceur, renouveau et de beaux nouveaux départs.",
+        "Je te souhaite des journées printanières remplies de beauté, de paix et de sourires."
+      ]
+    },
+    "de": {
+      "title": "Frohes Hanami! (Kirschblütenfest)",
+      "messages": [
+        "Möge die Kirschblütenzeit dir Leichtigkeit, Erneuerung und wunderbare Neuanfänge bringen.",
+        "Ich wünsche dir sonnige Frühlingstage voller Schönheit, Ruhe und schöner Begegnungen."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Hanami! (Floração das Cerejeiras)",
+      "messages": [
+        "Que a temporada das cerejeiras traga leveza, renovação e novos começos cheios de luz.",
+        "Desejo dias de primavera repletos de beleza, serenidade e bons momentos ao ar livre."
+      ]
+    },
+    "uk": {
+      "title": "Щасливого Ханамі! (Цвітіння сакури)",
+      "messages": [
+        "Нехай пора цвітіння сакури принесе легкість, оновлення та світлі нові починання.",
+        "Бажаю теплих весняних днів, сповнених краси, спокою й приємних зустрічей!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "هانامي سعيد! (موسم أزهار الكرز)",
+      "messages": [
+        "أتمنى أن يحمل لك موسم أزهار الكرز التجدد والسكينة وبدايات ربيعية مشرقة.",
+        "أيام ربيعية هادئة مليئة بالجمال والابتسامات واللحظات الدافئة."
+      ]
+    },
+    "hi": {
+      "title": "हानामी की शुभकामनाएँ! (चेरी ब्लॉसम उत्सव)",
+      "messages": [
+        "चेरी ब्लॉसम का यह मौसम आपके जीवन में ताज़गी, शांति और नई शुरुआत लेकर आए।",
+        "सुंदर फूलों, मुस्कान और वसंत की खुशबू से भरे सुखद दिनों की शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "楽しいお花見を！",
+      "messages": [
+        "満開の桜のように、穏やかで心弾む素晴らしい春が訪れますように。",
+        "やさしい春の風と笑顔に包まれる、素敵なひとときを過ごしてね。"
+      ]
+    },
+    "zh": {
+      "title": "赏樱快乐！（花见）",
+      "messages": [
+        "愿樱花盛开的季节为你带来轻盈、焕新与美好的新开始。",
+        "祝你度过充满春光、欢笑与惬意风景的美好春日！"
+      ]
+    }
+  }
+}

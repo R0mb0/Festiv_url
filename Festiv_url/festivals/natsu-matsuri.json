@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "natsu-matsuri",
+  "icon": "🏮",
+  "defaults": {
+    "intro": "envelope",
+    "font": "display",
+    "effect": "fireworks",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 251, 245, 0.92)",
+      "textPrimary": "#172554",
+      "textSecondary": "#334155",
+      "accent": "#dc2626",
+      "cardBorder": "rgba(220, 38, 38, 0.2)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #dbeafe 0%, #fef3c7 52%, #fed7aa 100%)",
+        "matsuri-sky": "linear-gradient(135deg, #bae6fd 0%, #fde68a 55%, #fecaca 100%)",
+        "yukata": "linear-gradient(135deg, #e0f2fe 0%, #c7d2fe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(15, 23, 48, 0.88)",
+      "textPrimary": "#fff7ed",
+      "textSecondary": "#fed7aa",
+      "accent": "#ea580c",
+      "cardBorder": "rgba(251, 146, 60, 0.34)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #1e3a8a 0%, #0f172a 58%, #3b0a0a 100%)",
+        "hanabi": "linear-gradient(180deg, #090d1f 0%, #1e1b4b 55%, #4c1d95 100%)",
+        "lantern-alley": "linear-gradient(135deg, #172554 0%, #7f1d1d 60%, #451a03 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buona Festa d'Estate! (Natsu Matsuri)",
+      "messages": [
+        "Che le lanterne accese e i fuochi d'artificio illuminino la tua estate di gioia, leggerezza e bei ricordi!",
+        "Ti auguro serate d'estate magiche, spensierate e piene di risate sotto le stelle."
+      ]
+    },
+    "en": {
+      "title": "Happy Summer Festival! (Natsu Matsuri)",
+      "messages": [
+        "May glowing lanterns and summer fireworks fill your nights with joy, wonder, and bright memories!",
+        "Wishing you breezy summer evenings full of laughter, warmth, and sparkling skies."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Festival de Verano! (Natsu Matsuri)",
+      "messages": [
+        "Que los farolillos y los fuegos artificiales llenen tu verano de alegría, magia y grandes recuerdos.",
+        "Te deseo noches de verano luminosas, relajadas y llenas de risas bajo las estrellas."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux festival d'été ! (Natsu Matsuri)",
+      "messages": [
+        "Que les lanternes et les feux d'artifice illuminent ton été de joie et de merveilleux souvenirs !",
+        "Je te souhaite de douces soirées estivales pleines de rires et de magie sous les étoiles."
+      ]
+    },
+    "de": {
+      "title": "Frohes Sommerfest! (Natsu Matsuri)",
+      "messages": [
+        "Mögen leuchtende Laternen und Feuerwerk deinen Sommer mit Freude und unvergesslichen Erinnerungen füllen!",
+        "Ich wünsche dir laue Sommerabende voller Lachen, Leichtigkeit und Sternenglanz."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Festival de Verão! (Natsu Matsuri)",
+      "messages": [
+        "Que as lanternas iluminadas e os fogos encham o seu verão de alegria e ótimas memórias!",
+        "Desejo noites de verão leves, divertidas e repletas de boas risadas sob as estrelas."
+      ]
+    },
+    "uk": {
+      "title": "Щасливого літнього свята! (Нацу Мацурі)",
+      "messages": [
+        "Нехай яскраві ліхтарики та феєрверки наповнять це літо радістю й незабутніми спогадами!",
+        "Бажаю теплих літніх вечорів, сповнених легкості, усмішок і магії під зорями."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "مهرجان صيف سعيد! (ناتسو ماتسوري)",
+      "messages": [
+        "أتمنى أن تضيء الفوانيس والألعاب النارية صيفك بالفرح والذكريات الجميلة!",
+        "أمسيات صيفية مبهجة مليئة بالدفء والضحكات تحت سماء مرصعة بالنجوم."
+      ]
+    },
+    "hi": {
+      "title": "ग्रीष्म उत्सव की शुभकामनाएँ! (नात्सु मात्सुरी)",
+      "messages": [
+        "चमकती लालटेन और आतिशबाज़ी आपकी गर्मियों को खुशियों और खूबसूरत यादों से भर दें!",
+        "तारों भरे आसमान के नीचे हँसी और उमंग से भरी शानदार शामों की शुभकामनाएँ।"
+      ]
+    },
+    "ja": {
+      "title": "楽しい夏祭りを！",
+      "messages": [
+        "提灯の灯りと夜空の花火が、笑顔と素敵な夏の思い出をたくさん彩りますように！",
+        "涼やかな夏の夜を、大切な人たちと心ゆくまで楽しんでね。"
+      ]
+    },
+    "zh": {
+      "title": "夏日祭快乐！",
+      "messages": [
+        "愿温暖的灯笼与灿烂的烟花，为你的夏天装满欢笑与美好的回忆！",
+        "祝你在星光闪耀的夏夜里尽情享受轻松愉快的时光。"
+      ]
+    }
+  }
+}

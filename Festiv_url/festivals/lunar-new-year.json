@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "lunar-new-year",
+  "icon": "🧧",
+  "defaults": {
+    "intro": "envelope",
+    "font": "elegant",
+    "effect": "fireworks",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 250, 240, 0.92)",
+      "textPrimary": "#5c1111",
+      "textSecondary": "#7c2d12",
+      "accent": "#b91c1c",
+      "cardBorder": "rgba(217, 119, 6, 0.3)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fee2e2 0%, #fef3c7 55%, #fde68a 100%)",
+        "silk": "linear-gradient(135deg, #fff1f2 0%, #ffedd5 100%)",
+        "gold-leaf": "linear-gradient(135deg, #fef08a 0%, #fca5a5 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(56, 10, 14, 0.88)",
+      "textPrimary": "#fef3c7",
+      "textSecondary": "#fcd34d",
+      "accent": "#f59e0b",
+      "cardBorder": "rgba(245, 158, 11, 0.38)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #991b1b 0%, #450a0a 65%, #1c0505 100%)",
+        "lantern": "linear-gradient(135deg, #7f1d1d 0%, #450a0a 50%, #451a03 100%)",
+        "imperial": "linear-gradient(180deg, #3b0712 0%, #1c0a00 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Capodanno Lunare!",
+      "messages": [
+        "Che questo nuovo inizio porti fortuna, salute, armonia e prosperità a te e ai tuoi cari.",
+        "Ti auguro un anno luminoso ricco di pace, serenità e splendide soddisfazioni."
+      ]
+    },
+    "en": {
+      "title": "Happy Lunar New Year!",
+      "messages": [
+        "May this new beginning bring good fortune, health, harmony, and prosperity to you and your loved ones.",
+        "Wishing you a bright year filled with peace, joy, and wonderful milestones."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Año Nuevo Lunar!",
+      "messages": [
+        "Que este nuevo comienzo traiga fortuna, salud, armonía y prosperidad para ti y los tuyos.",
+        "Te deseo un año luminoso lleno de paz, alegría y grandes momentos."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Nouvel An lunaire !",
+      "messages": [
+        "Que ce nouveau départ t'apporte chance, santé, harmonie et prospérité ainsi qu'à tes proches.",
+        "Je te souhaite une année lumineuse placée sous le signe de la paix et de la joie."
+      ]
+    },
+    "de": {
+      "title": "Frohes Mondneujahr!",
+      "messages": [
+        "Möge dieser Neubeginn dir und deinen Liebsten Glück, Gesundheit, Harmonie und Wohlstand bringen.",
+        "Ich wünsche dir ein strahlendes Jahr voller Frieden, Freude und schöner Erfolge."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Ano Novo Lunar!",
+      "messages": [
+        "Que este novo ciclo traga sorte, saúde, harmonia e prosperidade para você e sua família.",
+        "Desejo um ano luminoso cheio de paz, alegria e grandes conquistas."
+      ]
+    },
+    "uk": {
+      "title": "Щасливого Нового року за місячним календарем!",
+      "messages": [
+        "Нехай цей новий початок принесе удачу, здоров'я, гармонію та добробут вам і вашим близьким.",
+        "Бажаю світлого року, сповненого миру, радості та приємних звершень."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "سنة قمرية جديدة سعيدة!",
+      "messages": [
+        "أتمنى أن يحمل لك هذا العام الجديد الحظ السعيد والصحة والوئام والازدهار لك ولأحبائك.",
+        "أطيب التمنيات بعام مشرق مليء بالسلام والفرح واللحظات الجميلة."
+      ]
+    },
+    "hi": {
+      "title": "चंद्र नव वर्ष की हार्दिक शुभकामनाएँ!",
+      "messages": [
+        "यह नई शुरुआत आपके और आपके परिवार के लिए सौभाग्य, स्वास्थ्य, शांति और समृद्धि लेकर आए।",
+        "आपके लिए यह वर्ष खुशियों, उजाले और नई सफलताओं से भरा हो।"
+      ]
+    },
+    "ja": {
+      "title": "春節おめでとうございます！",
+      "messages": [
+        "新しい年があなたと大切な方々に健康、調和、そしてたくさんの幸運をもたらしますように。",
+        "穏やかで笑顔あふれる素晴らしい一年になりますように！"
+      ]
+    },
+    "zh": {
+      "title": "新春快乐！",
+      "messages": [
+        "祝你和家人阖家安康、平安喜乐、万事顺遂、好运常伴。",
+        "愿新的一年春风得意、财源广进、所愿皆所得！"
+      ]
+    }
+  }
+}

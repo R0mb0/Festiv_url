@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "hanukkah",
+  "icon": "🕎",
+  "defaults": {
+    "intro": "seal",
+    "font": "serif",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(248, 251, 255, 0.92)",
+      "textPrimary": "#1e3a8a",
+      "textSecondary": "#334155",
+      "accent": "#1d4ed8",
+      "cardBorder": "rgba(29, 78, 216, 0.2)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #dbeafe 0%, #f8fafc 55%, #fef3c7 100%)",
+        "silver-blue": "linear-gradient(135deg, #e0f2fe 0%, #e2e8f0 100%)",
+        "warm-candle": "linear-gradient(135deg, #fef9c3 0%, #dbeafe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(10, 22, 52, 0.9)",
+      "textPrimary": "#f8fafc",
+      "textSecondary": "#bfdbfe",
+      "accent": "#2563eb",
+      "cardBorder": "rgba(251, 191, 36, 0.32)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #1d4ed8 0%, #0f172a 60%, #020617 100%)",
+        "menorah-glow": "linear-gradient(180deg, #0f172a 0%, #1e3a8a 58%, #451a03 100%)",
+        "winter-sapphire": "linear-gradient(135deg, #020617 0%, #1e3a8a 60%, #1e293b 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Hanukkah!",
+      "messages": [
+        "Che la luce della menorah porti pace, calore, speranza e serenità nella tua casa per tutte e otto le notti.",
+        "Ti auguro una Festa delle Luci piena di gioia, affetto e momenti preziosi con la famiglia."
+      ]
+    },
+    "en": {
+      "title": "Happy Hanukkah!",
+      "messages": [
+        "May the warm glow of the menorah fill your home with peace, hope, and joy through all eight nights.",
+        "Wishing you a bright Festival of Lights surrounded by love, laughter, and cherished traditions!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Janucá!",
+      "messages": [
+        "Que el calor de la menorá llene tu hogar de paz, esperanza y alegría durante las ocho noches.",
+        "Te deseo un Festival de las Luces luminoso, rodeado de cariño y momentos especiales en familia."
+      ]
+    },
+    "fr": {
+      "title": "Joyeuse Hanoucca !",
+      "messages": [
+        "Que la douce lumière de la hanoukkia remplisse ton foyer de paix, d'espoir et de joie durant ces huit nuits.",
+        "Je te souhaite une belle Fête des Lumières entouré d'affection et de chaleureuses traditions !"
+      ]
+    },
+    "de": {
+      "title": "Frohes Chanukka!",
+      "messages": [
+        "Möge der warme Schein der Chanukkia dein Zuhause in allen acht Nächten mit Frieden, Hoffnung und Freude erfüllen.",
+        "Ich wünsche dir ein strahlendes Lichterfest voller Liebe, Lachen und schöner Momente mit der Familie!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Hanukkah!",
+      "messages": [
+        "Que o brilho da menorá encha o seu lar de paz, esperança e alegria durante todas as oito noites.",
+        "Desejo um Festival das Luzes iluminado, cercado de carinho e belas tradições em família!"
+      ]
+    },
+    "uk": {
+      "title": "Щасливої Хануки!",
+      "messages": [
+        "Нехай тепле світло менори наповнює ваш дім миром, надією та радістю протягом усіх восьми ночей.",
+        "Бажаю світлого Свята вогнів у колі рідних, із теплом, любов'ю та добром!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "حانوكا سعيد!",
+      "messages": [
+        "أتمنى أن يملأ نور الشموع بيتك بالسلام والأمل والفرح طوال الليالي الثماني.",
+        "أطيب التمنيات بموسم أضواء دافئ ومليء بالمحبة واللحظات السعيدة مع العائلة."
+      ]
+    },
+    "hi": {
+      "title": "हनुक्का की शुभकामनाएँ!",
+      "messages": [
+        "इन आठों रातों में मेनोराह का प्रकाश आपके घर को शांति, आशा और खुशियाँ से भर दे।",
+        "प्यार, मुस्कान और पारिवारिक परंपराओं से भरे प्रकाश उत्सव की ढेर सारी शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "ハッピー・ハヌカ！",
+      "messages": [
+        "八日間の柔らかな灯りが、あなたのご家庭に平和と希望、温かな喜びをもたらしますように。",
+        "大切な人たちと笑顔で過ごす、輝かしい光の祭りになりますように！"
+      ]
+    },
+    "zh": {
+      "title": "光明节快乐！",
+      "messages": [
+        "愿烛台的温暖光芒在这八个夜晚为你的家带来平安、希望与喜悦。",
+        "祝你与家人共度一个充满爱、温暖与美好传统的光明节！"
+      ]
+    }
+  }
+}

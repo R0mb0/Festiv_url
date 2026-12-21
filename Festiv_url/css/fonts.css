@@ -1,0 +1,72 @@
+/*
+ * =====================================================================
+ * FONT OFFLINE OPZIONALI (.woff2)
+ * Per usare font personalizzati senza dipendere da CDN esterne, scarica
+ * i file .woff2 (es. da Fontsource o Google Webfonts Helper), salvali
+ * in docs/fonts/ e decommenta i blocchi @font-face qui sotto.
+ * =====================================================================
+ */
+
+/*
+@font-face {
+  font-family: "LocalHandwriting";
+  src: url("../fonts/caveat-regular.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LocalElegant";
+  src: url("../fonts/playfair-display.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+*/
+
+:root {
+  --font-active: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", "Hiragino Sans", "PingFang SC", sans-serif;
+  --title-weight: 800;
+  --title-tracking: -0.02em;
+}
+
+/* ?font=sans */
+body.font-sans {
+  --font-active: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", "Hiragino Sans", "PingFang SC", sans-serif;
+  --title-weight: 800;
+  --title-tracking: -0.02em;
+}
+
+/* ?font=serif */
+body.font-serif {
+  --font-active: Georgia, "Times New Roman", "Noto Serif", "Hiragino Mincho ProN", "Songti SC", serif;
+  --title-weight: 700;
+  --title-tracking: -0.01em;
+}
+
+/* ?font=elegant */
+body.font-elegant {
+  --font-active: "LocalElegant", "Palatino Linotype", "Book Antiqua", Palatino, Didot, Georgia, serif;
+  --title-weight: 600;
+  --title-tracking: 0.03em;
+}
+
+/* ?font=handwriting */
+body.font-handwriting {
+  --font-active: "LocalHandwriting", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive, sans-serif;
+  --title-weight: 700;
+  --title-tracking: 0em;
+}
+
+/* ?font=display */
+body.font-display {
+  --font-active: "Trebuchet MS", "Avenir Next", "Arial Rounded MT Bold", Impact, sans-serif;
+  --title-weight: 900;
+  --title-tracking: 0.01em;
+}
+
+/* ?font=mono */
+body.font-mono {
+  --font-active: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  --title-weight: 700;
+  --title-tracking: -0.02em;
+}

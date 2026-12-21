@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "graduation",
+  "icon": "🎓",
+  "defaults": {
+    "intro": "gift",
+    "font": "elegant",
+    "effect": "confetti",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 253, 249, 0.92)",
+      "textPrimary": "#172554",
+      "textSecondary": "#334155",
+      "accent": "#1e3a8a",
+      "cardBorder": "rgba(180, 83, 9, 0.28)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #dbeafe 0%, #fef3c7 58%, #f8fafc 100%)",
+        "campus": "linear-gradient(135deg, #e0e7ff 0%, #fde68a 100%)",
+        "ivory": "linear-gradient(135deg, #fffbeb 0%, #e2e8f0 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(12, 20, 42, 0.9)",
+      "textPrimary": "#fefce8",
+      "textSecondary": "#cbd5e1",
+      "accent": "#b45309",
+      "cardBorder": "rgba(251, 191, 36, 0.34)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #1e3a8a 0%, #0f172a 60%, #020617 100%)",
+        "laurel-gold": "linear-gradient(135deg, #172554 0%, #451a03 65%, #090d1f 100%)",
+        "academic": "linear-gradient(180deg, #0b1120 0%, #1e1b4b 60%, #312e81 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Congratulazioni per il tuo traguardo!",
+      "messages": [
+        "Tutta la dedizione e l'impegno ti hanno portato fin qui: complimenti per questo splendido risultato!",
+        "Buona laurea e ad maiora! Che questo sia il primo passo verso un futuro ricco di successi."
+      ]
+    },
+    "en": {
+      "title": "Happy Graduation!",
+      "messages": [
+        "Your hard work and dedication truly paid off—congratulations on this amazing achievement!",
+        "Cheers to your graduation and to all the exciting chapters waiting ahead!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Graduación!",
+      "messages": [
+        "Tu esfuerzo y dedicación han dado frutos: ¡muchas felicidades por este gran logro!",
+        "¡Brindemos por tu graduación y por todo el éxito que te espera en esta nueva etapa!"
+      ]
+    },
+    "fr": {
+      "title": "Félicitations pour ton diplôme !",
+      "messages": [
+        "Tous tes efforts et ta persévérance ont porté leurs fruits : bravo pour cette magnifique réussite !",
+        "Que ce diplôme ouvre la porte à de superbes aventures et à plein de succès à venir !"
+      ]
+    },
+    "de": {
+      "title": "Herzlichen Glückwunsch zum Abschluss!",
+      "messages": [
+        "Dein Fleiß und Durchhaltevermögen haben sich voll ausgezahlt – bravo zu diesem großartigen Erfolg!",
+        "Auf deinen Abschluss und auf ein spannendes neues Kapitel voller Möglichkeiten!"
+      ]
+    },
+    "pt": {
+      "title": "Parabéns pela formatura!",
+      "messages": [
+        "Toda a sua dedicação e esforço valeram a pena: parabéns por essa grande conquista!",
+        "Que este diploma seja o início de uma jornada repleta de realizações e sucesso!"
+      ]
+    },
+    "uk": {
+      "title": "Вітаю з випуском!",
+      "messages": [
+        "Твоя наполегливість і праця дали чудовий результат — щиро вітаю з цим важливим досягненням!",
+        "Нехай цей диплом відкриє двері до нових можливостей, яскравих звершень і успіху!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "ألف مبروك التخرج!",
+      "messages": [
+        "لقد أثمر تعبك واجتهادك عن هذا الإنجاز الرائع. فخورون بك جداً!",
+        "بداية جديدة مليئة بالفرص والطموحات والنجاحات القادمة بإذن الله."
+      ]
+    },
+    "hi": {
+      "title": "ग्रेजुएशन की हार्दिक बधाई!",
+      "messages": [
+        "आपकी मेहनत और लगन रंग लाई — इस शानदार उपलब्धि पर ढेरों बधाइयाँ!",
+        "आने वाले नए सफ़र में नई सफलताओं और उज्ज्वल भविष्य की शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "ご卒業おめでとう！",
+      "messages": [
+        "これまでの努力が素晴らしい結果につながりましたね。本当におめでとう！",
+        "新しいステージでもたくさんの素敵な出会いと成功が待っていますように。"
+      ]
+    },
+    "zh": {
+      "title": "毕业快乐！",
+      "messages": [
+        "所有的努力与坚持都收获了耀眼的成果，祝贺你迈出这精彩的一步！",
+        "愿前路星光熠熠，新的篇章充满机遇与辉煌！"
+      ]
+    }
+  }
+}

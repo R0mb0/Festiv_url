@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "tanabata",
+  "icon": "🎋",
+  "defaults": {
+    "intro": "envelope",
+    "font": "elegant",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(248, 250, 255, 0.92)",
+      "textPrimary": "#172554",
+      "textSecondary": "#3730a3",
+      "accent": "#4f46e5",
+      "cardBorder": "rgba(79, 70, 229, 0.2)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #e0e7ff 0%, #ede9fe 52%, #cffafe 100%)",
+        "tanzaku": "linear-gradient(135deg, #fce7f3 0%, #e0e7ff 50%, #dcfce7 100%)",
+        "summer-breeze": "linear-gradient(135deg, #dbeafe 0%, #f0f9ff 55%, #fef3c7 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(11, 16, 44, 0.9)",
+      "textPrimary": "#eef2ff",
+      "textSecondary": "#c7d2fe",
+      "accent": "#6366f1",
+      "cardBorder": "rgba(129, 140, 248, 0.3)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #312e81 0%, #0f172a 60%, #020617 100%)",
+        "milky-way": "linear-gradient(135deg, #020617 0%, #1e1b4b 45%, #3b0764 78%, #0f172a 100%)",
+        "bamboo-night": "linear-gradient(180deg, #064e3b 0%, #0f172a 55%, #1e1b4b 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Tanabata! (Festa delle Stelle)",
+      "messages": [
+        "Che ogni desiderio affidato alle stelle e scritto sul tuo tanzaku possa avverarsi sotto il cielo d'estate.",
+        "Ti auguro una notte serena e luminosa, piena di sogni, incontri speciali e buona fortuna."
+      ]
+    },
+    "en": {
+      "title": "Happy Tanabata! (Star Festival)",
+      "messages": [
+        "May every wish written beneath the summer stars find its way to coming true.",
+        "Wishing you a shimmering Star Festival filled with hope, wonder, and bright dreams!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Tanabata! (Festival de las Estrellas)",
+      "messages": [
+        "Que cada deseo que confíes a las estrellas bajo el cielo de verano se haga realidad.",
+        "Te deseo una noche mágica llena de luz, esperanza y sueños cumplidos."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Tanabata ! (Fête des étoiles)",
+      "messages": [
+        "Que chaque vœu confié aux étoiles et accroché au bambou se réalise sous le ciel d'été.",
+        "Je te souhaite une nuit étoilée remplie d'espoir, de douceur et de beaux rêves !"
+      ]
+    },
+    "de": {
+      "title": "Frohes Tanabata! (Sternenfest)",
+      "messages": [
+        "Möge jeder Wunsch, den du unter dem Sommerhimmel den Sternen anvertraust, in Erfüllung gehen.",
+        "Ich wünsche dir ein zauberhaftes Sternenfest voller Hoffnung, Glück und schöner Träume!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Tanabata! (Festival das Estrelas)",
+      "messages": [
+        "Que cada desejo confiado às estrelas sob o céu de verão se torne realidade.",
+        "Desejo uma noite estrelada repleta de esperança, magia e bons sonhos!"
+      ]
+    },
+    "uk": {
+      "title": "Щасливого Танабати! (Свято зірок)",
+      "messages": [
+        "Нехай кожне бажання, довірене літнім зорям, обов'язково здійсниться.",
+        "Бажаю світлої зоряної ночі, сповненої надії, натхнення та добрих мрій!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "تاناباتا سعيد! (مهرجان النجوم)",
+      "messages": [
+        "أتمنى أن تجد كل أمنية تكتبها تحت نجوم الصيف طريقها لتصبح حقيقة.",
+        "مهرجان نجوم متلألئ مليء بالأمل والأحلام الجميلة واللحظات السعيدة!"
+      ]
+    },
+    "hi": {
+      "title": "तानाबाता की शुभकामनाएँ! (सितारों का उत्सव)",
+      "messages": [
+        "गर्मी के तारों भरे आसमान के नीचे माँगी गई आपकी हर कामना पूरी हो।",
+        "आशा, चमक और सुंदर सपनों से भरे सितारों के उत्सव की ढेरों शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "素敵な七夕を！",
+      "messages": [
+        "短冊に込めた願いが、天の川を越えてたくさん叶いますように。",
+        "星がきらめく夜空の下、希望と笑顔あふれる一日になりますように！"
+      ]
+    },
+    "zh": {
+      "title": "七夕快乐！",
+      "messages": [
+        "愿你许下的每一个心愿，都能随璀璨星河如期实现。",
+        "祝你度过一个浪漫、温柔、充满美好祝愿的星夜佳节！"
+      ]
+    }
+  }
+}

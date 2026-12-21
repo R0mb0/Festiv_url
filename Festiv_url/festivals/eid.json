@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "eid",
+  "icon": "🌙",
+  "defaults": {
+    "intro": "seal",
+    "font": "elegant",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 253, 247, 0.92)",
+      "textPrimary": "#064e3b",
+      "textSecondary": "#047857",
+      "accent": "#b45309",
+      "cardBorder": "rgba(180, 83, 9, 0.22)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #fef3c7 100%)",
+        "ivory-gold": "linear-gradient(135deg, #fffbeb 0%, #ecfdf5 100%)",
+        "oasis": "linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(6, 36, 30, 0.88)",
+      "textPrimary": "#fef9ef",
+      "textSecondary": "#a7f3d0",
+      "accent": "#fbbf24",
+      "cardBorder": "rgba(251, 191, 36, 0.3)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #065f46 0%, #022c22 60%, #021410 100%)",
+        "crescent-night": "linear-gradient(180deg, #0f172a 0%, #064e3b 100%)",
+        "emerald-gold": "linear-gradient(135deg, #022c22 0%, #115e59 55%, #451a03 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Eid Mubarak!",
+      "messages": [
+        "Che questa ricorrenza porti pace, benedizioni, serenità e gioia a te e alla tua famiglia.",
+        "Ti auguro giornate di festa piene di luce, gratitudine e momenti speciali insieme ai tuoi cari."
+      ]
+    },
+    "en": {
+      "title": "Eid Mubarak!",
+      "messages": [
+        "May this blessed occasion bring peace, happiness, and prosperity to you and your family.",
+        "Wishing you days filled with gratitude, warmth, and joyful gatherings with loved ones."
+      ]
+    },
+    "es": {
+      "title": "¡Eid Mubarak!",
+      "messages": [
+        "Que esta fecha bendecida traiga paz, alegría y prosperidad para ti y tu familia.",
+        "Te deseo unos días llenos de gratitud, calidez y momentos felices con tus seres queridos."
+      ]
+    },
+    "fr": {
+      "title": "Aïd Moubarak !",
+      "messages": [
+        "Que cette belle fête apporte paix, bénédictions et bonheur à toi et à ta famille.",
+        "Je te souhaite des moments remplis de gratitude, de douceur et de joie auprès des tiens."
+      ]
+    },
+    "de": {
+      "title": "Eid Mubarak!",
+      "messages": [
+        "Möge dieses gesegnete Fest dir und deiner Familie Frieden, Freude und Segen bringen.",
+        "Ich wünsche dir wundervolle Tage voller Dankbarkeit, Wärme und schöner Begegnungen."
+      ]
+    },
+    "pt": {
+      "title": "Eid Mubarak!",
+      "messages": [
+        "Que esta ocasião abençoada traga paz, alegria e prosperidade para você e sua família.",
+        "Desejo dias repletos de gratidão, carinho e momentos felizes junto de quem você ama."
+      ]
+    },
+    "uk": {
+      "title": "Ід Мубарак!",
+      "messages": [
+        "Нехай це світле свято принесе мир, благополуччя та радість вам і вашій родині.",
+        "Бажаю теплих днів, сповнених вдячності, доброти та щасливих зустрічей."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد مبارك!",
+      "messages": [
+        "تقبّل الله طاعاتكم وأدام عليكم السلام والفرح والبركة أنتم وعائلاتكم الكريمة.",
+        "كل عام وأنتم بخير، أتمنى لكم عيداً سعيداً مليئاً بالمحبة والطمأنينة."
+      ]
+    },
+    "hi": {
+      "title": "ईद मुबारक!",
+      "messages": [
+        "यह मुबारक अवसर आपके और आपके परिवार के जीवन में अमन, खुशी और बरकत लेकर आए।",
+        "आपको अपनों के साथ प्यार, कृतज्ञता और उल्लास से भरे त्योहार की शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "イード・ムバラク！",
+      "messages": [
+        "この祝福された日があなたとご家族に平和と喜び、豊かな実りをもたらしますように。",
+        "大切な人たちと温かな感謝あふれるひとときをお過ごしください。"
+      ]
+    },
+    "zh": {
+      "title": "节日吉祥！（Eid Mubarak）",
+      "messages": [
+        "愿这美好的节日为你和家人带来平安、祥和、喜悦与祝福。",
+        "祝愿与亲友相聚的日子充满感恩、温暖与幸福！"
+      ]
+    }
+  }
+}

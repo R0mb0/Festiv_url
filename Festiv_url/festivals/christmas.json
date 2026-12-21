@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "christmas",
+  "icon": "🎄",
+  "defaults": {
+    "intro": "gift",
+    "font": "serif",
+    "effect": "snow",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 252, 247, 0.92)",
+      "textPrimary": "#1b3a2b",
+      "textSecondary": "#4a5d52",
+      "accent": "#b91c1c",
+      "cardBorder": "rgba(185, 28, 28, 0.16)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #f8fafc 0%, #e2ece9 50%, #fde8e8 100%)",
+        "frost": "linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e2e8f0 100%)",
+        "gold": "linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fecaca 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(13, 33, 25, 0.88)",
+      "textPrimary": "#fef9ef",
+      "textSecondary": "#cbd5ce",
+      "accent": "#ef4444",
+      "cardBorder": "rgba(251, 191, 36, 0.28)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #0b2419 0%, #143d2c 50%, #3b1318 100%)",
+        "winter-night": "radial-gradient(circle at top, #1e3a5f 0%, #09131f 100%)",
+        "hearth": "linear-gradient(135deg, #2b0f12 0%, #4a151b 55%, #1c1917 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Natale!",
+      "messages": [
+        "Che la magia del Natale porti pace, calore e serenità nella tua casa.",
+        "Ti auguro feste piene di affetto, luci e momenti speciali con chi ami."
+      ]
+    },
+    "en": {
+      "title": "Merry Christmas!",
+      "messages": [
+        "May the magic of Christmas bring peace, warmth, and joy to your home.",
+        "Wishing you a cozy holiday season filled with love and bright memories."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Navidad!",
+      "messages": [
+        "Que la magia de la Navidad llene tu hogar de paz, calor y alegría.",
+        "Te deseo unas fiestas llenas de amor y momentos especiales."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Noël !",
+      "messages": [
+        "Que la magie de Noël apporte paix, chaleur et sérénité dans ton foyer.",
+        "Je te souhaite de merveilleuses fêtes entouré de ceux que tu aimes."
+      ]
+    },
+    "de": {
+      "title": "Frohe Weihnachten!",
+      "messages": [
+        "Möge der Zauber von Weihnachten Frieden, Wärme und Freude in dein Zuhause bringen.",
+        "Ich wünsche dir besinnliche Feiertage voller Liebe und Geborgenheit."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Natal!",
+      "messages": [
+        "Que a magia do Natal traga paz, aconchego e alegria ao seu lar.",
+        "Desejo festas repletas de carinho e momentos inesquecíveis."
+      ]
+    },
+    "uk": {
+      "title": "Веселого Різдва!",
+      "messages": [
+        "Нехай різдвяне диво принесе у ваш дім мир, тепло та радість.",
+        "Бажаю світлих свят у колі найрідніших і здійснення добрих мрій."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد ميلاد مجيد!",
+      "messages": [
+        "أتمنى أن يملأ هذا العيد بيتك بالسلام والدفء والفرح.",
+        "أطيب التمنيات بموسم أعياد سعيد ومليء بالمحبة والطمأنينة."
+      ]
+    },
+    "hi": {
+      "title": "मेरी क्रिसमस!",
+      "messages": [
+        "क्रिसमस का यह त्योहार आपके घर में शांति, प्रेम और खुशियाँ लेकर आए।",
+        "आपको और आपके परिवार को क्रिसमस की ढेरों शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "メリークリスマス！",
+      "messages": [
+        "心温まる穏やかで幸せなクリスマスになりますように。",
+        "大切な人たちと素敵なホリデーシーズンをお過ごしください。"
+      ]
+    },
+    "zh": {
+      "title": "圣诞快乐！",
+      "messages": [
+        "愿圣诞的魔法为你和家人带来平安、温暖与喜悦。",
+        "祝你度过一个充满爱与温馨回忆的美好节日。"
+      ]
+    }
+  }
+}

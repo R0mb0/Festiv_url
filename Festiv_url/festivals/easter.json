@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "easter",
+  "icon": "🐣",
+  "defaults": {
+    "intro": "gift",
+    "font": "handwriting",
+    "effect": "confetti",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 253, 249, 0.92)",
+      "textPrimary": "#2e1065",
+      "textSecondary": "#5b4a78",
+      "accent": "#9333ea",
+      "cardBorder": "rgba(147, 51, 234, 0.18)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #dcfce7 0%, #fef9c3 50%, #f3e8ff 100%)",
+        "meadow": "linear-gradient(135deg, #bbf7d0 0%, #fef08a 100%)",
+        "blossom": "linear-gradient(135deg, #fce7f3 0%, #e0f2fe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(24, 21, 44, 0.88)",
+      "textPrimary": "#faf5ff",
+      "textSecondary": "#ddd6fe",
+      "accent": "#a855f7",
+      "cardBorder": "rgba(168, 85, 247, 0.28)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #4c1d95 0%, #1e1b4b 60%, #0f172a 100%)",
+        "spring-night": "linear-gradient(135deg, #064e3b 0%, #1e1b4b 55%, #3b0764 100%)",
+        "pastel-dusk": "linear-gradient(135deg, #312e81 0%, #701a75 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buona Pasqua!",
+      "messages": [
+        "Ti auguro una Pasqua serena, piena di pace, primavera e dolci momenti in famiglia.",
+        "Che questa giornata porti rinnovamento, sorrisi e tanta luce nelle tue giornate!"
+      ]
+    },
+    "en": {
+      "title": "Happy Easter!",
+      "messages": [
+        "Wishing you a peaceful Easter filled with spring sunshine, warmth, and joy.",
+        "May this season bring renewal, bright smiles, and sweet moments with loved ones!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Pascua!",
+      "messages": [
+        "Te deseo una Pascua llena de paz, primavera y momentos dulces junto a los tuyos.",
+        "Que esta fecha traiga renovación, alegría y mucha luz a tu vida."
+      ]
+    },
+    "fr": {
+      "title": "Joyeuses Pâques !",
+      "messages": [
+        "Je te souhaite de joyeuses Pâques remplies de paix, de douceur et de beaux moments en famille.",
+        "Que ce printemps t'apporte renouveau, sourires et plein de belles surprises !"
+      ]
+    },
+    "de": {
+      "title": "Frohe Ostern!",
+      "messages": [
+        "Ich wünsche dir ein entspanntes Osterfest voller Frühlingssonne, Freude und schöner Momente.",
+        "Möge diese Zeit dir neue Energie, Lachen und wunderbare Stunden mit deinen Liebsten bringen!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Páscoa!",
+      "messages": [
+        "Desejo uma Páscoa tranquila, cheia de paz, carinho e doces momentos em família.",
+        "Que esta data traga renovação, sorrisos e muita luz para os seus dias!"
+      ]
+    },
+    "uk": {
+      "title": "З Великоднем!",
+      "messages": [
+        "Бажаю світлого Великодня, наповненого миром, весняним теплом і затишком у родині.",
+        "Нехай це свято принесе оновлення, надію, радість і щирі усмішки!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد فصح سعيد!",
+      "messages": [
+        "أتمنى لك عيد فصح هادئاً مليئاً بالسلام ودفء الربيع واللحظات السعيدة مع الأحبة.",
+        "كل عام وأنت بخير، بداية متجددة مليئة بالفرح والنور والابتسامات!"
+      ]
+    },
+    "hi": {
+      "title": "ईस्टर की हार्दिक शुभकामनाएँ!",
+      "messages": [
+        "आपको शांति, वसंत की खुशियाँ और अपनों के साथ मधुर पलों से भरा ईस्टर मुबारक।",
+        "यह त्योहार आपके जीवन में नई आशा, मुस्कान और सकारात्मक ऊर्जा लेकर आए!"
+      ]
+    },
+    "ja": {
+      "title": "ハッピーイースター！",
+      "messages": [
+        "春の陽だまりのように温かく、穏やかで笑顔あふれるイースターになりますように。",
+        "新しい季節が幸せと素敵なサプライズで満たされますように！"
+      ]
+    },
+    "zh": {
+      "title": "复活节快乐！",
+      "messages": [
+        "愿你度过一个充满和平、春意与温馨相聚的复活节。",
+        "祝新的季节为你带来希望、欢笑与美好的开始！"
+      ]
+    }
+  }
+}

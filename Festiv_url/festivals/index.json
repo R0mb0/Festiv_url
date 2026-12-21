@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "festivals": [
+    {
+      "id": "birthday",
+      "icon": "🎂",
+      "category": "personal",
+      "file": "festivals/birthday.json"
+    },
+    {
+      "id": "christmas",
+      "icon": "🎄",
+      "category": "seasonal",
+      "file": "festivals/christmas.json"
+    },
+    {
+      "id": "new-year",
+      "icon": "🎆",
+      "category": "global",
+      "file": "festivals/new-year.json"
+    },
+    {
+      "id": "lunar-new-year",
+      "icon": "🧧",
+      "category": "cultural",
+      "file": "festivals/lunar-new-year.json"
+    },
+    {
+      "id": "diwali",
+      "icon": "🪔",
+      "category": "cultural",
+      "file": "festivals/diwali.json"
+    },
+    {
+      "id": "eid",
+      "icon": "🌙",
+      "category": "cultural",
+      "file": "festivals/eid.json"
+    },
+    {
+      "id": "easter",
+      "icon": "🐣",
+      "category": "seasonal",
+      "file": "festivals/easter.json"
+    },
+    {
+      "id": "epiphany",
+      "icon": "⭐",
+      "category": "cultural",
+      "file": "festivals/epiphany.json"
+    },
+    {
+      "id": "natsu-matsuri",
+      "icon": "🏮",
+      "category": "cultural",
+      "file": "festivals/natsu-matsuri.json"
+    },
+    {
+      "id": "valentines-day",
+      "icon": "💖",
+      "category": "personal",
+      "file": "festivals/valentines-day.json"
+    },
+    {
+      "id": "halloween",
+      "icon": "🎃",
+      "category": "seasonal",
+      "file": "festivals/halloween.json"
+    },
+    {
+      "id": "mothers-day",
+      "icon": "💐",
+      "category": "personal",
+      "file": "festivals/mothers-day.json"
+    },
+    {
+      "id": "fathers-day",
+      "icon": "👔",
+      "category": "personal",
+      "file": "festivals/fathers-day.json"
+    },
+    {
+      "id": "graduation",
+      "icon": "🎓",
+      "category": "personal",
+      "file": "festivals/graduation.json"
+    },
+    {
+      "id": "carnival",
+      "icon": "🎭",
+      "category": "cultural",
+      "file": "festivals/carnival.json"
+    },
+    {
+      "id": "tanabata",
+      "icon": "🎋",
+      "category": "cultural",
+      "file": "festivals/tanabata.json"
+    },
+    {
+      "id": "hanami",
+      "icon": "🌸",
+      "category": "seasonal",
+      "file": "festivals/hanami.json"
+    },
+    {
+      "id": "holi",
+      "icon": "🎨",
+      "category": "cultural",
+      "file": "festivals/holi.json"
+    },
+    {
+      "id": "nowruz",
+      "icon": "🌷",
+      "category": "cultural",
+      "file": "festivals/nowruz.json"
+    },
+    {
+      "id": "mid-autumn",
+      "icon": "🥮",
+      "category": "cultural",
+      "file": "festivals/mid-autumn.json"
+    },
+    {
+      "id": "hanukkah",
+      "icon": "🕎",
+      "category": "cultural",
+      "file": "festivals/hanukkah.json"
+    }
+  ]
+}

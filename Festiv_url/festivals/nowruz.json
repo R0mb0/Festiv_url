@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "nowruz",
+  "icon": "🌷",
+  "defaults": {
+    "intro": "seal",
+    "font": "elegant",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(252, 255, 252, 0.92)",
+      "textPrimary": "#064e3b",
+      "textSecondary": "#166534",
+      "accent": "#047857",
+      "cardBorder": "rgba(4, 120, 87, 0.2)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #dcfce7 0%, #fef9c3 52%, #e0f2fe 100%)",
+        "haft-sin": "linear-gradient(135deg, #d1fae5 0%, #fde68a 58%, #fbcfe8 100%)",
+        "equinox": "linear-gradient(135deg, #ccfbf1 0%, #fef3c7 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(8, 34, 28, 0.88)",
+      "textPrimary": "#ecfdf5",
+      "textSecondary": "#a7f3d0",
+      "accent": "#059669",
+      "cardBorder": "rgba(52, 211, 153, 0.3)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #065f46 0%, #06281e 60%, #021410 100%)",
+        "spring-meadow": "linear-gradient(135deg, #064e3b 0%, #115e59 55%, #1e293b 100%)",
+        "turquoise-night": "linear-gradient(180deg, #0f172a 0%, #134e4a 62%, #064e3b 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Nowruz!",
+      "messages": [
+        "Che questo nuovo inizio di primavera porti pace, salute, rinnovamento e prosperità a te e ai tuoi cari.",
+        "Ti auguro un anno luminoso, fiorito e pieno di serenità e belle opportunità."
+      ]
+    },
+    "en": {
+      "title": "Happy Nowruz!",
+      "messages": [
+        "May this new spring bring peace, health, renewal, and prosperity to you and your loved ones.",
+        "Wishing you a blossoming year ahead filled with warmth, hope, and bright opportunities!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Nowruz!",
+      "messages": [
+        "Que este nuevo comienzo primaveral traiga paz, salud, renovación y prosperidad a tu hogar.",
+        "Te deseo un año floreciente lleno de esperanza, alegría y buenas oportunidades."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Norouz !",
+      "messages": [
+        "Que ce nouveau printemps apporte paix, santé, renouveau et prospérité à toi et à tes proches.",
+        "Je te souhaite une année fleurie, lumineuse et remplie de sérénité et de belles réussites !"
+      ]
+    },
+    "de": {
+      "title": "Frohes Nouruz!",
+      "messages": [
+        "Möge dieser neue Frühling dir und deinen Liebsten Frieden, Gesundheit, Erneuerung und Wohlstand bringen.",
+        "Ich wünsche dir ein aufblühendes Jahr voller Hoffnung, Wärme und schöner Chancen!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Nowruz!",
+      "messages": [
+        "Que esta nova primavera traga paz, saúde, renovação e prosperidade para você e sua família.",
+        "Desejo um ano florescente cheio de esperança, serenidade e ótimas conquistas!"
+      ]
+    },
+    "uk": {
+      "title": "Зі святом Навруз!",
+      "messages": [
+        "Нехай ця нова весна принесе мир, здоров'я, оновлення та добробут вам і вашим близьким.",
+        "Бажаю квітучого року, сповненого надії, тепла та світлих можливостей!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "نوروز سعيد!",
+      "messages": [
+        "أتمنى أن يحمل لك هذا الربيع الجديد السلام والصحة والتجدد والازدهار لك ولأحبائك.",
+        "عام مزدهر مليء بالأمل والدفء والفرص السعيدة!"
+      ]
+    },
+    "hi": {
+      "title": "नवरोज़ मुबारक!",
+      "messages": [
+        "यह नया वसंत आपके और आपके परिवार के लिए शांति, स्वास्थ्य, नई ऊर्जा और समृद्धि लेकर आए।",
+        "आशा, उजाले और नए अवसरों से भरे खिलते हुए नए साल की शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "ノウルーズおめでとうございます！",
+      "messages": [
+        "新しい春の訪れが、あなたと大切な方々に平和、健康、そして豊かな実りをもたらしますように。",
+        "希望と温かな笑顔が花開く素晴らしい一年になりますように！"
+      ]
+    },
+    "zh": {
+      "title": "诺鲁孜节快乐！",
+      "messages": [
+        "愿这焕然一新的春天为你和家人带来和平、健康、生机与繁荣。",
+        "祝新的一年如春花般绚烂，充满希望、温暖与美好机遇！"
+      ]
+    }
+  }
+}
