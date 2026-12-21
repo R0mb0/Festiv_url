@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "mid-autumn",
+  "icon": "🥮",
+  "defaults": {
+    "intro": "envelope",
+    "font": "elegant",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 251, 240, 0.92)",
+      "textPrimary": "#451a03",
+      "textSecondary": "#78350f",
+      "accent": "#b45309",
+      "cardBorder": "rgba(180, 83, 9, 0.24)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fef3c7 0%, #ffedd5 52%, #e0e7ff 100%)",
+        "moonbeam": "linear-gradient(135deg, #fef9c3 0%, #dbeafe 100%)",
+        "osmanthus": "linear-gradient(135deg, #fde68a 0%, #fed7aa 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(17, 24, 48, 0.9)",
+      "textPrimary": "#fef3c7",
+      "textSecondary": "#fde68a",
+      "accent": "#b45309",
+      "cardBorder": "rgba(251, 191, 36, 0.34)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #1e3a8a 0%, #111827 60%, #090d1f 100%)",
+        "harvest-moon": "linear-gradient(180deg, #0f172a 0%, #1e1b4b 58%, #451a03 100%)",
+        "golden-lantern": "linear-gradient(135deg, #172554 0%, #451a03 65%, #1c1917 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buona Festa di Metà Autunno!",
+      "messages": [
+        "Che la luce della luna piena porti armonia, gratitudine e tanta gioia nel riunirsi con chi ami.",
+        "Ti auguro una serata dolce e serena, illuminata dalle lanterne e da splendidi momenti insieme."
+      ]
+    },
+    "en": {
+      "title": "Happy Mid-Autumn Festival!",
+      "messages": [
+        "May the bright full moon bring harmony, warmth, and joyful reunions with the people you love.",
+        "Wishing you a peaceful evening filled with glowing lanterns, gratitude, and sweet memories!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Festival del Medio Otoño!",
+      "messages": [
+        "Que la luz de la luna llena traiga armonía, calidez y felices reencuentros con tus seres queridos.",
+        "Te deseo una velada serena iluminada por farolillos, gratitud y dulces momentos."
+      ]
+    },
+    "fr": {
+      "title": "Joyeuse Fête de la Mi-Automne !",
+      "messages": [
+        "Que l'éclat de la pleine lune apporte harmonie, chaleur et de joyeuses retrouvailles auprès de tes proches.",
+        "Je te souhaite une douce soirée illuminée de lanternes, de gratitude et de beaux souvenirs !"
+      ]
+    },
+    "de": {
+      "title": "Frohes Mondfest!",
+      "messages": [
+        "Möge der helle Vollmond dir Harmonie, Wärme und glückliche Momente im Kreise deiner Liebsten schenken.",
+        "Ich wünsche dir einen ruhigen Abend voller leuchtender Laternen, Dankbarkeit und süßer Erinnerungen!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Festival do Meio do Outono!",
+      "messages": [
+        "Que a luz da lua cheia traga harmonia, aconchego e felizes reencontros com quem você ama.",
+        "Desejo uma noite serena iluminada por lanternas, gratidão e doces lembranças!"
+      ]
+    },
+    "uk": {
+      "title": "Зі Святом середини осені!",
+      "messages": [
+        "Нехай яскрава повня принесе гармонію, тепло та радісні зустрічі з найріднішими.",
+        "Бажаю затишного вечора, осяяного ліхтариками, вдячністю й добрими спогадами!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "مهرجان منتصف الخريف سعيد!",
+      "messages": [
+        "أتمنى أن يحمل لك بدر هذه الليلة الوئام والدفء واللقاءات السعيدة مع من تحب.",
+        "أمسية هادئة تضيئها الفوانيس والامتنان والذكريات الجميلة!"
+      ]
+    },
+    "hi": {
+      "title": "शरद मध्य उत्सव की शुभकामनाएँ!",
+      "messages": [
+        "पूर्णिमा के इस उज्ज्वल चंद्रमा की रोशनी आपके जीवन में सौहार्द, अपनों का साथ और खुशियाँ लेकर आए।",
+        "चमकती लालटेन, कृतज्ञता और मधुर यादों से भरी एक शांत शाम की शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "素敵な中秋の名月を！",
+      "messages": [
+        "明るく満ちた月明かりが、あなたと大切な人たちに穏やかな調和と幸せを運んでくれますように。",
+        "温かな灯りと感謝に包まれる、心地よい秋の夜をお過ごしください。"
+      ]
+    },
+    "zh": {
+      "title": "中秋快乐！",
+      "messages": [
+        "但愿人长久，千里共婵娟。祝你和家人阖家团圆、平安幸福！",
+        "愿明月照亮你的生活，带来温暖、顺遂与甜蜜的相聚时光。"
+      ]
+    }
+  }
+}

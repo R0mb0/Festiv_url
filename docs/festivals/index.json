@@ -90,6 +90,42 @@
       "icon": "🎭",
       "category": "cultural",
       "file": "festivals/carnival.json"
+    },
+    {
+      "id": "tanabata",
+      "icon": "🎋",
+      "category": "cultural",
+      "file": "festivals/tanabata.json"
+    },
+    {
+      "id": "hanami",
+      "icon": "🌸",
+      "category": "seasonal",
+      "file": "festivals/hanami.json"
+    },
+    {
+      "id": "holi",
+      "icon": "🎨",
+      "category": "cultural",
+      "file": "festivals/holi.json"
+    },
+    {
+      "id": "nowruz",
+      "icon": "🌷",
+      "category": "cultural",
+      "file": "festivals/nowruz.json"
+    },
+    {
+      "id": "mid-autumn",
+      "icon": "🥮",
+      "category": "cultural",
+      "file": "festivals/mid-autumn.json"
+    },
+    {
+      "id": "hanukkah",
+      "icon": "🕎",
+      "category": "cultural",
+      "file": "festivals/hanukkah.json"
     }
   ]
 }
