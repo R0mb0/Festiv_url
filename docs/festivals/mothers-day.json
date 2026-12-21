@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "mothers-day",
+  "icon": "💐",
+  "defaults": {
+    "intro": "gift",
+    "font": "handwriting",
+    "effect": "confetti",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 252, 253, 0.92)",
+      "textPrimary": "#500724",
+      "textSecondary": "#831843",
+      "accent": "#be185d",
+      "cardBorder": "rgba(190, 24, 93, 0.18)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fce7f3 0%, #fef3c7 55%, #ede9fe 100%)",
+        "bouquet": "linear-gradient(135deg, #fbcfe8 0%, #bbf7d0 100%)",
+        "soft-peach": "linear-gradient(135deg, #ffedd5 0%, #fce7f3 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(42, 16, 36, 0.88)",
+      "textPrimary": "#fdf2f8",
+      "textSecondary": "#fbcfe8",
+      "accent": "#db2777",
+      "cardBorder": "rgba(244, 114, 182, 0.28)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #831843 0%, #3b0726 58%, #160612 100%)",
+        "evening-garden": "linear-gradient(135deg, #3b0764 0%, #831843 55%, #064e3b 100%)",
+        "berry": "linear-gradient(180deg, #1f0a1d 0%, #500724 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buona Festa della Mamma!",
+      "messages": [
+        "Grazie per il tuo amore infinito, la pazienza e la forza con cui ci sostieni ogni giorno. Ti voglio un mondo di bene!",
+        "Sei un punto di riferimento insostituibile: ti auguro una giornata piena di coccole, fiori e sorrisi."
+      ]
+    },
+    "en": {
+      "title": "Happy Mother's Day!",
+      "messages": [
+        "Thank you for your endless love, patience, and strength every single day. You mean the world to me!",
+        "Wishing you a relaxing day filled with flowers, warm hugs, and all the appreciation you deserve."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Día de la Madre!",
+      "messages": [
+        "Gracias por tu amor infinito, tu paciencia y tu fuerza de cada día. ¡Te quiero muchísimo!",
+        "Te deseo un día lleno de flores, abrazos y todo el cariño que tanto mereces."
+      ]
+    },
+    "fr": {
+      "title": "Bonne Fête des Mères !",
+      "messages": [
+        "Merci pour ton amour infini, ta patience et ta force au quotidien. Je t'aime très fort !",
+        "Je te souhaite une merveilleuse journée remplie de fleurs, de douceur et de sourires."
+      ]
+    },
+    "de": {
+      "title": "Alles Gute zum Muttertag!",
+      "messages": [
+        "Danke für deine unendliche Liebe, deine Geduld und deine Kraft an jedem einzelnen Tag. Ich hab dich sehr lieb!",
+        "Ich wünsche dir einen wundervollen, entspannten Tag voller Blumen, Umarmungen und Freude."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Dia das Mães!",
+      "messages": [
+        "Obrigado pelo seu amor infinito, paciência e força em todos os dias. Amo você demais!",
+        "Desejo um dia tranquilo, cheio de flores, abraços e todo o carinho que você merece."
+      ]
+    },
+    "uk": {
+      "title": "З Днем матері!",
+      "messages": [
+        "Дякую за твою безмежну любов, терпіння та підтримку щодня. Дуже тебе люблю!",
+        "Бажаю тобі теплого дня, сповненого квітів, усмішок і заслуженого відпочинку."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد أم سعيد!",
+      "messages": [
+        "شكراً على حبك اللامحدود وصبرك وقوتك في كل يوم. أنتِ أغلى ما في الحياة!",
+        "أتمنى لكِ يوماً هادئاً مليئاً بالورود والابتسامات وكل التقدير الذي تستحقينه."
+      ]
+    },
+    "hi": {
+      "title": "मदर्स डे की हार्दिक शुभकामनाएँ!",
+      "messages": [
+        "हर दिन आपके असीम प्यार, धैर्य और संबल के लिए दिल से धन्यवाद। आप सच में सबसे खास हैं!",
+        "आपके लिए फूलों, मुस्कान और ढेर सारी खुशियाँ से भरे एक सुकून भरे दिन की शुभकामनाएँ।"
+      ]
+    },
+    "ja": {
+      "title": "母の日おめでとう！",
+      "messages": [
+        "いつも大きな愛情と優しさで支えてくれて本当にありがとう。ずっと元気でいてね！",
+        "花と笑顔に包まれる、ゆったり幸せな一日になりますように。"
+      ]
+    },
+    "zh": {
+      "title": "母亲节快乐！",
+      "messages": [
+        "谢谢你一直以来的包容、付出与无私的爱，你是我最珍贵的人。",
+        "愿你拥有一个被鲜花、笑容与温暖包围的惬意节日！"
+      ]
+    }
+  }
+}

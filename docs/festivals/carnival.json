@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "carnival",
+  "icon": "🎭",
+  "defaults": {
+    "intro": "envelope",
+    "font": "display",
+    "effect": "confetti",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 255, 255, 0.9)",
+      "textPrimary": "#3b0764",
+      "textSecondary": "#4c1d95",
+      "accent": "#7e22ce",
+      "cardBorder": "rgba(126, 34, 206, 0.22)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fde047 0%, #f9a8d4 48%, #a5f3fc 100%)",
+        "parade": "linear-gradient(135deg, #ddd6fe 0%, #fde68a 50%, #bbf7d0 100%)",
+        "confetti-sky": "linear-gradient(135deg, #fecaca 0%, #fef08a 50%, #c7d2fe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(26, 12, 46, 0.88)",
+      "textPrimary": "#fdf4ff",
+      "textSecondary": "#e9d5ff",
+      "accent": "#9333ea",
+      "cardBorder": "rgba(250, 204, 21, 0.32)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #6b21a8 0%, #1e1b4b 58%, #0f172a 100%)",
+        "venice-night": "linear-gradient(135deg, #064e3b 0%, #581c87 52%, #713f12 100%)",
+        "masquerade": "linear-gradient(180deg, #171029 0%, #4c1d95 55%, #831843 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Carnevale!",
+      "messages": [
+        "Tra coriandoli, maschere e dolcetti, ti auguro giornate super allegre e piene di colori!",
+        "A Carnevale ogni scherzo vale: goditi tutta la spensieratezza e l'energia della festa!"
+      ]
+    },
+    "en": {
+      "title": "Happy Carnival!",
+      "messages": [
+        "Wishing you days bursting with bright colors, music, masks, and endless confetti!",
+        "Let the celebration roll—enjoy the laughter, energy, and joyful spirit of Carnival!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Carnaval!",
+      "messages": [
+        "¡Entre confeti, disfraces y música, te deseo unos días llenos de color y alegría!",
+        "Disfruta al máximo de la magia, las risas y toda la energía del Carnaval."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Carnaval !",
+      "messages": [
+        "Entre confettis, masques et musique, je te souhaite des journées hautes en couleur !",
+        "Profite pleinement de la bonne humeur, des rires et de l'énergie festive du Carnaval !"
+      ]
+    },
+    "de": {
+      "title": "Schöne Karnevalszeit!",
+      "messages": [
+        "Zwischen Konfetti, Kostümen und Musik wünsche ich dir bunt-fröhliche Tage voller Spaß!",
+        "Genieß die ausgelassene Stimmung, das Lachen und die bunte Energie des Karnevals!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Carnaval!",
+      "messages": [
+        "Entre confetes, fantasias e música, desejo dias cheios de cor, ritmo e muita alegria!",
+        "Aproveite cada momento com boas risadas e a energia contagiante do Carnaval!"
+      ]
+    },
+    "uk": {
+      "title": "Веселого карнавалу!",
+      "messages": [
+        "Серед конфеті, масок і музики бажаю тобі яскравих днів, сповнених барв і веселощів!",
+        "Насолоджуйся святковим настроєм, сміхом і безтурботною енергією карнавалу!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "كرنفال سعيد!",
+      "messages": [
+        "بين الألوان الزاهية والموسيقى والأجواء الاحتفالية، أتمنى لك أياماً مليئة بالفرح والحيوية!",
+        "استمتع بروح الكرنفال المبهجة والضحكات والذكريات الجميلة."
+      ]
+    },
+    "hi": {
+      "title": "कार्निवल की शुभकामनाएँ!",
+      "messages": [
+        "रंगों, संगीत, कन्फ़ेटी और उल्लास से भरे शानदार कार्निवल दिनों की शुभकामनाएँ!",
+        "हँसी, ऊर्जा और उत्सव की मस्ती का पूरा आनंद लें!"
+      ]
+    },
+    "ja": {
+      "title": "楽しいカーニバルを！",
+      "messages": [
+        "カラフルな紙吹雪と音楽に包まれて、最高に賑やかで笑顔あふれる時間を過ごしてね！",
+        "明るいエネルギーとワクワクがはじける素敵なカーニバルになりますように。"
+      ]
+    },
+    "zh": {
+      "title": "狂欢节快乐！",
+      "messages": [
+        "在缤纷彩纸、面具与音乐之中，祝你度过充满色彩与欢笑的快乐时光！",
+        "尽情享受狂欢节的活力、喜悦与热烈的节日氛围吧！"
+      ]
+    }
+  }
+}

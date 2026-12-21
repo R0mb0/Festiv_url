@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "fathers-day",
+  "icon": "👔",
+  "defaults": {
+    "intro": "envelope",
+    "font": "serif",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(248, 250, 252, 0.92)",
+      "textPrimary": "#0f172a",
+      "textSecondary": "#334155",
+      "accent": "#1d4ed8",
+      "cardBorder": "rgba(29, 78, 216, 0.2)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #dbeafe 0%, #e0f2fe 52%, #e2e8f0 100%)",
+        "breeze": "linear-gradient(135deg, #ccfbf1 0%, #dbeafe 100%)",
+        "warm-slate": "linear-gradient(135deg, #f1f5f9 0%, #fde68a 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(15, 23, 42, 0.9)",
+      "textPrimary": "#f1f5f9",
+      "textSecondary": "#cbd5e1",
+      "accent": "#2563eb",
+      "cardBorder": "rgba(96, 165, 250, 0.28)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #1e3a8a 0%, #0f172a 60%, #020617 100%)",
+        "denim": "linear-gradient(135deg, #0f172a 0%, #1e40af 60%, #1e293b 100%)",
+        "forest-navy": "linear-gradient(135deg, #064e3b 0%, #0f172a 58%, #1e3a8a 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buona Festa del Papà!",
+      "messages": [
+        "Grazie per esserci sempre con i tuoi consigli, il tuo esempio e la tua ironia. Sei un grande papà!",
+        "Ti auguro una giornata serena, piena di riposo, affetto e tutto ciò che ti fa sorridere."
+      ]
+    },
+    "en": {
+      "title": "Happy Father's Day!",
+      "messages": [
+        "Thank you for always being there with your wisdom, humor, and steady support. You're the best!",
+        "Wishing you a relaxed day full of laughter, appreciation, and moments you truly enjoy."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Día del Padre!",
+      "messages": [
+        "Gracias por estar siempre ahí con tus consejos, tu ejemplo y tu buen humor. ¡Eres un gran padre!",
+        "Te deseo un día tranquilo, lleno de cariño, risas y todo lo que te hace feliz."
+      ]
+    },
+    "fr": {
+      "title": "Bonne Fête des Pères !",
+      "messages": [
+        "Merci d'être toujours là avec tes conseils, ton exemple et ton humour. Tu es un super papa !",
+        "Je te souhaite une belle journée pleine de détente, de rires et de bons moments."
+      ]
+    },
+    "de": {
+      "title": "Alles Gute zum Vatertag!",
+      "messages": [
+        "Danke, dass du mit deinem Rat, deinem Vorbild und deinem Humor immer für mich da bist!",
+        "Ich wünsche dir einen entspannten Tag voller Lachen, Anerkennung und schöner Momente."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Dia dos Pais!",
+      "messages": [
+        "Obrigado por estar sempre presente com seus conselhos, exemplo e bom humor. Você é um grande pai!",
+        "Desejo um dia tranquilo, repleto de carinho, risadas e momentos especiais."
+      ]
+    },
+    "uk": {
+      "title": "З Днем батька!",
+      "messages": [
+        "Дякую за твою мудрість, підтримку, приклад і почуття гумору. Ти найкращий тато!",
+        "Бажаю спокійного та приємного дня, сповненого радості, тепла й заслуженого відпочинку."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "عيد أب سعيد!",
+      "messages": [
+        "شكراً لوجودك الدائم بنصائحك وحكمتك ودعمك المستمر. أنت قدوة رائعة!",
+        "أتمنى لك يوماً مريحاً ومليئاً بالضحك والمحبة والتقدير الذي تستحقه."
+      ]
+    },
+    "hi": {
+      "title": "फ़ादर्स डे की हार्दिक शुभकामनाएँ!",
+      "messages": [
+        "आपके मार्गदर्शन, सहारे और मुस्कान के लिए दिल से शुक्रिया। आप सच में सर्वश्रेष्ठ हैं!",
+        "आपके लिए सुकून, हँसी और अपनों के प्यार से भरे एक शानदार दिन की शुभकामनाएँ।"
+      ]
+    },
+    "ja": {
+      "title": "父の日おめでとう！",
+      "messages": [
+        "いつも頼もしく見守ってくれてありがとう。体に気をつけて、これからも元気でいてね。",
+        "ゆっくりリフレッシュできる、穏やかで楽しい一日になりますように。"
+      ]
+    },
+    "zh": {
+      "title": "父亲节快乐！",
+      "messages": [
+        "谢谢你一直以来的教导、担当与支持，你永远是我最坚实的后盾。",
+        "愿你度过一个轻松自在、充满欢笑与陪伴的美好一天！"
+      ]
+    }
+  }
+}

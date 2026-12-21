@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "halloween",
+  "icon": "🎃",
+  "defaults": {
+    "intro": "envelope",
+    "font": "display",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 250, 243, 0.92)",
+      "textPrimary": "#2e1065",
+      "textSecondary": "#581c87",
+      "accent": "#c2410c",
+      "cardBorder": "rgba(194, 65, 12, 0.24)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #ffedd5 0%, #fed7aa 50%, #e9d5ff 100%)",
+        "pumpkin-patch": "linear-gradient(135deg, #fde68a 0%, #fdba74 100%)",
+        "autumn-mist": "linear-gradient(135deg, #e2e8f0 0%, #ffedd5 55%, #ddd6fe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(23, 12, 34, 0.9)",
+      "textPrimary": "#fff7ed",
+      "textSecondary": "#fed7aa",
+      "accent": "#ea580c",
+      "cardBorder": "rgba(251, 146, 60, 0.34)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #581c87 0%, #1c1028 58%, #09060e 100%)",
+        "spooky-night": "linear-gradient(180deg, #09060e 0%, #2e1065 62%, #431407 100%)",
+        "jack-o-lantern": "linear-gradient(135deg, #1c1917 0%, #431407 52%, #3b0764 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Halloween!",
+      "messages": [
+        "Ti auguro una serata da brividi… ma solo per le risate e i dolci! Dolcetto o scherzetto?",
+        "Che questa notte di zucche accese e mistero sia super divertente e piena di sorprese!"
+      ]
+    },
+    "en": {
+      "title": "Happy Halloween!",
+      "messages": [
+        "Wishing you a spooktacular night filled with treats, laughs, and just the right amount of chills!",
+        "Trick or treat? Hope your evening glows with fun, costumes, and sweet surprises!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Halloween!",
+      "messages": [
+        "Te deseo una noche escalofriantemente divertida, llena de risas y muchos dulces. ¿Truco o trato?",
+        "Que esta noche de calabazas y misterio esté repleta de diversión y grandes sorpresas."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Halloween !",
+      "messages": [
+        "Je te souhaite une soirée délicieusement effrayante, pleine de rires et de friandises !",
+        "Des bonbons ou un sort ? Que cette nuit mystérieuse soit remplie de surprises amusantes !"
+      ]
+    },
+    "de": {
+      "title": "Fröhliches Halloween!",
+      "messages": [
+        "Ich wünsche dir eine schaurig-schöne Nacht voller Spaß, Lachen und Süßigkeiten. Süßes oder Saures?",
+        "Möge dieser mystische Abend voller leuchtender Kürbisse und cooler Überraschungen sein!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Halloween!",
+      "messages": [
+        "Desejo uma noite assustadoramente divertida, cheia de risadas e muitos doces. Doçura ou travessura?",
+        "Que esta noite de abóboras iluminadas traga muita diversão e ótimas surpresas!"
+      ]
+    },
+    "uk": {
+      "title": "Щасливого Гелловіну!",
+      "messages": [
+        "Бажаю моторошно веселого вечора, сповненого сміху, солодощів і класних вражень!",
+        "Гаманець чи життя? Нехай ця містична ніч подарує море позитиву та сюрпризів!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "هالوين سعيد!",
+      "messages": [
+        "أتمنى لك ليلة ممتعة مليئة بالضحك والحلويات والمفاجآت اللطيفة!",
+        "مفاجآت جميلة وأجواء احتفالية مشوّقة تضيء سهرتك هذا المساء."
+      ]
+    },
+    "hi": {
+      "title": "हैलोवीन की शुभकामनाएँ!",
+      "messages": [
+        "आपको हँसी, मस्ती, मिठाइयों और हल्के-फुल्के रोमांच से भरी शानदार हैलोवीन रात की शुभकामनाएँ!",
+        "ट्रिक या ट्रीट? उम्मीद है आपकी यह शाम मज़ेदार सरप्राइज़ से भरी रहेगी!"
+      ]
+    },
+    "ja": {
+      "title": "ハッピーハロウィン！",
+      "messages": [
+        "お菓子と笑い声があふれる、最高に楽しいハロウィンの夜になりますように！",
+        "トリック・オア・トリート！ワクワクする素敵な夜を過ごしてね。"
+      ]
+    },
+    "zh": {
+      "title": "万圣节快乐！",
+      "messages": [
+        "祝你度过一个充满欢笑、糖果与惊喜的趣味万圣夜！",
+        "不给糖就捣蛋！愿这个神秘的夜晚带给你满满快乐。"
+      ]
+    }
+  }
+}

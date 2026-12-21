@@ -54,6 +54,42 @@
       "icon": "🏮",
       "category": "cultural",
       "file": "festivals/natsu-matsuri.json"
+    },
+    {
+      "id": "valentines-day",
+      "icon": "💖",
+      "category": "personal",
+      "file": "festivals/valentines-day.json"
+    },
+    {
+      "id": "halloween",
+      "icon": "🎃",
+      "category": "seasonal",
+      "file": "festivals/halloween.json"
+    },
+    {
+      "id": "mothers-day",
+      "icon": "💐",
+      "category": "personal",
+      "file": "festivals/mothers-day.json"
+    },
+    {
+      "id": "fathers-day",
+      "icon": "👔",
+      "category": "personal",
+      "file": "festivals/fathers-day.json"
+    },
+    {
+      "id": "graduation",
+      "icon": "🎓",
+      "category": "personal",
+      "file": "festivals/graduation.json"
+    },
+    {
+      "id": "carnival",
+      "icon": "🎭",
+      "category": "cultural",
+      "file": "festivals/carnival.json"
     }
   ]
 }
