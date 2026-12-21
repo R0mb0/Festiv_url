@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "diwali",
+  "icon": "🪔",
+  "defaults": {
+    "intro": "seal",
+    "font": "elegant",
+    "effect": "sparkles",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 251, 235, 0.92)",
+      "textPrimary": "#451a03",
+      "textSecondary": "#78350f",
+      "accent": "#d97706",
+      "cardBorder": "rgba(217, 119, 6, 0.25)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fef3c7 0%, #fed7aa 50%, #fbcfe8 100%)",
+        "marigold": "linear-gradient(135deg, #fde68a 0%, #fdba74 100%)",
+        "lotus": "linear-gradient(135deg, #fae8ff 0%, #fef3c7 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(28, 16, 48, 0.88)",
+      "textPrimary": "#fef9c3",
+      "textSecondary": "#fcd34d",
+      "accent": "#f59e0b",
+      "cardBorder": "rgba(251, 191, 36, 0.34)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #581c87 0%, #1e1035 55%, #0c0714 100%)",
+        "diya-glow": "linear-gradient(135deg, #3b0764 0%, #7c2d12 55%, #1c1917 100%)",
+        "rangoli": "linear-gradient(135deg, #4c1d95 0%, #831843 55%, #451a03 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon Diwali!",
+      "messages": [
+        "Che la luce delle lampade illumini il tuo cammino portando pace, gioia e prosperità.",
+        "Ti auguro una Festa delle Luci piena di calore, sorrisi e nuovi splendidi inizi."
+      ]
+    },
+    "en": {
+      "title": "Happy Diwali!",
+      "messages": [
+        "May the light of every diya brighten your path with peace, joy, and prosperity.",
+        "Wishing you a Festival of Lights filled with warmth, laughter, and bright new beginnings."
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Diwali!",
+      "messages": [
+        "Que la luz de las lámparas ilumine tu camino con paz, alegría y prosperidad.",
+        "Te deseo una Fiesta de las Luces llena de calidez, sonrisas y nuevos comienzos."
+      ]
+    },
+    "fr": {
+      "title": "Joyeux Diwali !",
+      "messages": [
+        "Que la lumière de chaque lampe éclaire ton chemin de paix, de joie et de prospérité.",
+        "Je te souhaite une Fête des Lumières pleine de chaleur et de beaux nouveaux départs."
+      ]
+    },
+    "de": {
+      "title": "Frohes Diwali!",
+      "messages": [
+        "Möge das Licht der Lampen deinen Weg mit Frieden, Freude und Wohlstand erhellen.",
+        "Ich wünsche dir ein Lichterfest voller Wärme, Lachen und strahlender Neuanfänge."
+      ]
+    },
+    "pt": {
+      "title": "Feliz Diwali!",
+      "messages": [
+        "Que a luz das lamparinas ilumine o seu caminho com paz, alegria e prosperidade.",
+        "Desejo um Festival das Luzes repleto de carinho e ótimos recomeços."
+      ]
+    },
+    "uk": {
+      "title": "Щасливого Дівалі!",
+      "messages": [
+        "Нехай світло вогнів осяє ваш шлях миром, радістю та добробутом.",
+        "Бажаю теплого Свята світла, сповненого усмішок і добрих починань."
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "ديوالي سعيد!",
+      "messages": [
+        "أتمنى أن تضيء أنوار هذا العيد دربك بالسلام والفرح والازدهار.",
+        "مهرجان أضواء سعيد مليء بالدفء والابتسامات والبدايات المشرقة."
+      ]
+    },
+    "hi": {
+      "title": "दीपावली की हार्दिक शुभकामनाएँ!",
+      "messages": [
+        "दीपों का यह पावन प्रकाश आपके जीवन को सुख, शांति, समृद्धि और खुशियों से रोशन करे।",
+        "आपको और आपके परिवार को रोशनी के इस त्योहार और नई शुरुआत की ढेर सारी शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "ハッピー・ディワリ！",
+      "messages": [
+        "灯りの温かな光があなたの毎日を平和と喜び、豊かさで照らしますように。",
+        "笑顔あふれる素晴らしい光の祭りになりますように！"
+      ]
+    },
+    "zh": {
+      "title": "排灯节快乐！",
+      "messages": [
+        "愿盏盏明灯照亮你的前路，带来平安、喜悦与繁荣。",
+        "祝你度过一个温暖灿烂、充满希望与欢笑的排灯节！"
+      ]
+    }
+  }
+}

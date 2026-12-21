@@ -18,6 +18,24 @@
       "icon": "🎆",
       "category": "global",
       "file": "festivals/new-year.json"
+    },
+    {
+      "id": "lunar-new-year",
+      "icon": "🧧",
+      "category": "cultural",
+      "file": "festivals/lunar-new-year.json"
+    },
+    {
+      "id": "diwali",
+      "icon": "🪔",
+      "category": "cultural",
+      "file": "festivals/diwali.json"
+    },
+    {
+      "id": "eid",
+      "icon": "🌙",
+      "category": "cultural",
+      "file": "festivals/eid.json"
     }
   ]
 }

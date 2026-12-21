@@ -316,6 +316,13 @@
 
     document.getElementById('error-message').textContent = detail || uiStrings.errorNotFound;
     document.getElementById('error-stage').classList.remove('hidden');
+    const fab = document.getElementById('create-own-link');
+    const fabLabel = document.getElementById('create-own-label');
+    if (fab && fabLabel) {
+      fabLabel.textContent = uiStrings.createOwn || FALLBACK_UI.createOwn;
+      fab.href = '?mode=create';
+      fab.classList.remove('hidden');
+    }
   }
 
   async function loadJsonSafe(url, fallback = null) {
@@ -328,8 +335,19 @@
     }
   }
 
+  function registerServiceWorker(isPreview) {
+    if (isPreview || !('serviceWorker' in navigator)) return;
+    if (!location.protocol.startsWith('http')) return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {
+        // Silenzioso se bloccato dalle impostazioni del browser
+      });
+    });
+  }
+
   async function init() {
     const params = new URLSearchParams(window.location.search);
+    registerServiceWorker(params.get('preview') === '1');
     const uiDict = await loadJsonSafe('i18n/ui.json', {});
 
     // Routing automatico: root o ?mode=create -> Builder
