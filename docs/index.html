@@ -6,71 +6,251 @@
   <title>Greeting Card</title>
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/builder.css">
 </head>
 <body class="loading">
-  <!-- Canvas particellare a tutto schermo (trasparente, 100% offline) -->
-  <canvas id="effects-canvas" class="effects-canvas" aria-hidden="true"></canvas>
 
-  <main id="app" class="app-container">
+  <!-- =====================================================
+       MODALITÀ VISUALIZZAZIONE (BIGLIETTO)
+       ===================================================== -->
+  <div id="viewer-shell" class="viewer-shell hidden">
+    <!-- Canvas particellare a tutto schermo (trasparente, 100% offline) -->
+    <canvas id="effects-canvas" class="effects-canvas" aria-hidden="true"></canvas>
 
-    <!-- Schermata di apertura interattiva -->
-    <section id="intro-stage" class="stage hidden" aria-live="polite">
-      <button id="open-trigger" class="opener-btn" type="button">
+    <main id="app" class="app-container">
 
-        <!-- 1. Busta animata -->
-        <span class="opener-visual visual-envelope hidden" aria-hidden="true">
-          <span class="env-back"></span>
-          <span class="env-letter">
-            <span class="env-letter-icon opener-dynamic-icon"></span>
+      <!-- Schermata di apertura interattiva -->
+      <section id="intro-stage" class="stage hidden" aria-live="polite">
+        <button id="open-trigger" class="opener-btn" type="button">
+
+          <!-- 1. Busta animata -->
+          <span class="opener-visual visual-envelope hidden" aria-hidden="true">
+            <span class="env-back"></span>
+            <span class="env-letter">
+              <span class="env-letter-icon opener-dynamic-icon"></span>
+            </span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
           </span>
-          <span class="env-front"></span>
-          <span class="env-flap"></span>
-        </span>
 
-        <!-- 2. Pacco regalo animato -->
-        <span class="opener-visual visual-gift hidden" aria-hidden="true">
-          <span class="gift-glow"></span>
-          <span class="gift-lid">
-            <span class="gift-bow"></span>
+          <!-- 2. Pacco regalo animato -->
+          <span class="opener-visual visual-gift hidden" aria-hidden="true">
+            <span class="gift-glow"></span>
+            <span class="gift-lid">
+              <span class="gift-bow"></span>
+            </span>
+            <span class="gift-box">
+              <span class="gift-ribbon-v"></span>
+            </span>
           </span>
-          <span class="gift-box">
-            <span class="gift-ribbon-v"></span>
+
+          <!-- 3. Invito con sigillo di ceralacca -->
+          <span class="opener-visual visual-seal hidden" aria-hidden="true">
+            <span class="seal-door seal-door-left"></span>
+            <span class="seal-door seal-door-right"></span>
+            <span class="seal-wax">
+              <span class="opener-dynamic-icon"></span>
+            </span>
           </span>
-        </span>
 
-        <!-- 3. Invito con sigillo di ceralacca -->
-        <span class="opener-visual visual-seal hidden" aria-hidden="true">
-          <span class="seal-door seal-door-left"></span>
-          <span class="seal-door seal-door-right"></span>
-          <span class="seal-wax">
-            <span class="opener-dynamic-icon"></span>
-          </span>
-        </span>
+          <span id="opener-to" class="opener-to hidden"></span>
+          <span id="opener-cta" class="opener-cta">Open</span>
+        </button>
+      </section>
 
-        <span id="opener-to" class="opener-to hidden"></span>
-        <span id="opener-cta" class="opener-cta">Open</span>
-      </button>
-    </section>
+      <!-- Biglietto di auguri vero e proprio -->
+      <article id="card-stage" class="card hidden" aria-live="polite">
+        <div id="card-icon" class="card-icon" aria-hidden="true"></div>
+        <p id="card-to" class="card-to hidden"></p>
+        <h1 id="card-title" class="card-title"></h1>
+        <p id="card-message" class="card-message"></p>
+        <p id="card-from" class="card-from hidden"></p>
+      </article>
 
-    <!-- Biglietto di auguri vero e proprio -->
-    <article id="card-stage" class="card hidden" aria-live="polite">
-      <div id="card-icon" class="card-icon" aria-hidden="true"></div>
-      <p id="card-to" class="card-to hidden"></p>
-      <h1 id="card-title" class="card-title"></h1>
-      <p id="card-message" class="card-message"></p>
-      <p id="card-from" class="card-from hidden"></p>
-    </article>
+      <!-- Gestione errori elegante -->
+      <section id="error-stage" class="card hidden" role="alert">
+        <div class="card-icon" aria-hidden="true">🔍</div>
+        <h1 class="card-title">Festival not found</h1>
+        <p id="error-message" class="card-message"></p>
+      </section>
 
-    <!-- Gestione errori elegante -->
-    <section id="error-stage" class="card hidden" role="alert">
-      <div class="card-icon" aria-hidden="true">🔍</div>
-      <h1 class="card-title">Festival not found</h1>
-      <p id="error-message" class="card-message"></p>
-    </section>
+    </main>
 
-  </main>
+    <!-- Tasto discreto per creare un nuovo biglietto (nascosto in preview) -->
+    <a id="create-own-link" class="create-own-fab hidden" href="?mode=create">
+      <span aria-hidden="true">✨</span>
+      <span id="create-own-label">Create your own</span>
+    </a>
+  </div>
+
+  <!-- =====================================================
+       MODALITÀ CREATORE (BUILDER)
+       ===================================================== -->
+  <div id="builder-shell" class="builder-shell hidden">
+    <header class="builder-header">
+      <div class="builder-brand">
+        <span class="builder-logo" aria-hidden="true">🎉</span>
+        <div>
+          <h1 id="b-heading" class="builder-title">Create your greeting card</h1>
+          <p id="b-subtitle" class="builder-subtitle">Customize your card and share a single link.</p>
+        </div>
+      </div>
+      <button id="b-reset-btn" class="b-btn b-btn-ghost" type="button">Reset</button>
+    </header>
+
+    <div class="builder-layout">
+      <!-- Pannello controlli -->
+      <aside class="builder-panel">
+        <form id="b-form" class="b-form" autocomplete="off">
+
+          <section class="b-section">
+            <h2 id="b-sec-message" class="b-section-title">Message</h2>
+
+            <div class="b-field">
+              <label for="b-festival" id="b-lbl-festival">Festival</label>
+              <select id="b-festival"></select>
+            </div>
+
+            <div class="b-field">
+              <label for="b-lang" id="b-lbl-lang">Language</label>
+              <select id="b-lang"></select>
+            </div>
+
+            <div id="b-year-group" class="b-field hidden">
+              <label for="b-year" id="b-lbl-year">Year</label>
+              <input id="b-year" type="number" min="1900" max="2999" inputmode="numeric">
+            </div>
+
+            <div class="b-row">
+              <div class="b-field">
+                <label for="b-to" id="b-lbl-to">To</label>
+                <input id="b-to" type="text" maxlength="120">
+              </div>
+              <div class="b-field">
+                <label for="b-from" id="b-lbl-from">From</label>
+                <input id="b-from" type="text" maxlength="120">
+              </div>
+            </div>
+
+            <div class="b-field">
+              <label for="b-preset" id="b-lbl-preset">Preset message</label>
+              <select id="b-preset"></select>
+            </div>
+
+            <div class="b-field">
+              <div class="b-label-row">
+                <label for="b-msg" id="b-lbl-msg">Custom dedication (optional)</label>
+                <span id="b-msg-count" class="b-counter">0 / 500</span>
+              </div>
+              <textarea id="b-msg" rows="3" maxlength="500"></textarea>
+            </div>
+          </section>
+
+          <section class="b-section">
+            <h2 id="b-sec-style" class="b-section-title">Appearance & animation</h2>
+
+            <div class="b-row">
+              <div class="b-field">
+                <label for="b-theme" id="b-lbl-theme">Theme</label>
+                <select id="b-theme">
+                  <option value="auto" id="b-opt-theme-auto">Auto (device)</option>
+                  <option value="light" id="b-opt-theme-light">Light</option>
+                  <option value="dark" id="b-opt-theme-dark">Dark</option>
+                </select>
+              </div>
+              <div class="b-field">
+                <label for="b-bg" id="b-lbl-bg">Background</label>
+                <select id="b-bg"></select>
+              </div>
+            </div>
+
+            <div class="b-row">
+              <div class="b-field">
+                <label for="b-intro" id="b-lbl-intro">Opening</label>
+                <select id="b-intro">
+                  <option value="" id="b-opt-intro-default">Package default</option>
+                  <option value="envelope" id="b-opt-intro-envelope">Envelope</option>
+                  <option value="gift" id="b-opt-intro-gift">Gift box</option>
+                  <option value="seal" id="b-opt-intro-seal">Wax seal</option>
+                  <option value="none" id="b-opt-intro-none">None (direct)</option>
+                </select>
+              </div>
+              <div class="b-field">
+                <label for="b-effect" id="b-lbl-effect">Effect</label>
+                <select id="b-effect">
+                  <option value="" id="b-opt-effect-default">Package default</option>
+                  <option value="confetti" id="b-opt-effect-confetti">Confetti</option>
+                  <option value="snow" id="b-opt-effect-snow">Snow</option>
+                  <option value="fireworks" id="b-opt-effect-fireworks">Fireworks</option>
+                  <option value="sparkles" id="b-opt-effect-sparkles">Sparkles</option>
+                  <option value="none" id="b-opt-effect-none">None</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="b-row">
+              <div class="b-field">
+                <label for="b-font" id="b-lbl-font">Font style</label>
+                <select id="b-font">
+                  <option value="" id="b-opt-font-default">Package default</option>
+                  <option value="sans" id="b-opt-font-sans">Sans-serif</option>
+                  <option value="serif" id="b-opt-font-serif">Serif</option>
+                  <option value="elegant" id="b-opt-font-elegant">Elegant</option>
+                  <option value="handwriting" id="b-opt-font-handwriting">Handwriting</option>
+                  <option value="display" id="b-opt-font-display">Display</option>
+                  <option value="mono" id="b-opt-font-mono">Monospace</option>
+                </select>
+              </div>
+              <div class="b-field">
+                <label for="b-anim" id="b-lbl-anim">Motion</label>
+                <select id="b-anim">
+                  <option value="auto" id="b-opt-anim-auto">Auto (system)</option>
+                  <option value="1" id="b-opt-anim-on">Always on</option>
+                  <option value="0" id="b-opt-anim-off">Off</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <p id="b-error" class="b-error hidden" role="alert"></p>
+        </form>
+      </aside>
+
+      <!-- Pannello anteprima + condivisione -->
+      <section class="builder-preview-col">
+        <div class="preview-toolbar">
+          <span id="b-preview-title" class="preview-title">Live preview</span>
+          <div class="preview-modes">
+            <button id="b-show-card-btn" class="b-chip is-active" type="button">Card</button>
+            <button id="b-replay-intro-btn" class="b-chip" type="button">Replay opening</button>
+          </div>
+        </div>
+
+        <div class="preview-frame-wrap">
+          <iframe id="b-preview-frame" class="preview-frame" title="Greeting card preview"></iframe>
+        </div>
+
+        <div class="share-box">
+          <div class="b-label-row">
+            <label for="b-url-output" id="b-lbl-share-url" class="share-label">Shareable link</label>
+            <span id="b-url-length" class="b-counter">0 chars</span>
+          </div>
+
+          <input id="b-url-output" class="share-url-input" type="text" readonly>
+          <p id="b-url-warning" class="b-url-warning hidden"></p>
+
+          <div class="share-actions">
+            <button id="b-copy-btn" class="b-btn b-btn-primary" type="button">Copy link</button>
+            <button id="b-share-btn" class="b-btn b-btn-secondary hidden" type="button">Share</button>
+            <a id="b-open-link" class="b-btn b-btn-ghost" href="#" target="_blank" rel="noopener">Open</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <script src="js/effects.js"></script>
+  <script src="js/builder.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

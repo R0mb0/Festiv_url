@@ -1,0 +1,660 @@
+(() => {
+  'use strict';
+
+  const RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi']);
+  const WARN_URL_LEN = 1500;
+  const DANGER_URL_LEN = 2000;
+
+  const FALLBACK_LABELS = {
+    heading: 'Create your greeting card',
+    subtitle: 'Customize every detail and share a single link.',
+    reset: 'Reset',
+    sectionMessage: 'Message',
+    sectionStyle: 'Appearance & animation',
+    festival: 'Festival',
+    language: 'Language',
+    autoLang: "Automatic (recipient's browser)",
+    year: 'Year',
+    to: 'To',
+    toPlaceholder: 'e.g. Alex',
+    from: 'From',
+    fromPlaceholder: 'e.g. Sam',
+    presetMessage: 'Preset message',
+    optionLabel: 'Option',
+    customMessage: 'Custom dedication (optional)',
+    customMessagePlaceholder: 'Overrides the preset message above...',
+    theme: 'Theme',
+    themeAuto: 'Auto (device)',
+    themeLight: 'Light',
+    themeDark: 'Dark',
+    background: 'Background',
+    intro: 'Opening',
+    introDefault: 'Package default',
+    introEnvelope: 'Envelope',
+    introGift: 'Gift box',
+    introSeal: 'Wax seal',
+    introNone: 'None (direct)',
+    effect: 'Effect',
+    effectDefault: 'Package default',
+    effectConfetti: 'Confetti',
+    effectSnow: 'Snow',
+    effectFireworks: 'Fireworks',
+    effectSparkles: 'Sparkles',
+    effectNone: 'None',
+    font: 'Font style',
+    fontDefault: 'Package default',
+    fontSans: 'Sans-serif',
+    fontSerif: 'Serif',
+    fontElegant: 'Elegant',
+    fontHandwriting: 'Handwriting',
+    fontDisplay: 'Display',
+    fontMono: 'Monospace',
+    anim: 'Motion',
+    animAuto: 'Auto (system)',
+    animOn: 'Always on',
+    animOff: 'Off',
+    previewTitle: 'Live preview',
+    showCard: 'Card',
+    replayOpening: 'Replay opening',
+    shareLink: 'Shareable link',
+    copy: 'Copy link',
+    copied: 'Copied!',
+    share: 'Share',
+    openCard: 'Open',
+    charsUnit: 'chars',
+    urlWarn: 'This link is getting long; some messaging apps may shorten or trim it.',
+    urlDanger: 'Very long link (over 2,000 characters). Try shortening your custom dedication.',
+    loadError: 'Could not load the festival catalog.'
+  };
+
+  function getBrowserLanguages() {
+    return navigator.languages?.length
+      ? Array.from(navigator.languages)
+      : [navigator.language || 'en'];
+  }
+
+  function resolveLangKey(preferredList, dictionary) {
+    const available = Object.keys(dictionary || {});
+    if (!available.length) return 'en';
+
+    const candidates = [];
+    for (const item of preferredList) {
+      if (!item) continue;
+      const n = item.toLowerCase();
+      candidates.push(n, n.split('-')[0]);
+    }
+    candidates.push('en');
+
+    for (const c of candidates) {
+      if (available.includes(c)) return c;
+    }
+    return available[0];
+  }
+
+  function getAutoYear() {
+    const now = new Date();
+    return String(now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear());
+  }
+
+  function formatBgLabel(key) {
+    return key
+      .replaceAll('-', ' ')
+      .replace(/^./, (ch) => ch.toUpperCase());
+  }
+
+  function getNativeLangName(code) {
+    try {
+      const display = new Intl.DisplayNames([code], { type: 'language' });
+      const label = display.of(code);
+      if (label && label !== code) {
+        return `${label} (${code})`;
+      }
+    } catch {
+      // Fallback per browser datati
+    }
+    return code.toUpperCase();
+  }
+
+  function hasYearPlaceholder(festival) {
+    const dict = festival?.translations || {};
+    return Object.values(dict).some((entry) => {
+      if (entry.title?.includes('{year}')) return true;
+      if (Array.isArray(entry.messages) && entry.messages.some((m) => m.includes('{year}'))) {
+        return true;
+      }
+      return false;
+    });
+  }
+
+  function copyFallback(text) {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  async function init(uiDict, options = {}) {
+    const uiLang = resolveLangKey([options.requestedLang, ...getBrowserLanguages()], uiDict);
+    const uiRoot = uiDict[uiLang] || {};
+    const labels = {
+      ...FALLBACK_LABELS,
+      ...(uiDict.en?.builder || {}),
+      ...(uiRoot.builder || {})
+    };
+    const dir = uiRoot.dir || (RTL_LANGS.has(uiLang.split('-')[0]) ? 'rtl' : 'ltr');
+
+    document.documentElement.lang = uiLang;
+    document.documentElement.dir = dir;
+    document.title = labels.heading;
+    document.body.classList.add('mode-builder');
+
+    const el = (id) => document.getElementById(id);
+
+    // Applica testi UI localizzati
+    el('b-heading').textContent = labels.heading;
+    el('b-subtitle').textContent = labels.subtitle;
+    el('b-reset-btn').textContent = labels.reset;
+    el('b-sec-message').textContent = labels.sectionMessage;
+    el('b-sec-style').textContent = labels.sectionStyle;
+    el('b-lbl-festival').textContent = labels.festival;
+    el('b-lbl-lang').textContent = labels.language;
+    el('b-lbl-year').textContent = labels.year;
+    el('b-lbl-to').textContent = labels.to;
+    el('b-to').placeholder = labels.toPlaceholder;
+    el('b-lbl-from').textContent = labels.from;
+    el('b-from').placeholder = labels.fromPlaceholder;
+    el('b-lbl-preset').textContent = labels.presetMessage;
+    el('b-lbl-msg').textContent = labels.customMessage;
+    el('b-msg').placeholder = labels.customMessagePlaceholder;
+    el('b-lbl-theme').textContent = labels.theme;
+    el('b-opt-theme-auto').textContent = labels.themeAuto;
+    el('b-opt-theme-light').textContent = labels.themeLight;
+    el('b-opt-theme-dark').textContent = labels.themeDark;
+    el('b-lbl-bg').textContent = labels.background;
+    el('b-lbl-intro').textContent = labels.intro;
+    el('b-opt-intro-default').textContent = labels.introDefault;
+    el('b-opt-intro-envelope').textContent = labels.introEnvelope;
+    el('b-opt-intro-gift').textContent = labels.introGift;
+    el('b-opt-intro-seal').textContent = labels.introSeal;
+    el('b-opt-intro-none').textContent = labels.introNone;
+    el('b-lbl-effect').textContent = labels.effect;
+    el('b-opt-effect-default').textContent = labels.effectDefault;
+    el('b-opt-effect-confetti').textContent = labels.effectConfetti;
+    el('b-opt-effect-snow').textContent = labels.effectSnow;
+    el('b-opt-effect-fireworks').textContent = labels.effectFireworks;
+    el('b-opt-effect-sparkles').textContent = labels.effectSparkles;
+    el('b-opt-effect-none').textContent = labels.effectNone;
+    el('b-lbl-font').textContent = labels.font;
+    el('b-opt-font-default').textContent = labels.fontDefault;
+    el('b-opt-font-sans').textContent = labels.fontSans;
+    el('b-opt-font-serif').textContent = labels.fontSerif;
+    el('b-opt-font-elegant').textContent = labels.fontElegant;
+    el('b-opt-font-handwriting').textContent = labels.fontHandwriting;
+    el('b-opt-font-display').textContent = labels.fontDisplay;
+    el('b-opt-font-mono').textContent = labels.fontMono;
+    el('b-lbl-anim').textContent = labels.anim;
+    el('b-opt-anim-auto').textContent = labels.animAuto;
+    el('b-opt-anim-on').textContent = labels.animOn;
+    el('b-opt-anim-off').textContent = labels.animOff;
+    el('b-preview-title').textContent = labels.previewTitle;
+    el('b-show-card-btn').textContent = labels.showCard;
+    el('b-replay-intro-btn').textContent = labels.replayOpening;
+    el('b-lbl-share-url').textContent = labels.shareLink;
+    el('b-copy-btn').textContent = labels.copy;
+    el('b-share-btn').textContent = labels.share;
+    el('b-open-link').textContent = labels.openCard;
+    el('b-year').placeholder = getAutoYear();
+
+    if (typeof navigator.share === 'function') {
+      el('b-share-btn').classList.remove('hidden');
+    }
+
+    const festivalCache = new Map();
+    const state = {
+      festivalId: '',
+      lang: '',
+      theme: 'auto',
+      bg: '',
+      intro: '',
+      effect: '',
+      font: '',
+      anim: 'auto',
+      year: '',
+      messageIndex: 0,
+      to: '',
+      from: '',
+      msg: '',
+      previewMode: 'card' // 'card' | 'intro'
+    };
+
+    const baseUrl = new URL(window.location.pathname, window.location.origin);
+    const frame = el('b-preview-frame');
+    let reloadTimer = null;
+    let copyTimer = null;
+
+    function showBuilderError(message) {
+      const box = el('b-error');
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    // Carica catalogo feste e rispettivi JSON
+    let catalog = [];
+    try {
+      const res = await fetch('festivals/index.json');
+      if (!res.ok) throw new Error('Catalog HTTP error');
+      const data = await res.json();
+      catalog = Array.isArray(data.festivals) ? data.festivals : [];
+    } catch {
+      showBuilderError(labels.loadError);
+      return;
+    }
+
+    await Promise.all(catalog.map(async (item) => {
+      try {
+        const res = await fetch(item.file || `festivals/${item.id}.json`);
+        if (res.ok) {
+          festivalCache.set(item.id, await res.json());
+        }
+      } catch {
+        // Ignora pacchetti non raggiungibili
+      }
+    }));
+
+    const loadedFestivals = catalog.filter((item) => festivalCache.has(item.id));
+    if (!loadedFestivals.length) {
+      showBuilderError(labels.loadError);
+      return;
+    }
+
+    // Popola select feste con titolo localizzato
+    const festSelect = el('b-festival');
+    festSelect.textContent = '';
+    for (const item of loadedFestivals) {
+      const fest = festivalCache.get(item.id);
+      const tLang = resolveLangKey([uiLang, ...getBrowserLanguages()], fest.translations);
+      const rawTitle = fest.translations?.[tLang]?.title || fest.translations?.en?.title || item.id;
+      const cleanTitle = rawTitle.replaceAll('{year}', getAutoYear());
+
+      const opt = document.createElement('option');
+      opt.value = item.id;
+      opt.textContent = `${item.icon || '🎉'} ${cleanTitle}`;
+      festSelect.appendChild(opt);
+    }
+
+    const initialId = options.initialFestivalId && festivalCache.has(options.initialFestivalId)
+      ? options.initialFestivalId
+      : loadedFestivals[0].id;
+    state.festivalId = initialId;
+    festSelect.value = initialId;
+
+    function getCurrentFestival() {
+      return festivalCache.get(state.festivalId);
+    }
+
+    function populateLanguages() {
+      const fest = getCurrentFestival();
+      const select = el('b-lang');
+      const langs = Object.keys(fest.translations || {});
+
+      if (state.lang && !langs.includes(state.lang)) {
+        state.lang = '';
+      }
+
+      select.textContent = '';
+      const autoOpt = document.createElement('option');
+      autoOpt.value = '';
+      autoOpt.textContent = labels.autoLang;
+      select.appendChild(autoOpt);
+
+      for (const code of langs) {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = getNativeLangName(code);
+        select.appendChild(opt);
+      }
+      select.value = state.lang;
+    }
+
+    function populateBackgrounds() {
+      const fest = getCurrentFestival();
+      const select = el('b-bg');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const primaryTheme = state.theme === 'auto'
+        ? (prefersDark ? 'dark' : 'light')
+        : state.theme;
+
+      const keys = [];
+      const addKeysFrom = (themeObj) => {
+        for (const k of Object.keys(themeObj?.backgrounds || {})) {
+          if (!keys.includes(k)) keys.push(k);
+        }
+      };
+
+      addKeysFrom(fest.themes?.[primaryTheme]);
+      if (state.theme === 'auto') {
+        addKeysFrom(fest.themes?.[primaryTheme === 'dark' ? 'light' : 'dark']);
+      }
+
+      if (state.bg && !keys.includes(state.bg)) {
+        state.bg = '';
+      }
+
+      select.textContent = '';
+      for (const key of keys) {
+        const opt = document.createElement('option');
+        opt.value = key === 'default' ? '' : key;
+        opt.textContent = formatBgLabel(key);
+        select.appendChild(opt);
+      }
+      select.value = state.bg;
+    }
+
+    function populatePresets() {
+      const fest = getCurrentFestival();
+      const select = el('b-preset');
+      const previewLang = resolveLangKey([state.lang, uiLang, ...getBrowserLanguages()], fest.translations);
+      const t = fest.translations?.[previewLang] || fest.translations?.en || {};
+      const list = Array.isArray(t.messages) && t.messages.length
+        ? t.messages
+        : (t.defaultMessage ? [t.defaultMessage] : []);
+
+      if (state.messageIndex >= list.length) {
+        state.messageIndex = 0;
+      }
+
+      const displayYear = /^\d{4}$/.test(state.year) ? state.year : getAutoYear();
+      select.textContent = '';
+
+      list.forEach((msg, index) => {
+        const text = msg.replaceAll('{year}', displayYear);
+        const snippet = text.length > 52 ? `${text.slice(0, 52)}…` : text;
+        const opt = document.createElement('option');
+        opt.value = String(index);
+        opt.textContent = `${labels.optionLabel} ${index + 1}: ${snippet}`;
+        select.appendChild(opt);
+      });
+      select.value = String(state.messageIndex);
+    }
+
+    function updateYearVisibility() {
+      const show = hasYearPlaceholder(getCurrentFestival());
+      el('b-year-group').classList.toggle('hidden', !show);
+      if (!show) {
+        state.year = '';
+        el('b-year').value = '';
+      }
+    }
+
+    function buildParams(forPreview = false) {
+      const params = new URLSearchParams();
+      params.set('f', state.festivalId);
+
+      if (state.lang) params.set('lang', state.lang);
+      if (state.theme !== 'auto') params.set('theme', state.theme);
+      if (state.bg) params.set('bg', state.bg);
+
+      if (forPreview) {
+        params.set('preview', '1');
+        if (state.previewMode === 'card') {
+          params.set('intro', 'none');
+        } else if (state.intro) {
+          params.set('intro', state.intro);
+        }
+      } else if (state.intro) {
+        params.set('intro', state.intro);
+      }
+
+      if (state.effect) params.set('effect', state.effect);
+      if (state.font) params.set('font', state.font);
+      if (state.anim !== 'auto') params.set('anim', state.anim);
+      if (/^\d{4}$/.test(state.year)) params.set('year', state.year);
+
+      if (state.msg) {
+        params.set('msg', state.msg);
+      } else if (state.messageIndex > 0) {
+        params.set('m', String(state.messageIndex));
+      }
+
+      if (state.to) params.set('to', state.to);
+      if (state.from) params.set('from', state.from);
+
+      return params;
+    }
+
+    function buildUrl(forPreview = false, cacheBust = false) {
+      const params = buildParams(forPreview);
+      if (cacheBust) {
+        params.set('r', String(Date.now()));
+      }
+      return `${baseUrl.href}?${params.toString()}`;
+    }
+
+    function updateShareBar() {
+      const shareUrl = buildUrl(false);
+      el('b-url-output').value = shareUrl;
+      el('b-open-link').href = shareUrl;
+
+      const len = shareUrl.length;
+      el('b-url-length').textContent = `${len} ${labels.charsUnit}`;
+
+      const warnBox = el('b-url-warning');
+      if (len > DANGER_URL_LEN) {
+        warnBox.textContent = labels.urlDanger;
+        warnBox.classList.remove('hidden');
+        warnBox.classList.add('is-danger');
+      } else if (len > WARN_URL_LEN) {
+        warnBox.textContent = labels.urlWarn;
+        warnBox.classList.remove('hidden', 'is-danger');
+      } else {
+        warnBox.classList.add('hidden');
+        warnBox.classList.remove('is-danger');
+      }
+    }
+
+    function updatePreviewChips() {
+      el('b-show-card-btn').classList.toggle('is-active', state.previewMode === 'card');
+      el('b-replay-intro-btn').classList.toggle('is-active', state.previewMode === 'intro');
+    }
+
+    function reloadPreview(forceBust = false) {
+      clearTimeout(reloadTimer);
+      reloadTimer = setTimeout(() => {
+        frame.src = buildUrl(true, forceBust);
+      }, forceBust ? 0 : 120);
+    }
+
+    function syncLiveText() {
+      updateShareBar();
+      if (frame.contentWindow) {
+        frame.contentWindow.postMessage({
+          type: 'preview-update',
+          to: state.to,
+          from: state.from,
+          msg: state.msg
+        }, window.location.origin);
+      }
+    }
+
+    function syncAllControlsForFestival() {
+      updateYearVisibility();
+      populateLanguages();
+      populateBackgrounds();
+      populatePresets();
+    }
+
+    // --- Event Listeners ---
+    festSelect.addEventListener('change', () => {
+      state.festivalId = festSelect.value;
+      state.messageIndex = 0;
+      state.bg = '';
+      syncAllControlsForFestival();
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-lang').addEventListener('change', (e) => {
+      state.lang = e.target.value;
+      populatePresets();
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-year').addEventListener('input', (e) => {
+      state.year = e.target.value.trim();
+      populatePresets();
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-preset').addEventListener('change', (e) => {
+      state.messageIndex = Number.parseInt(e.target.value, 10) || 0;
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-to').addEventListener('input', (e) => {
+      state.to = e.target.value.trim();
+      syncLiveText();
+    });
+
+    el('b-from').addEventListener('input', (e) => {
+      state.from = e.target.value.trim();
+      syncLiveText();
+    });
+
+    el('b-msg').addEventListener('input', (e) => {
+      const raw = e.target.value;
+      el('b-msg-count').textContent = `${raw.length} / 500`;
+      state.msg = raw.trim();
+      syncLiveText();
+    });
+
+    el('b-theme').addEventListener('change', (e) => {
+      state.theme = e.target.value;
+      populateBackgrounds();
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-bg').addEventListener('change', (e) => {
+      state.bg = e.target.value;
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-intro').addEventListener('change', (e) => {
+      state.intro = e.target.value;
+      updateShareBar();
+      if (state.previewMode === 'intro') {
+        reloadPreview(true);
+      }
+    });
+
+    el('b-effect').addEventListener('change', (e) => {
+      state.effect = e.target.value;
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-font').addEventListener('change', (e) => {
+      state.font = e.target.value;
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-anim').addEventListener('change', (e) => {
+      state.anim = e.target.value;
+      updateShareBar();
+      reloadPreview();
+    });
+
+    el('b-show-card-btn').addEventListener('click', () => {
+      state.previewMode = 'card';
+      updatePreviewChips();
+      reloadPreview(true);
+    });
+
+    el('b-replay-intro-btn').addEventListener('click', () => {
+      state.previewMode = 'intro';
+      updatePreviewChips();
+      reloadPreview(true);
+    });
+
+    el('b-copy-btn').addEventListener('click', async () => {
+      const url = el('b-url-output').value;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {
+        copied = copyFallback(url);
+      }
+      if (copied) {
+        const btn = el('b-copy-btn');
+        btn.textContent = labels.copied;
+        btn.classList.add('is-copied');
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          btn.textContent = labels.copy;
+          btn.classList.remove('is-copied');
+        }, 1800);
+      }
+    });
+
+    el('b-share-btn').addEventListener('click', async () => {
+      const url = el('b-url-output').value;
+      try {
+        await navigator.share({
+          title: getCurrentFestival()?.translations?.[uiLang]?.title || labels.heading,
+          url
+        });
+      } catch {
+        // Utente ha annullato la condivisione
+      }
+    });
+
+    el('b-reset-btn').addEventListener('click', () => {
+      state.lang = '';
+      state.theme = 'auto';
+      state.bg = '';
+      state.intro = '';
+      state.effect = '';
+      state.font = '';
+      state.anim = 'auto';
+      state.year = '';
+      state.messageIndex = 0;
+      state.to = '';
+      state.from = '';
+      state.msg = '';
+      state.previewMode = 'card';
+
+      el('b-form').reset();
+      festSelect.value = state.festivalId;
+      el('b-msg-count').textContent = '0 / 500';
+      syncAllControlsForFestival();
+      updatePreviewChips();
+      updateShareBar();
+      reloadPreview(true);
+    });
+
+    // Inizializzazione iniziale
+    syncAllControlsForFestival();
+    updatePreviewChips();
+    updateShareBar();
+    reloadPreview(true);
+  }
+
+  window.GreetingBuilder = { init };
+})();

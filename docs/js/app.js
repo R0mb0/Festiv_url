@@ -12,13 +12,17 @@
     forRecipient: 'A wish for',
     openCta: 'Open your wish',
     errorTitle: 'Festival not found',
-    errorNotFound: 'Unable to load the requested greeting package.'
+    errorNotFound: 'Unable to load the requested greeting package.',
+    createOwn: 'Create your own'
   };
 
-  // 1. Parsing sicuro dei parametri URL
-  function getUrlConfig() {
-    const params = new URLSearchParams(window.location.search);
+  function shouldOpenBuilder(params) {
+    if (params.get('mode')?.trim().toLowerCase() === 'create') return true;
+    return !['f', 'to', 'from', 'msg', 'm'].some((key) => params.has(key));
+  }
 
+  // 1. Parsing sicuro dei parametri URL
+  function getUrlConfig(params) {
     const rawFestival = (params.get('f') || 'birthday').trim().toLowerCase();
     const festivalId = /^[a-z0-9-]+$/.test(rawFestival) ? rawFestival : null;
 
@@ -44,11 +48,11 @@
       from: params.get('from')?.trim().slice(0, 120) || '',
       msg: params.get('msg')?.trim().slice(0, 500) || '',
       messageIndex,
-      year
+      year,
+      preview: params.get('preview') === '1'
     };
   }
 
-  // 2. Risoluzione tema e animazioni
   function resolveTheme(requestedTheme) {
     if (requestedTheme === 'light' || requestedTheme === 'dark') {
       return requestedTheme;
@@ -62,7 +66,6 @@
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  // 3. Risoluzione lingua con fallback ordinato
   function resolveLanguage(preferredList, dictionary) {
     const available = Object.keys(dictionary || {});
     if (!available.length) return 'en';
@@ -92,7 +95,6 @@
     return String(text).replaceAll('{year}', vars.year);
   }
 
-  // 4. Fusione stringhe UI globali + pacchetto festa
   function resolveStrings(festival, uiDict, requestedLang) {
     const browserLangs = getBrowserLanguages();
     const festLang = resolveLanguage([requestedLang, ...browserLangs], festival.translations);
@@ -123,11 +125,11 @@
       toLabel: festT.toLabel ?? uiStrings.toLabel,
       fromLabel: festT.fromLabel ?? uiStrings.fromLabel,
       forRecipient: festT.forRecipient ?? uiStrings.forRecipient,
-      openCta: festT.openCta ?? uiStrings.openCta
+      openCta: festT.openCta ?? uiStrings.openCta,
+      createOwn: uiStrings.createOwn || FALLBACK_UI.createOwn
     };
   }
 
-  // 5. Applicazione tema, sfondo, font e configurazione effetti
   function applyVisuals(festival, config, themeName, animEnabled) {
     const themeData = festival.themes?.[themeName] || festival.themes?.light;
     if (!themeData) return { accent: '#e53e3e', effect: 'none' };
@@ -167,7 +169,35 @@
     };
   }
 
-  // 6. Popolamento sicuro del DOM + orchestrazione apertura animata
+  // Aggiorna in modo sicuro i testi dinamici (usato anche dal live preview)
+  function updateDynamicTexts(strings, presetMessage, vars, fields) {
+    const finalMessage = fields.msg || interpolate(presetMessage, vars);
+    document.getElementById('card-message').textContent = finalMessage;
+
+    const toEl = document.getElementById('card-to');
+    const openerTo = document.getElementById('opener-to');
+    if (fields.to) {
+      toEl.textContent = strings.toLabel ? `${strings.toLabel} ${fields.to}` : fields.to;
+      toEl.classList.remove('hidden');
+      openerTo.textContent = strings.forRecipient ? `${strings.forRecipient} ${fields.to}` : fields.to;
+      openerTo.classList.remove('hidden');
+    } else {
+      toEl.textContent = '';
+      toEl.classList.add('hidden');
+      openerTo.textContent = '';
+      openerTo.classList.add('hidden');
+    }
+
+    const fromEl = document.getElementById('card-from');
+    if (fields.from) {
+      fromEl.textContent = strings.fromLabel ? `${strings.fromLabel} ${fields.from}` : `— ${fields.from}`;
+      fromEl.classList.remove('hidden');
+    } else {
+      fromEl.textContent = '';
+      fromEl.classList.add('hidden');
+    }
+  }
+
   function renderGreeting(festival, config, strings, visualState, themeName, animEnabled) {
     const vars = { year: config.year };
     const effects = window.GreetingEffects;
@@ -184,30 +214,45 @@
     const openBtn = document.getElementById('open-trigger');
 
     const presetMessage = strings.messages[config.messageIndex] || strings.messages[0] || '';
-    const finalMessage = config.msg || interpolate(presetMessage, vars);
     const icon = festival.icon || '🎉';
 
     document.getElementById('card-icon').textContent = icon;
     document.getElementById('card-title').textContent = renderedTitle;
-    document.getElementById('card-message').textContent = finalMessage;
+    updateDynamicTexts(strings, presetMessage, vars, {
+      to: config.to,
+      from: config.from,
+      msg: config.msg
+    });
 
-    const toEl = document.getElementById('card-to');
-    if (config.to) {
-      toEl.textContent = strings.toLabel ? `${strings.toLabel} ${config.to}` : config.to;
-      toEl.classList.remove('hidden');
-    }
+    // Tasto "Crea il tuo" visibile solo fuori dalla modalità anteprima
+    if (!config.preview) {
+      const fab = document.getElementById('create-own-link');
+      const fabLabel = document.getElementById('create-own-label');
+      if (fab && fabLabel) {
+        fabLabel.textContent = strings.createOwn;
+        fab.href = `?mode=create&f=${encodeURIComponent(festival.id)}`;
+        fab.classList.remove('hidden');
+      }
+    } else {
+      // Ascolta aggiornamenti testo live dal Builder (stessa origine)
+      window.addEventListener('message', (event) => {
+        if (event.origin !== window.location.origin) return;
+        if (event.source !== window.parent) return;
+        const data = event.data;
+        if (!data || data.type !== 'preview-update') return;
 
-    const fromEl = document.getElementById('card-from');
-    if (config.from) {
-      fromEl.textContent = strings.fromLabel ? `${strings.fromLabel} ${config.from}` : `— ${config.from}`;
-      fromEl.classList.remove('hidden');
+        updateDynamicTexts(strings, presetMessage, vars, {
+          to: String(data.to || '').trim().slice(0, 120),
+          from: String(data.from || '').trim().slice(0, 120),
+          msg: String(data.msg || '').trim().slice(0, 500)
+        });
+      });
     }
 
     const introType = ALLOWED_INTROS.has(config.intro)
       ? config.intro
       : (ALLOWED_INTROS.has(festival.defaults?.intro) ? festival.defaults.intro : 'envelope');
 
-    // Caso senza schermata di apertura
     if (introType === 'none') {
       cardStage.classList.remove('hidden');
       if (animEnabled && effects) {
@@ -217,7 +262,6 @@
       return;
     }
 
-    // Attiva la grafica corretta tra envelope, gift, seal
     document.querySelectorAll('.opener-dynamic-icon').forEach((el) => {
       el.textContent = icon;
     });
@@ -225,15 +269,8 @@
     if (visualEl) visualEl.classList.remove('hidden');
 
     document.getElementById('opener-cta').textContent = strings.openCta;
-    if (config.to) {
-      const openerTo = document.getElementById('opener-to');
-      openerTo.textContent = strings.forRecipient ? `${strings.forRecipient} ${config.to}` : config.to;
-      openerTo.classList.remove('hidden');
-    }
-
     introStage.classList.remove('hidden');
 
-    // Effetti d'atmosfera leggeri (neve / scintille) partono subito sullo sfondo
     if (animEnabled && effects && (visualState.effect === 'snow' || visualState.effect === 'sparkles')) {
       effects.start(visualState.effect, effectOpts);
     }
@@ -247,10 +284,8 @@
         return;
       }
 
-      // Fase 1: animazione fisica dell'apertura (aletta / coperchio / sigillo)
       openBtn.classList.add('is-opening');
 
-      // Fase 2: scoppio particelle sincronizzato con l'apertura
       setTimeout(() => {
         if (effects) {
           effects.burst(visualState.effect, effectOpts);
@@ -258,7 +293,6 @@
         }
       }, 280);
 
-      // Fase 3: dissolvenza intro e svelamento biglietto
       setTimeout(() => {
         introStage.classList.add('is-leaving');
       }, 560);
@@ -295,8 +329,23 @@
   }
 
   async function init() {
-    const config = getUrlConfig();
+    const params = new URLSearchParams(window.location.search);
     const uiDict = await loadJsonSafe('i18n/ui.json', {});
+
+    // Routing automatico: root o ?mode=create -> Builder
+    if (shouldOpenBuilder(params) && window.GreetingBuilder) {
+      document.getElementById('builder-shell').classList.remove('hidden');
+      await window.GreetingBuilder.init(uiDict, {
+        requestedLang: params.get('lang')?.trim().toLowerCase() || null,
+        initialFestivalId: params.get('f')?.trim().toLowerCase() || null
+      });
+      document.body.classList.remove('loading');
+      return;
+    }
+
+    // Altrimenti -> Viewer (biglietto)
+    document.getElementById('viewer-shell').classList.remove('hidden');
+    const config = getUrlConfig(params);
 
     if (!config.festivalId) {
       showError(uiDict, config.lang);
