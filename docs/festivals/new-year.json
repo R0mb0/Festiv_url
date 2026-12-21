@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "new-year",
+  "icon": "🎆",
+  "defaults": {
+    "intro": "envelope",
+    "font": "display",
+    "effect": "fireworks",
+    "bg": "default"
+  },
+  "themes": {
+    "light": {
+      "cardBg": "rgba(255, 255, 255, 0.9)",
+      "textPrimary": "#1e293b",
+      "textSecondary": "#475569",
+      "accent": "#d97706",
+      "cardBorder": "rgba(217, 119, 6, 0.22)",
+      "backgrounds": {
+        "default": "linear-gradient(135deg, #fef9c3 0%, #fde68a 45%, #e0e7ff 100%)",
+        "champagne": "linear-gradient(135deg, #fffbeb 0%, #f5d0fe 100%)",
+        "dawn": "linear-gradient(135deg, #ffedd5 0%, #bfdbfe 100%)"
+      }
+    },
+    "dark": {
+      "cardBg": "rgba(15, 23, 42, 0.88)",
+      "textPrimary": "#f8fafc",
+      "textSecondary": "#cbd5e1",
+      "accent": "#fbbf24",
+      "cardBorder": "rgba(251, 191, 36, 0.3)",
+      "backgrounds": {
+        "default": "radial-gradient(circle at top, #1e1b4b 0%, #090d1f 65%, #020617 100%)",
+        "gala": "linear-gradient(135deg, #111827 0%, #312e81 55%, #451a03 100%)",
+        "starlight": "linear-gradient(180deg, #020617 0%, #172554 100%)"
+      }
+    }
+  },
+  "translations": {
+    "it": {
+      "title": "Buon {year}!",
+      "messages": [
+        "Che il {year} ti porti salute, nuove opportunità e tanta felicità.",
+        "Brindiamo a un nuovo inizio pieno di energia, sogni e soddisfazioni!"
+      ]
+    },
+    "en": {
+      "title": "Happy New Year {year}!",
+      "messages": [
+        "May {year} bring you health, fresh opportunities, and endless happiness.",
+        "Cheers to a bright new beginning full of energy, dreams, and success!"
+      ]
+    },
+    "es": {
+      "title": "¡Feliz Año Nuevo {year}!",
+      "messages": [
+        "Que el {year} te traiga salud, nuevas oportunidades y mucha felicidad.",
+        "¡Brindemos por un nuevo comienzo lleno de sueños y alegrías!"
+      ]
+    },
+    "fr": {
+      "title": "Bonne Année {year} !",
+      "messages": [
+        "Que {year} t'apporte santé, belles opportunités et beaucoup de bonheur.",
+        "Place à un nouveau départ rempli d'énergie et de projets réussis !"
+      ]
+    },
+    "de": {
+      "title": "Frohes neues Jahr {year}!",
+      "messages": [
+        "Möge {year} dir Gesundheit, neue Chancen und ganz viel Glück bringen.",
+        "Auf einen wunderbaren Neuanfang voller Energie und schöner Momente!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Ano Novo {year}!",
+      "messages": [
+        "Que {year} traga saúde, novas oportunidades e muita felicidade.",
+        "Um brinde a um novo ciclo cheio de conquistas e boas energias!"
+      ]
+    },
+    "uk": {
+      "title": "З Новим {year} роком!",
+      "messages": [
+        "Нехай {year} рік принесе мир, здоров'я, натхнення та щастя.",
+        "Нехай новий рік стане часом світлих змін і здійснення мрій!"
+      ]
+    },
+    "ar": {
+      "dir": "rtl",
+      "title": "سنة جديدة سعيدة {year}!",
+      "messages": [
+        "أتمنى أن يحمل لك عام {year} الصحة والنجاح والفرص السعيدة.",
+        "بداية جديدة مليئة بالأمل والطاقة وتحقيق كل ما تتمنى!"
+      ]
+    },
+    "hi": {
+      "title": "नव वर्ष {year} की शुभकामनाएँ!",
+      "messages": [
+        "नया साल {year} आपके जीवन में स्वास्थ्य, सफलता और खुशियाँ लेकर आए।",
+        "नई शुरुआत, नए सपनों और अनंत सफलताओं की हार्दिक शुभकामनाएँ!"
+      ]
+    },
+    "ja": {
+      "title": "あけましておめでとうございます！ ({year})",
+      "messages": [
+        "{year}年が健康で実り多く、笑顔あふれる一年になりますように。",
+        "新しい一年が素晴らしい挑戦と喜びに満ちたものになりますように！"
+      ]
+    },
+    "zh": {
+      "title": "{year} 新年快乐！",
+      "messages": [
+        "愿 {year} 年为你带来健康、新机遇与满满的幸福。",
+        "祝新的一年充满活力、万事顺遂、梦想成真！"
+      ]
+    }
+  }
+}

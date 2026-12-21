@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "festivals": [
+    {
+      "id": "birthday",
+      "icon": "🎂",
+      "category": "personal",
+      "file": "festivals/birthday.json"
+    },
+    {
+      "id": "christmas",
+      "icon": "🎄",
+      "category": "seasonal",
+      "file": "festivals/christmas.json"
+    },
+    {
+      "id": "new-year",
+      "icon": "🎆",
+      "category": "global",
+      "file": "festivals/new-year.json"
+    }
+  ]
+}

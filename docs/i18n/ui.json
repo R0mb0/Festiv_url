@@ -1,0 +1,91 @@
+{
+  "en": {
+    "toLabel": "To",
+    "fromLabel": "Warmly,",
+    "forRecipient": "A wish for",
+    "openCta": "Open your wish",
+    "errorTitle": "Festival not found",
+    "errorNotFound": "We couldn't find this greeting package."
+  },
+  "it": {
+    "toLabel": "A",
+    "fromLabel": "Con affetto,",
+    "forRecipient": "Un pensiero per",
+    "openCta": "Apri gli auguri",
+    "errorTitle": "Festa non trovata",
+    "errorNotFound": "Impossibile trovare questo pacchetto di auguri."
+  },
+  "es": {
+    "toLabel": "Para",
+    "fromLabel": "Con cariño,",
+    "forRecipient": "Un deseo para",
+    "openCta": "Abrir felicitación",
+    "errorTitle": "Fiesta no encontrada",
+    "errorNotFound": "No se pudo encontrar este paquete de felicitación."
+  },
+  "fr": {
+    "toLabel": "Pour",
+    "fromLabel": "Avec affection,",
+    "forRecipient": "Un vœu pour",
+    "openCta": "Ouvrir la carte",
+    "errorTitle": "Fête introuvable",
+    "errorNotFound": "Impossible de trouver ce modèle de vœux."
+  },
+  "de": {
+    "toLabel": "Für",
+    "fromLabel": "Herzliche Grüße,",
+    "forRecipient": "Ein Gruß für",
+    "openCta": "Grußkarte öffnen",
+    "errorTitle": "Fest nicht gefunden",
+    "errorNotFound": "Dieses Grußpaket wurde nicht gefunden."
+  },
+  "pt": {
+    "toLabel": "Para",
+    "fromLabel": "Com carinho,",
+    "forRecipient": "Um desejo para",
+    "openCta": "Abrir cartão",
+    "errorTitle": "Festa não encontrada",
+    "errorNotFound": "Não foi possível encontrar este pacote."
+  },
+  "uk": {
+    "toLabel": "Для",
+    "fromLabel": "З теплом,",
+    "forRecipient": "Привітання для",
+    "openCta": "Відкрити листівку",
+    "errorTitle": "Свято не знайдено",
+    "errorNotFound": "Не вдалося знайти цей пакет привітань."
+  },
+  "ar": {
+    "dir": "rtl",
+    "toLabel": "إلى",
+    "fromLabel": "مع أطيب التمنيات،",
+    "forRecipient": "تهنئة خاصة إلى",
+    "openCta": "افتح التهنئة",
+    "errorTitle": "لم يتم العثور على المناسبة",
+    "errorNotFound": "تعذر العثور على حزمة التهنئة المطلوبة."
+  },
+  "hi": {
+    "toLabel": "प्रिय",
+    "fromLabel": "सप्रेम,",
+    "forRecipient": "शुभकामना संदेश:",
+    "openCta": "शुभकामनाएँ खोलें",
+    "errorTitle": "उत्सव नहीं मिला",
+    "errorNotFound": "यह शुभकामना पैकेज नहीं मिला।"
+  },
+  "ja": {
+    "toLabel": "宛先:",
+    "fromLabel": "差出人:",
+    "forRecipient": "特別なメッセージ:",
+    "openCta": "メッセージを開く",
+    "errorTitle": "お祝いが見つかりません",
+    "errorNotFound": "このメッセージパッケージは見つかりませんでした。"
+  },
+  "zh": {
+    "toLabel": "致",
+    "fromLabel": "祝福来自：",
+    "forRecipient": "送给你的祝福：",
+    "openCta": "打开祝福",
+    "errorTitle": "未找到节日",
+    "errorNotFound": "无法加载该祝福包。"
+  }
+}

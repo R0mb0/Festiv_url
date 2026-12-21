@@ -1,9 +1,12 @@
 {
+  "schemaVersion": 1,
   "id": "birthday",
   "icon": "🎂",
   "defaults": {
     "intro": "gift",
-    "font": "sans"
+    "font": "sans",
+    "effect": "confetti",
+    "bg": "default"
   },
   "themes": {
     "light": {
@@ -14,7 +17,8 @@
       "cardBorder": "rgba(225, 29, 116, 0.15)",
       "backgrounds": {
         "default": "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)",
-        "pastel": "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)"
+        "pastel": "linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)",
+        "sunny": "linear-gradient(135deg, #f6d365 0%, #fda085 100%)"
       }
     },
     "dark": {
@@ -25,51 +29,91 @@
       "cardBorder": "rgba(244, 114, 182, 0.25)",
       "backgrounds": {
         "default": "linear-gradient(135deg, #1a103c 0%, #3b1d5e 50%, #5c246e 100%)",
-        "midnight": "radial-gradient(circle at top, #2e1065 0%, #090617 100%)"
+        "midnight": "radial-gradient(circle at top, #2e1065 0%, #090617 100%)",
+        "neon": "linear-gradient(135deg, #0f172a 0%, #4c1d95 55%, #831843 100%)"
       }
     }
   },
   "translations": {
     "it": {
       "title": "Buon Compleanno!",
-      "defaultMessage": "Ti auguro una giornata piena di gioia, sorrisi e momenti indimenticabili.",
-      "toLabel": "A",
-      "fromLabel": "Con affetto,",
-      "forRecipient": "Un pensiero per",
-      "openCta": "Apri gli auguri"
+      "openCta": "Scarta gli auguri",
+      "messages": [
+        "Ti auguro una giornata piena di gioia, sorrisi e momenti indimenticabili.",
+        "Un altro anno di avventure, sogni realizzati e felicità. Tanti auguri!"
+      ]
     },
     "en": {
       "title": "Happy Birthday!",
-      "defaultMessage": "Wishing you a day filled with joy, laughter, and unforgettable moments.",
-      "toLabel": "To",
-      "fromLabel": "Warmly,",
-      "forRecipient": "A wish for",
-      "openCta": "Open your wish"
+      "openCta": "Unwrap your wish",
+      "messages": [
+        "Wishing you a day filled with joy, laughter, and unforgettable moments.",
+        "Here's to another year of adventures, dreams come true, and happiness!"
+      ]
     },
     "es": {
       "title": "¡Feliz Cumpleaños!",
-      "defaultMessage": "Te deseo un día lleno de alegría, risas y momentos inolvidables.",
-      "toLabel": "Para",
-      "fromLabel": "Con cariño,",
-      "forRecipient": "Un deseo para",
-      "openCta": "Abrir felicitación"
+      "messages": [
+        "Te deseo un día lleno de alegría, risas y momentos inolvidables.",
+        "¡Por otro año lleno de aventuras, sueños cumplidos y felicidad!"
+      ]
     },
-    "ja": {
-      "title": "お誕生日おめでとう！",
-      "defaultMessage": "笑顔と幸せあふれる素晴らしい一年になりますように。",
-      "toLabel": "宛先:",
-      "fromLabel": "差出人:",
-      "forRecipient": "特別なメッセージ:",
-      "openCta": "メッセージを開く"
+    "fr": {
+      "title": "Joyeux Anniversaire !",
+      "messages": [
+        "Je te souhaite une journée remplie de joie, de rires et de moments inoubliables.",
+        "En route pour une nouvelle année d'aventures et de bonheur !"
+      ]
+    },
+    "de": {
+      "title": "Alles Gute zum Geburtstag!",
+      "messages": [
+        "Ich wünsche dir einen Tag voller Freude, Lachen und unvergesslicher Momente.",
+        "Auf ein weiteres Jahr voller Abenteuer, Glück und erfüllter Träume!"
+      ]
+    },
+    "pt": {
+      "title": "Feliz Aniversário!",
+      "messages": [
+        "Desejo-te um dia repleto de alegria, sorrisos e momentos inesquecíveis.",
+        "Que este novo ano traga muitas aventuras, saúde e realizações!"
+      ]
+    },
+    "uk": {
+      "title": "З Днем народження!",
+      "messages": [
+        "Бажаю дня, сповненого радості, усмішок та незабутніх митей.",
+        "Нехай новий рік життя принесе здійснення мрій і багато щастя!"
+      ]
     },
     "ar": {
       "dir": "rtl",
       "title": "عيد ميلاد سعيد!",
-      "defaultMessage": "أتمنى لك يوماً مليئاً بالفرح والابتسامات ولحظات لا تُنسى.",
-      "toLabel": "إلى",
-      "fromLabel": "مع أطيب التمنيات،",
-      "forRecipient": "تهنئة خاصة إلى",
-      "openCta": "افتح التهنئة"
+      "messages": [
+        "أتمنى لك يوماً مليئاً بالفرح والابتسامات ولحظات لا تُنسى.",
+        "عام جديد سعيد مليء بالنجاح والسعادة وتحقيق الأمنيات!"
+      ]
+    },
+    "hi": {
+      "title": "जन्मदिन की हार्दिक शुभकामनाएँ!",
+      "messages": [
+        "आपका दिन खुशियों, मुस्कान और यादगार पलों से भरा रहे।",
+        "आने वाला वर्ष आपके लिए नई सफलताएँ और ढेर सारी खुशियाँ लेकर आए!"
+      ]
+    },
+    "ja": {
+      "title": "お誕生日おめでとう！",
+      "messages": [
+        "笑顔と幸せあふれる素晴らしい一年になりますように。",
+        "夢がたくさん叶う素敵な一年になりますように！"
+      ]
+    },
+    "zh": {
+      "title": "生日快乐！",
+      "messages": [
+        "愿你拥有充满欢笑、幸福与难忘瞬间的一天。",
+        "祝新的一岁平安喜乐，所有梦想都能实现！"
+      ]
     }
   }
 }
