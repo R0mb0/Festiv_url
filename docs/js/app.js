@@ -2,12 +2,9 @@
   'use strict';
 
   const RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi']);
-  const ALLOWED_FONTS = new Set(['sans', 'serif', 'handwriting', 'display', 'mono']);
-  const INTRO_ICONS = {
-    envelope: '✉️',
-    gift: '🎁',
-    none: ''
-  };
+  const ALLOWED_FONTS = new Set(['sans', 'serif', 'elegant', 'handwriting', 'display', 'mono']);
+  const ALLOWED_INTROS = new Set(['envelope', 'gift', 'seal', 'none']);
+  const ALLOWED_EFFECTS = new Set(['confetti', 'snow', 'fireworks', 'sparkles', 'none']);
 
   const FALLBACK_UI = {
     toLabel: 'To',
@@ -31,7 +28,6 @@
 
     const rawYear = params.get('year')?.trim();
     const now = new Date();
-    // Da novembre in poi propone automaticamente l'anno nuovo in arrivo
     const autoYear = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
     const year = rawYear && /^\d{4}$/.test(rawYear) ? rawYear : String(autoYear);
 
@@ -41,6 +37,7 @@
       theme: params.get('theme')?.trim().toLowerCase() || 'auto',
       bg: params.get('bg')?.trim().toLowerCase() || null,
       intro: params.get('intro')?.trim().toLowerCase() || null,
+      effect: params.get('effect')?.trim().toLowerCase() || null,
       anim: params.get('anim')?.trim().toLowerCase() || null,
       font: params.get('font')?.trim().toLowerCase() || null,
       to: params.get('to')?.trim().slice(0, 120) || '',
@@ -51,7 +48,7 @@
     };
   }
 
-  // 2. Risoluzione tema (URL -> preferenza browser -> light)
+  // 2. Risoluzione tema e animazioni
   function resolveTheme(requestedTheme) {
     if (requestedTheme === 'light' || requestedTheme === 'dark') {
       return requestedTheme;
@@ -59,14 +56,13 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  // 3. Risoluzione animazioni (URL -> preferenza accessibilità browser)
   function resolveAnimation(requestedAnim) {
     if (requestedAnim === '0' || requestedAnim === 'false') return false;
     if (requestedAnim === '1' || requestedAnim === 'true') return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  // 4. Risoluzione lingua con fallback ordinato
+  // 3. Risoluzione lingua con fallback ordinato
   function resolveLanguage(preferredList, dictionary) {
     const available = Object.keys(dictionary || {});
     if (!available.length) return 'en';
@@ -80,9 +76,7 @@
     candidates.push('en');
 
     for (const candidate of candidates) {
-      if (available.includes(candidate)) {
-        return candidate;
-      }
+      if (available.includes(candidate)) return candidate;
     }
     return available[0];
   }
@@ -93,13 +87,12 @@
       : [navigator.language || 'en'];
   }
 
-  // 5. Sostituzione sicura dei placeholder (es. {year})
   function interpolate(text, vars) {
     if (!text) return '';
     return String(text).replaceAll('{year}', vars.year);
   }
 
-  // 6. Fusione stringhe UI globali + override specifici del pacchetto festa
+  // 4. Fusione stringhe UI globali + pacchetto festa
   function resolveStrings(festival, uiDict, requestedLang) {
     const browserLangs = getBrowserLanguages();
     const festLang = resolveLanguage([requestedLang, ...browserLangs], festival.translations);
@@ -134,10 +127,10 @@
     };
   }
 
-  // 7. Applicazione tema, sfondo, font e attributi dati per l'Iterazione 3
-  function applyVisuals(festival, config, themeName) {
+  // 5. Applicazione tema, sfondo, font e configurazione effetti
+  function applyVisuals(festival, config, themeName, animEnabled) {
     const themeData = festival.themes?.[themeName] || festival.themes?.light;
-    if (!themeData) return;
+    if (!themeData) return { accent: '#e53e3e', effect: 'none' };
 
     const backgrounds = themeData.backgrounds || {};
     const bgKey = config.bg || festival.defaults?.bg || 'default';
@@ -155,19 +148,30 @@
       ? config.font
       : (ALLOWED_FONTS.has(festival.defaults?.font) ? festival.defaults.font : 'sans');
 
+    const chosenEffect = ALLOWED_EFFECTS.has(config.effect)
+      ? config.effect
+      : (ALLOWED_EFFECTS.has(festival.defaults?.effect) ? festival.defaults.effect : 'none');
+
     document.body.classList.add(`font-${chosenFont}`);
     document.body.dataset.theme = themeName;
     document.body.dataset.festival = festival.id;
-    document.body.dataset.effect = festival.defaults?.effect || 'none';
+    document.body.dataset.effect = chosenEffect;
 
-    if (!resolveAnimation(config.anim)) {
+    if (!animEnabled) {
       document.body.classList.add('no-anim');
     }
+
+    return {
+      accent: themeData.accent || '#e53e3e',
+      effect: chosenEffect
+    };
   }
 
-  // 8. Popolamento sicuro del DOM (solo textContent)
-  function renderGreeting(festival, config, strings) {
+  // 6. Popolamento sicuro del DOM + orchestrazione apertura animata
+  function renderGreeting(festival, config, strings, visualState, themeName, animEnabled) {
     const vars = { year: config.year };
+    const effects = window.GreetingEffects;
+    const effectOpts = { theme: themeName, accent: visualState.accent };
 
     document.documentElement.lang = strings.langCode;
     document.documentElement.dir = strings.dir;
@@ -177,11 +181,13 @@
 
     const cardStage = document.getElementById('card-stage');
     const introStage = document.getElementById('intro-stage');
+    const openBtn = document.getElementById('open-trigger');
 
     const presetMessage = strings.messages[config.messageIndex] || strings.messages[0] || '';
     const finalMessage = config.msg || interpolate(presetMessage, vars);
+    const icon = festival.icon || '🎉';
 
-    document.getElementById('card-icon').textContent = festival.icon || '🎉';
+    document.getElementById('card-icon').textContent = icon;
     document.getElementById('card-title').textContent = renderedTitle;
     document.getElementById('card-message').textContent = finalMessage;
 
@@ -197,18 +203,28 @@
       fromEl.classList.remove('hidden');
     }
 
-    const introType = (config.intro && config.intro in INTRO_ICONS)
+    const introType = ALLOWED_INTROS.has(config.intro)
       ? config.intro
-      : (festival.defaults?.intro || 'envelope');
+      : (ALLOWED_INTROS.has(festival.defaults?.intro) ? festival.defaults.intro : 'envelope');
 
+    // Caso senza schermata di apertura
     if (introType === 'none') {
       cardStage.classList.remove('hidden');
+      if (animEnabled && effects) {
+        effects.start(visualState.effect, effectOpts);
+        effects.burst(visualState.effect, effectOpts);
+      }
       return;
     }
 
-    document.getElementById('opener-icon').textContent = INTRO_ICONS[introType];
-    document.getElementById('opener-cta').textContent = strings.openCta;
+    // Attiva la grafica corretta tra envelope, gift, seal
+    document.querySelectorAll('.opener-dynamic-icon').forEach((el) => {
+      el.textContent = icon;
+    });
+    const visualEl = introStage.querySelector(`.visual-${introType}`);
+    if (visualEl) visualEl.classList.remove('hidden');
 
+    document.getElementById('opener-cta').textContent = strings.openCta;
     if (config.to) {
       const openerTo = document.getElementById('opener-to');
       openerTo.textContent = strings.forRecipient ? `${strings.forRecipient} ${config.to}` : config.to;
@@ -217,9 +233,40 @@
 
     introStage.classList.remove('hidden');
 
-    document.getElementById('open-trigger').addEventListener('click', () => {
-      introStage.classList.add('hidden');
-      cardStage.classList.remove('hidden');
+    // Effetti d'atmosfera leggeri (neve / scintille) partono subito sullo sfondo
+    if (animEnabled && effects && (visualState.effect === 'snow' || visualState.effect === 'sparkles')) {
+      effects.start(visualState.effect, effectOpts);
+    }
+
+    openBtn.addEventListener('click', () => {
+      openBtn.disabled = true;
+
+      if (!animEnabled) {
+        introStage.classList.add('hidden');
+        cardStage.classList.remove('hidden');
+        return;
+      }
+
+      // Fase 1: animazione fisica dell'apertura (aletta / coperchio / sigillo)
+      openBtn.classList.add('is-opening');
+
+      // Fase 2: scoppio particelle sincronizzato con l'apertura
+      setTimeout(() => {
+        if (effects) {
+          effects.burst(visualState.effect, effectOpts);
+          effects.start(visualState.effect, effectOpts);
+        }
+      }, 280);
+
+      // Fase 3: dissolvenza intro e svelamento biglietto
+      setTimeout(() => {
+        introStage.classList.add('is-leaving');
+      }, 560);
+
+      setTimeout(() => {
+        introStage.classList.add('hidden');
+        cardStage.classList.remove('hidden');
+      }, 920);
     }, { once: true });
   }
 
@@ -265,10 +312,11 @@
     }
 
     const themeName = resolveTheme(config.theme);
+    const animEnabled = resolveAnimation(config.anim);
     const strings = resolveStrings(festival, uiDict, config.lang);
+    const visualState = applyVisuals(festival, config, themeName, animEnabled);
 
-    applyVisuals(festival, config, themeName);
-    renderGreeting(festival, config, strings);
+    renderGreeting(festival, config, strings, visualState, themeName, animEnabled);
     document.body.classList.remove('loading');
   }
 

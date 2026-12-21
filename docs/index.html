@@ -4,15 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Greeting Card</title>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="loading">
+  <!-- Canvas particellare a tutto schermo (trasparente, 100% offline) -->
+  <canvas id="effects-canvas" class="effects-canvas" aria-hidden="true"></canvas>
+
   <main id="app" class="app-container">
-    
-    <!-- Schermata di apertura interattiva (Busta / Pacco) -->
+
+    <!-- Schermata di apertura interattiva -->
     <section id="intro-stage" class="stage hidden" aria-live="polite">
       <button id="open-trigger" class="opener-btn" type="button">
-        <span id="opener-icon" class="opener-icon" aria-hidden="true">✉️</span>
+
+        <!-- 1. Busta animata -->
+        <span class="opener-visual visual-envelope hidden" aria-hidden="true">
+          <span class="env-back"></span>
+          <span class="env-letter">
+            <span class="env-letter-icon opener-dynamic-icon"></span>
+          </span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+        </span>
+
+        <!-- 2. Pacco regalo animato -->
+        <span class="opener-visual visual-gift hidden" aria-hidden="true">
+          <span class="gift-glow"></span>
+          <span class="gift-lid">
+            <span class="gift-bow"></span>
+          </span>
+          <span class="gift-box">
+            <span class="gift-ribbon-v"></span>
+          </span>
+        </span>
+
+        <!-- 3. Invito con sigillo di ceralacca -->
+        <span class="opener-visual visual-seal hidden" aria-hidden="true">
+          <span class="seal-door seal-door-left"></span>
+          <span class="seal-door seal-door-right"></span>
+          <span class="seal-wax">
+            <span class="opener-dynamic-icon"></span>
+          </span>
+        </span>
+
         <span id="opener-to" class="opener-to hidden"></span>
         <span id="opener-cta" class="opener-cta">Open</span>
       </button>
@@ -36,6 +70,7 @@
 
   </main>
 
+  <script src="js/effects.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

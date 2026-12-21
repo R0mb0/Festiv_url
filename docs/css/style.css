@@ -1,23 +1,12 @@
 :root {
-  /* Valori di fallback sovrascritti dal pacchetto JSON */
   --bg-page: #f5f7fa;
   --bg-card: rgba(255, 255, 255, 0.92);
   --text-primary: #1a202c;
   --text-secondary: #4a5568;
   --accent: #e53e3e;
   --card-border: rgba(0, 0, 0, 0.08);
-  --card-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-
-  /* Stack di font 100% offline-ready (espandibili nell'Iterazione 3) */
-  --font-active: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
 }
-
-/* Classi selezionabili da URL (?font=...) */
-body.font-sans { --font-active: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-body.font-serif { --font-active: Georgia, "Times New Roman", serif; }
-body.font-handwriting { --font-active: "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive; }
-body.font-display { --font-active: "Trebuchet MS", "Arial Black", Impact, sans-serif; }
-body.font-mono { --font-active: ui-monospace, "Cascadia Code", "Courier New", monospace; }
 
 * {
   box-sizing: border-box;
@@ -31,70 +20,354 @@ body {
   place-items: center;
   padding: 1.5rem;
   background: var(--bg-page);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
   color: var(--text-primary);
   font-family: var(--font-active);
-  transition: background 0.4s ease, color 0.4s ease;
+  transition: color 0.4s ease;
   overflow-x: hidden;
+  position: relative;
+  animation: bgDrift 16s ease-in-out infinite;
+}
+
+body.loading .app-container {
+  opacity: 0;
+}
+
+.effects-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .app-container {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 560px;
   display: flex;
   justify-content: center;
   align-items: center;
+  transition: opacity 0.3s ease;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* --- Schermata Intro (Opener) --- */
+/* =========================================================
+   SCHERMATA INTRO (OPENER)
+   ========================================================= */
+.stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.stage.is-leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
 .opener-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 2.5rem 3rem;
-  border-radius: 24px;
-  border: 2px solid var(--card-border);
+  gap: 1.25rem;
+  width: min(100%, 340px);
+  padding: 2.5rem 2rem 2rem;
+  border-radius: 28px;
+  border: 1.5px solid var(--card-border);
   background: var(--bg-card);
   color: var(--text-primary);
   font-family: inherit;
   cursor: pointer;
   box-shadow: var(--card-shadow);
-  backdrop-filter: blur(12px);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  backdrop-filter: blur(14px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
-.opener-btn:hover,
-.opener-btn:focus-visible {
+.opener-btn:hover:not(.is-opening),
+.opener-btn:focus-visible:not(.is-opening) {
   transform: translateY(-6px) scale(1.02);
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
-.opener-icon {
-  font-size: 4.5rem;
-  line-height: 1;
-  animation: gentleFloat 2.6s ease-in-out infinite;
+.opener-visual {
+  position: relative;
+  width: 150px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
 }
 
 .opener-to {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 
 .opener-cta {
-  padding: 0.6rem 1.5rem;
+  padding: 0.65rem 1.6rem;
   border-radius: 999px;
   background: var(--accent);
   color: #ffffff;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-/* --- Card Auguri --- */
+.opener-btn.is-opening .opener-cta {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* --- 1. BUSTA (ENVELOPE) --- */
+.visual-envelope {
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.env-back {
+  position: absolute;
+  bottom: 10px;
+  width: 136px;
+  height: 88px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 72%, #111 28%);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.env-letter {
+  position: absolute;
+  bottom: 18px;
+  width: 116px;
+  height: 76px;
+  border-radius: 8px;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateY(0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+  z-index: 2;
+}
+
+.env-letter-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.env-front {
+  position: absolute;
+  bottom: 10px;
+  width: 136px;
+  height: 88px;
+  border-radius: 10px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.env-flap {
+  position: absolute;
+  top: 22px;
+  width: 136px;
+  height: 54px;
+  background: color-mix(in srgb, var(--accent) 88%, #fff 12%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 4;
+}
+
+.opener-btn.is-opening .visual-envelope {
+  animation: none;
+}
+
+.opener-btn.is-opening .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.opener-btn.is-opening .env-letter {
+  transform: translateY(-48px) scale(1.06);
+}
+
+/* --- 2. PACCO REGALO (GIFT) --- */
+.visual-gift {
+  animation: giftWiggle 2.8s ease-in-out infinite;
+}
+
+.gift-glow {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.45s ease, transform 0.55s ease;
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 10px;
+  width: 108px;
+  height: 74px;
+  border-radius: 8px 8px 12px 12px;
+  background: var(--accent);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 20px;
+  width: 120px;
+  height: 24px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 85%, #fff 15%);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+  transform-origin: left bottom;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease 0.25s;
+  z-index: 3;
+}
+
+.gift-lid::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.gift-bow {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 36px;
+  height: 18px;
+  transform: translateX(-50%);
+}
+
+.gift-bow::before,
+.gift-bow::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 16px;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50% 50% 0 50%;
+}
+
+.gift-bow::before {
+  left: 0;
+  transform: rotate(-18deg);
+}
+
+.gift-bow::after {
+  right: 0;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(18deg);
+}
+
+.opener-btn.is-opening .visual-gift {
+  animation: none;
+}
+
+.opener-btn.is-opening .gift-lid {
+  transform: translateY(-46px) translateX(-10px) rotate(-24deg);
+  opacity: 0;
+}
+
+.opener-btn.is-opening .gift-glow {
+  opacity: 0.85;
+  transform: scale(2.4);
+}
+
+/* --- 3. INVITO CON SIGILLO (SEAL) --- */
+.visual-seal {
+  width: 144px;
+  height: 100px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--card-border);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+  animation: gentleFloat 3.2s ease-in-out infinite;
+}
+
+.seal-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-card));
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.seal-door-left {
+  left: 0;
+  border-right: 1px solid var(--card-border);
+}
+
+.seal-door-right {
+  right: 0;
+  border-left: 1px solid var(--card-border);
+}
+
+.seal-wax {
+  position: relative;
+  z-index: 3;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22), inset 0 0 0 3px rgba(255, 255, 255, 0.25);
+  transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+.opener-btn.is-opening .visual-seal {
+  animation: none;
+}
+
+.opener-btn.is-opening .seal-wax {
+  transform: scale(1.35);
+  opacity: 0;
+}
+
+.opener-btn.is-opening .seal-door-left {
+  transform: translateX(-105%);
+}
+
+.opener-btn.is-opening .seal-door-right {
+  transform: translateX(105%);
+}
+
+/* =========================================================
+   CARD AUGURI
+   ========================================================= */
 .card {
   width: 100%;
   padding: 3rem 2.25rem;
@@ -102,17 +375,18 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--card-border);
   box-shadow: var(--card-shadow);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .card-icon {
-  font-size: 4rem;
+  font-size: 4.25rem;
   line-height: 1;
+  animation: iconPop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .card-to {
@@ -122,14 +396,16 @@ body {
 }
 
 .card-title {
-  font-size: clamp(1.85rem, 5vw, 2.75rem);
-  line-height: 1.2;
+  font-size: clamp(1.9rem, 5.2vw, 2.85rem);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
+  line-height: 1.18;
   color: var(--text-primary);
 }
 
 .card-message {
   font-size: 1.15rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--text-secondary);
   white-space: pre-line;
   word-wrap: break-word;
@@ -142,16 +418,30 @@ body {
   color: var(--text-secondary);
 }
 
-/* --- Animazioni & Rispetto prefers-reduced-motion --- */
+/* =========================================================
+   KEYFRAMES & ACCESSIBILITÀ (NO-ANIM)
+   ========================================================= */
+@keyframes bgDrift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
 @keyframes gentleFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes giftWiggle {
+  0%, 72%, 100% { transform: rotate(0deg) translateY(0); }
+  78% { transform: rotate(-4deg) translateY(-4px); }
+  84% { transform: rotate(4deg) translateY(-6px); }
+  90% { transform: rotate(-2deg) translateY(-2px); }
 }
 
 @keyframes cardReveal {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.95);
+    transform: translateY(28px) scale(0.94);
   }
   to {
     opacity: 1;
@@ -159,6 +449,18 @@ body {
   }
 }
 
+@keyframes iconPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+body.no-anim,
 body.no-anim *,
 body.no-anim *::before,
 body.no-anim *::after {
