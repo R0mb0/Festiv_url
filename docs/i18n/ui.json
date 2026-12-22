@@ -75,7 +75,10 @@
       "charsUnit": "chars",
       "urlWarn": "This link is getting long; some messaging apps may shorten or trim it.",
       "urlDanger": "Very long link (over 2,000 characters). Try shortening your custom dedication.",
-      "loadError": "Could not load the festival catalog."
+      "loadError": "Could not load the festival catalog.",
+      "uiLanguage": "Interface language",
+      "uiTheme": "Interface theme",
+      "uiLangAuto": "Automatic"
     }
   },
   "it": {
@@ -154,7 +157,10 @@
       "charsUnit": "car.",
       "urlWarn": "Il link è lungo: alcune app di messaggistica potrebbero troncarlo.",
       "urlDanger": "Link molto lungo (oltre 2.000 caratteri). Prova ad accorciare la dedica.",
-      "loadError": "Impossibile caricare il catalogo delle feste."
+      "loadError": "Impossibile caricare il catalogo delle feste.",
+      "uiLanguage": "Lingua dell'interfaccia",
+      "uiTheme": "Tema dell'interfaccia",
+      "uiLangAuto": "Automatica"
     }
   },
   "es": {
@@ -233,7 +239,10 @@
       "charsUnit": "car.",
       "urlWarn": "Este enlace es largo; algunas apps podrían recortarlo.",
       "urlDanger": "Enlace muy largo (más de 2.000 caracteres). Acorta tu dedicatoria.",
-      "loadError": "No se pudo cargar el catálogo de fiestas."
+      "loadError": "No se pudo cargar el catálogo de fiestas.",
+      "uiLanguage": "Idioma de la interfaz",
+      "uiTheme": "Tema de la interfaz",
+      "uiLangAuto": "Automático"
     }
   },
   "fr": {
@@ -312,7 +321,10 @@
       "charsUnit": "car.",
       "urlWarn": "Ce lien devient long ; certaines applis pourraient le couper.",
       "urlDanger": "Lien très long (plus de 2 000 caractères). Raccourcissez la dédicace.",
-      "loadError": "Impossible de charger le catalogue des fêtes."
+      "loadError": "Impossible de charger le catalogue des fêtes.",
+      "uiLanguage": "Langue de l'interface",
+      "uiTheme": "Thème de l'interface",
+      "uiLangAuto": "Automatique"
     }
   },
   "de": {
@@ -391,7 +403,10 @@
       "charsUnit": "Zeichen",
       "urlWarn": "Dieser Link ist lang; manche Messenger kürzen ihn eventuell.",
       "urlDanger": "Sehr langer Link (über 2.000 Zeichen). Bitte Text kürzen.",
-      "loadError": "Katalog konnte nicht geladen werden."
+      "loadError": "Katalog konnte nicht geladen werden.",
+      "uiLanguage": "Sprache der Oberfläche",
+      "uiTheme": "Design der Oberfläche",
+      "uiLangAuto": "Automatisch"
     }
   },
   "pt": {
@@ -470,7 +485,10 @@
       "charsUnit": "car.",
       "urlWarn": "Este link está longo; algumas apps podem cortá-lo.",
       "urlDanger": "Link muito longo (mais de 2.000 caracteres). Encurte a mensagem.",
-      "loadError": "Não foi possível carregar o catálogo."
+      "loadError": "Não foi possível carregar o catálogo.",
+      "uiLanguage": "Idioma da interface",
+      "uiTheme": "Tema da interface",
+      "uiLangAuto": "Automático"
     }
   },
   "uk": {
@@ -549,7 +567,10 @@
       "charsUnit": "симв.",
       "urlWarn": "Посилання довге; деякі месенджери можуть його обрізати.",
       "urlDanger": "Дуже довге посилання (понад 2 000 символів). Скоротіть текст.",
-      "loadError": "Не вдалося завантажити каталог свят."
+      "loadError": "Не вдалося завантажити каталог свят.",
+      "uiLanguage": "Мова інтерфейсу",
+      "uiTheme": "Тема інтерфейсу",
+      "uiLangAuto": "Автоматично"
     }
   },
   "ar": {
@@ -629,7 +650,10 @@
       "charsUnit": "حرف",
       "urlWarn": "الرابط طويل؛ قد تقوم بعض التطبيقات باختصاره.",
       "urlDanger": "الرابط طويل جداً (أكثر من 2000 حرف). جرّب تقصير الإهداء.",
-      "loadError": "تعذر تحميل قائمة المناسبات."
+      "loadError": "تعذر تحميل قائمة المناسبات.",
+      "uiLanguage": "لغة الواجهة",
+      "uiTheme": "مظهر الواجهة",
+      "uiLangAuto": "تلقائي"
     }
   },
   "hi": {
@@ -708,7 +732,10 @@
       "charsUnit": "अक्षर",
       "urlWarn": "यह लिंक लंबा हो रहा है; कुछ ऐप इसे छोटा कर सकते हैं।",
       "urlDanger": "लिंक बहुत लंबा है (2,000 अक्षर से अधिक)। संदेश थोड़ा छोटा करें।",
-      "loadError": "उत्सव सूची लोड नहीं हो सकी।"
+      "loadError": "उत्सव सूची लोड नहीं हो सकी।",
+      "uiLanguage": "इंटरफ़ेस की भाषा",
+      "uiTheme": "इंटरफ़ेस की थीम",
+      "uiLangAuto": "स्वचालित"
     }
   },
   "ja": {
@@ -787,7 +814,10 @@
       "charsUnit": "文字",
       "urlWarn": "リンクが長くなっています。一部アプリで切れる可能性があります。",
       "urlDanger": "リンクが非常に長いです（2,000文字超）。メッセージを短くしてください。",
-      "loadError": "カタログを読み込めませんでした。"
+      "loadError": "カタログを読み込めませんでした。",
+      "uiLanguage": "表示言語",
+      "uiTheme": "表示テーマ",
+      "uiLangAuto": "自動"
     }
   },
   "zh": {
@@ -866,7 +896,10 @@
       "charsUnit": "字符",
       "urlWarn": "链接较长，部分聊天软件可能会截断。",
       "urlDanger": "链接过长（超过 2,000 字符），建议缩短自定义寄语。",
-      "loadError": "无法加载节日目录。"
+      "loadError": "无法加载节日目录。",
+      "uiLanguage": "界面语言",
+      "uiTheme": "界面主题",
+      "uiLangAuto": "自动"
     }
   }
 }

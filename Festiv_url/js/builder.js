@@ -73,7 +73,10 @@
     charsUnit: 'chars',
     urlWarn: 'This link is getting long; some messaging apps may shorten or trim it.',
     urlDanger: 'Very long link (over 2,000 characters). Try shortening your custom dedication.',
-    loadError: 'Could not load the festival catalog.'
+    loadError: 'Could not load the festival catalog.',
+    uiLanguage: 'Interface language',
+    uiTheme: 'Interface theme',
+    uiLangAuto: 'Automatic'
   };
 
   function getBrowserLanguages() {
@@ -154,84 +157,96 @@
   }
 
   async function init(uiDict, options = {}) {
-    const uiLang = resolveLangKey([options.requestedLang, ...getBrowserLanguages()], uiDict);
-    const uiRoot = uiDict[uiLang] || {};
-    const labels = {
-      ...FALLBACK_LABELS,
-      ...(uiDict.en?.builder || {}),
-      ...(uiRoot.builder || {})
-    };
-    const dir = uiRoot.dir || (RTL_LANGS.has(uiLang.split('-')[0]) ? 'rtl' : 'ltr');
+    const prefs = window.GreetingPrefs;
+    const uiLangs = Object.keys(uiDict);
+    const requested = (options.requestedLang || '').split('-')[0];
+    let langChoice = uiLangs.includes(requested) ? requested : prefs.lang;
+    let uiLang = 'en';
+    let labels = FALLBACK_LABELS;
 
-    document.documentElement.lang = uiLang;
-    document.documentElement.dir = dir;
-    document.title = labels.heading;
     document.body.classList.add('mode-builder');
 
     const el = (id) => document.getElementById(id);
 
-    // Applica testi UI localizzati
-    el('b-heading').textContent = labels.heading;
-    el('b-subtitle').textContent = labels.subtitle;
-    el('b-reset-btn').textContent = labels.reset;
-    el('b-sec-message').textContent = labels.sectionMessage;
-    el('b-sec-style').textContent = labels.sectionStyle;
-    el('b-lbl-category').textContent = labels.category;
-    el('b-opt-cat-all').textContent = labels.catAll;
-    el('b-opt-cat-personal').textContent = labels.catPersonal;
-    el('b-opt-cat-seasonal').textContent = labels.catSeasonal;
-    el('b-opt-cat-global').textContent = labels.catGlobal;
-    el('b-opt-cat-cultural').textContent = labels.catCultural;
-    el('b-lbl-festival').textContent = labels.festival;
-    el('b-lbl-lang').textContent = labels.language;
-    el('b-lbl-year').textContent = labels.year;
-    el('b-lbl-to').textContent = labels.to;
-    el('b-to').placeholder = labels.toPlaceholder;
-    el('b-lbl-from').textContent = labels.from;
-    el('b-from').placeholder = labels.fromPlaceholder;
-    el('b-lbl-preset').textContent = labels.presetMessage;
-    el('b-lbl-msg').textContent = labels.customMessage;
-    el('b-msg').placeholder = labels.customMessagePlaceholder;
-    el('b-lbl-theme').textContent = labels.theme;
-    el('b-opt-theme-auto').textContent = labels.themeAuto;
-    el('b-opt-theme-light').textContent = labels.themeLight;
-    el('b-opt-theme-dark').textContent = labels.themeDark;
-    el('b-lbl-bg').textContent = labels.background;
-    el('b-lbl-intro').textContent = labels.intro;
-    el('b-opt-intro-default').textContent = labels.introDefault;
-    el('b-opt-intro-envelope').textContent = labels.introEnvelope;
-    el('b-opt-intro-gift').textContent = labels.introGift;
-    el('b-opt-intro-seal').textContent = labels.introSeal;
-    el('b-opt-intro-none').textContent = labels.introNone;
-    el('b-lbl-effect').textContent = labels.effect;
-    el('b-opt-effect-default').textContent = labels.effectDefault;
-    el('b-opt-effect-confetti').textContent = labels.effectConfetti;
-    el('b-opt-effect-snow').textContent = labels.effectSnow;
-    el('b-opt-effect-fireworks').textContent = labels.effectFireworks;
-    el('b-opt-effect-sparkles').textContent = labels.effectSparkles;
-    el('b-opt-effect-petals').textContent = labels.effectPetals;
-    el('b-opt-effect-lanterns').textContent = labels.effectLanterns;
-    el('b-opt-effect-hearts').textContent = labels.effectHearts;
-    el('b-opt-effect-none').textContent = labels.effectNone;
-    el('b-lbl-font').textContent = labels.font;
-    el('b-opt-font-default').textContent = labels.fontDefault;
-    el('b-opt-font-sans').textContent = labels.fontSans;
-    el('b-opt-font-serif').textContent = labels.fontSerif;
-    el('b-opt-font-elegant').textContent = labels.fontElegant;
-    el('b-opt-font-handwriting').textContent = labels.fontHandwriting;
-    el('b-opt-font-display').textContent = labels.fontDisplay;
-    el('b-opt-font-mono').textContent = labels.fontMono;
-    el('b-lbl-anim').textContent = labels.anim;
-    el('b-opt-anim-auto').textContent = labels.animAuto;
-    el('b-opt-anim-on').textContent = labels.animOn;
-    el('b-opt-anim-off').textContent = labels.animOff;
-    el('b-preview-title').textContent = labels.previewTitle;
-    el('b-show-card-btn').textContent = labels.showCard;
-    el('b-replay-intro-btn').textContent = labels.replayOpening;
-    el('b-lbl-share-url').textContent = labels.shareLink;
-    el('b-copy-btn').textContent = labels.copy;
-    el('b-share-btn').textContent = labels.share;
-    el('b-open-link').textContent = labels.openCard;
+    // Applica testi UI localizzati (anche al cambio manuale di lingua)
+    function applyUiLanguage() {
+      uiLang = resolveLangKey([langChoice, ...getBrowserLanguages()], uiDict);
+      const uiRoot = uiDict[uiLang] || {};
+      labels = {
+        ...FALLBACK_LABELS,
+        ...(uiDict.en?.builder || {}),
+        ...(uiRoot.builder || {})
+      };
+
+      document.documentElement.lang = uiLang;
+      document.documentElement.dir = uiRoot.dir || (RTL_LANGS.has(uiLang.split('-')[0]) ? 'rtl' : 'ltr');
+      document.title = labels.heading;
+
+      el('b-heading').textContent = labels.heading;
+      el('b-subtitle').textContent = labels.subtitle;
+      el('b-reset-btn').textContent = labels.reset;
+      el('b-sec-message').textContent = labels.sectionMessage;
+      el('b-sec-style').textContent = labels.sectionStyle;
+      el('b-lbl-category').textContent = labels.category;
+      el('b-opt-cat-all').textContent = labels.catAll;
+      el('b-opt-cat-personal').textContent = labels.catPersonal;
+      el('b-opt-cat-seasonal').textContent = labels.catSeasonal;
+      el('b-opt-cat-global').textContent = labels.catGlobal;
+      el('b-opt-cat-cultural').textContent = labels.catCultural;
+      el('b-lbl-festival').textContent = labels.festival;
+      el('b-lbl-lang').textContent = labels.language;
+      el('b-lbl-year').textContent = labels.year;
+      el('b-lbl-to').textContent = labels.to;
+      el('b-to').placeholder = labels.toPlaceholder;
+      el('b-lbl-from').textContent = labels.from;
+      el('b-from').placeholder = labels.fromPlaceholder;
+      el('b-lbl-preset').textContent = labels.presetMessage;
+      el('b-lbl-msg').textContent = labels.customMessage;
+      el('b-msg').placeholder = labels.customMessagePlaceholder;
+      el('b-lbl-theme').textContent = labels.theme;
+      el('b-opt-theme-auto').textContent = labels.themeAuto;
+      el('b-opt-theme-light').textContent = labels.themeLight;
+      el('b-opt-theme-dark').textContent = labels.themeDark;
+      el('b-lbl-bg').textContent = labels.background;
+      el('b-lbl-intro').textContent = labels.intro;
+      el('b-opt-intro-default').textContent = labels.introDefault;
+      el('b-opt-intro-envelope').textContent = labels.introEnvelope;
+      el('b-opt-intro-gift').textContent = labels.introGift;
+      el('b-opt-intro-seal').textContent = labels.introSeal;
+      el('b-opt-intro-none').textContent = labels.introNone;
+      el('b-lbl-effect').textContent = labels.effect;
+      el('b-opt-effect-default').textContent = labels.effectDefault;
+      el('b-opt-effect-confetti').textContent = labels.effectConfetti;
+      el('b-opt-effect-snow').textContent = labels.effectSnow;
+      el('b-opt-effect-fireworks').textContent = labels.effectFireworks;
+      el('b-opt-effect-sparkles').textContent = labels.effectSparkles;
+      el('b-opt-effect-petals').textContent = labels.effectPetals;
+      el('b-opt-effect-lanterns').textContent = labels.effectLanterns;
+      el('b-opt-effect-hearts').textContent = labels.effectHearts;
+      el('b-opt-effect-none').textContent = labels.effectNone;
+      el('b-lbl-font').textContent = labels.font;
+      el('b-opt-font-default').textContent = labels.fontDefault;
+      el('b-opt-font-sans').textContent = labels.fontSans;
+      el('b-opt-font-serif').textContent = labels.fontSerif;
+      el('b-opt-font-elegant').textContent = labels.fontElegant;
+      el('b-opt-font-handwriting').textContent = labels.fontHandwriting;
+      el('b-opt-font-display').textContent = labels.fontDisplay;
+      el('b-opt-font-mono').textContent = labels.fontMono;
+      el('b-lbl-anim').textContent = labels.anim;
+      el('b-opt-anim-auto').textContent = labels.animAuto;
+      el('b-opt-anim-on').textContent = labels.animOn;
+      el('b-opt-anim-off').textContent = labels.animOff;
+      el('b-preview-title').textContent = labels.previewTitle;
+      el('b-show-card-btn').textContent = labels.showCard;
+      el('b-replay-intro-btn').textContent = labels.replayOpening;
+      el('b-lbl-share-url').textContent = labels.shareLink;
+      el('b-copy-btn').textContent = labels.copy;
+      el('b-share-btn').textContent = labels.share;
+      el('b-open-link').textContent = labels.openCard;
+    }
+
+    applyUiLanguage();
+    prefs.applyUiTheme(prefs.resolveTheme());
     el('b-year').placeholder = getAutoYear();
 
     if (typeof navigator.share === 'function') {
@@ -267,6 +282,37 @@
       box.textContent = message;
       box.classList.remove('hidden');
     }
+
+    // I toggle restano utilizzabili anche se il catalogo non si carica
+    let ready = false;
+    const setPrefsLabels = prefs.mount({
+      languages: uiLangs,
+      lang: langChoice,
+      theme: prefs.theme,
+      labels,
+      onLang(lang) {
+        langChoice = lang;
+        // La scelta manuale prevale su ?lang= anche dopo un ricaricamento
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('lang')) {
+          url.searchParams.delete('lang');
+          window.history.replaceState(null, '', url);
+        }
+        applyUiLanguage();
+        setPrefsLabels(labels);
+        if (!ready) return;
+        populateFestivals();
+        syncAllControlsForFestival();
+        updateShareBar();
+        reloadPreview();
+      },
+      onTheme() {
+        prefs.applyUiTheme(prefs.resolveTheme());
+        if (!ready || state.theme !== 'auto') return;
+        populateBackgrounds();
+        reloadPreview();
+      }
+    });
 
     let catalog = [];
     try {
@@ -365,10 +411,7 @@
     function populateBackgrounds() {
       const fest = getCurrentFestival();
       const select = el('b-bg');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const primaryTheme = state.theme === 'auto'
-        ? (prefersDark ? 'dark' : 'light')
-        : state.theme;
+      const primaryTheme = prefs.resolveTheme(state.theme);
 
       const keys = [];
       const addKeysFrom = (themeObj) => {
@@ -436,8 +479,11 @@
       const params = new URLSearchParams();
       params.set('f', state.festivalId);
 
-      if (state.lang) params.set('lang', state.lang);
-      if (state.theme !== 'auto') params.set('theme', state.theme);
+      // In automatico l'anteprima segue lingua e tema scelti per l'interfaccia
+      const lang = state.lang || (forPreview ? uiLang : '');
+      const theme = forPreview ? prefs.resolveTheme(state.theme) : state.theme;
+      if (lang) params.set('lang', lang);
+      if (theme !== 'auto') params.set('theme', theme);
       if (state.bg) params.set('bg', state.bg);
 
       if (forPreview) {
@@ -456,9 +502,9 @@
       if (state.anim !== 'auto') params.set('anim', state.anim);
       if (/^\d{4}$/.test(state.year)) params.set('year', state.year);
 
-      if (state.msg) {
-        params.set('msg', state.msg);
-      } else if (state.messageIndex > 0) {
+      if (state.msg) params.set('msg', state.msg);
+      // L'anteprima riceve sempre la frase scelta: serve se la dedica viene cancellata
+      if (state.messageIndex > 0 && (forPreview || !state.msg)) {
         params.set('m', String(state.messageIndex));
       }
 
@@ -499,19 +545,22 @@
     }
 
     function updatePreviewChips() {
-      el('b-show-card-btn').classList.toggle('is-active', state.previewMode === 'card');
-      el('b-replay-intro-btn').classList.toggle('is-active', state.previewMode === 'intro');
+      for (const [id, mode] of [['b-show-card-btn', 'card'], ['b-replay-intro-btn', 'intro']]) {
+        const active = state.previewMode === mode;
+        el(id).classList.toggle('is-active', active);
+        el(id).setAttribute('aria-pressed', String(active));
+      }
     }
 
     function reloadPreview(forceBust = false) {
       clearTimeout(reloadTimer);
       reloadTimer = setTimeout(() => {
-        frame.src = buildUrl(true, forceBust);
+        // replace(): non riempie la cronologia, così "Indietro" funziona
+        frame.contentWindow.location.replace(buildUrl(true, forceBust));
       }, forceBust ? 0 : 120);
     }
 
-    function syncLiveText() {
-      updateShareBar();
+    function sendLiveText() {
       if (frame.contentWindow) {
         frame.contentWindow.postMessage({
           type: 'preview-update',
@@ -521,6 +570,18 @@
         }, window.location.origin);
       }
     }
+
+    function syncLiveText() {
+      updateShareBar();
+      sendLiveText();
+    }
+
+    // Recupera il testo digitato mentre l'anteprima si stava ricaricando
+    window.addEventListener('message', (event) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.source !== frame.contentWindow) return;
+      if (event.data?.type === 'preview-ready') sendLiveText();
+    });
 
     function syncAllControlsForFestival() {
       updateYearVisibility();
@@ -664,7 +725,8 @@
       const url = el('b-url-output').value;
       try {
         await navigator.share({
-          title: getCurrentFestival()?.translations?.[uiLang]?.title || labels.heading,
+          title: (getCurrentFestival()?.translations?.[state.lang || uiLang]?.title || labels.heading)
+            .replaceAll('{year}', state.year || getAutoYear()),
           url
         });
       } catch {
@@ -698,6 +760,7 @@
       reloadPreview(true);
     });
 
+    ready = true;
     syncAllControlsForFestival();
     updatePreviewChips();
     updateShareBar();

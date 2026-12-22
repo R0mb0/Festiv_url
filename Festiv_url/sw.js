@@ -1,4 +1,4 @@
-const CACHE_NAME = 'greeting-cards-v5';
+const CACHE_NAME = 'greeting-cards-v6';
 
 const PRECACHE_URLS = [
   './',
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   './css/fonts.css',
   './css/style.css',
   './css/builder.css',
+  './js/prefs.js',
   './js/effects.js',
   './js/builder.js',
   './js/app.js',

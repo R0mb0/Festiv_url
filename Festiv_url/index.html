@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Greeting Card</title>
+  <meta name="description" content="Create an animated greeting card and share it with a single link.">
   <meta name="theme-color" content="#4f46e5">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/builder.css">
+  <script src="js/prefs.js"></script>
 </head>
 <body class="loading">
 
@@ -98,7 +100,27 @@
           <p id="b-subtitle" class="builder-subtitle">Customize your card and share a single link.</p>
         </div>
       </div>
-      <button id="b-reset-btn" class="b-btn b-btn-ghost" type="button">Reset</button>
+      <div class="builder-actions">
+        <!-- Toggle lingua e tema (nel biglietto viene spostata in alto da prefs.js) -->
+        <div id="prefs-bar" class="prefs-bar hidden">
+          <span class="prefs-pill prefs-lang">
+            <svg class="prefs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+            <select id="pref-lang" class="prefs-select" autocomplete="off"></select>
+          </span>
+          <div id="pref-theme" class="prefs-pill" role="group">
+            <button class="prefs-btn" type="button" data-theme-choice="light">
+              <svg class="prefs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            </button>
+            <button class="prefs-btn" type="button" data-theme-choice="">
+              <svg class="prefs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+            </button>
+            <button class="prefs-btn" type="button" data-theme-choice="dark">
+              <svg class="prefs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+            </button>
+          </div>
+        </div>
+        <button id="b-reset-btn" class="b-btn b-btn-ghost" type="button">Reset</button>
+      </div>
     </header>
 
     <div class="builder-layout">

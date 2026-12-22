@@ -5,7 +5,7 @@
   "defaults": {
     "intro": "envelope",
     "font": "elegant",
-    "effect": "sparkles",
+    "effect": "lanterns",
     "bg": "default"
   },
   "themes": {

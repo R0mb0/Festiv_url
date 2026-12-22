@@ -6,6 +6,7 @@
   const ALLOWED_INTROS = new Set(['envelope', 'gift', 'seal', 'none']);
   const ALLOWED_EFFECTS = new Set(['confetti', 'snow', 'fireworks', 'sparkles', 'petals', 'lanterns', 'hearts', 'none']);
   const AMBIENT_EFFECTS = new Set(['snow', 'sparkles', 'petals', 'lanterns', 'hearts']);
+  const prefs = window.GreetingPrefs;
 
   const FALLBACK_UI = {
     toLabel: 'To',
@@ -54,13 +55,6 @@
     };
   }
 
-  function resolveTheme(requestedTheme) {
-    if (requestedTheme === 'light' || requestedTheme === 'dark') {
-      return requestedTheme;
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
   function resolveAnimation(requestedAnim) {
     if (requestedAnim === '0' || requestedAnim === 'false') return false;
     if (requestedAnim === '1' || requestedAnim === 'true') return true;
@@ -97,7 +91,7 @@
   }
 
   function resolveStrings(festival, uiDict, requestedLang) {
-    const browserLangs = getBrowserLanguages();
+    const browserLangs = [prefs.lang, ...getBrowserLanguages()];
     const festLang = resolveLanguage([requestedLang, ...browserLangs], festival.translations);
     const uiLang = resolveLanguage([festLang, requestedLang, ...browserLangs], uiDict);
 
@@ -157,6 +151,7 @@
 
     document.body.classList.add(`font-${chosenFont}`);
     document.body.dataset.theme = themeName;
+    prefs.applyUiTheme(themeName);
     document.body.dataset.festival = festival.id;
     document.body.dataset.effect = chosenEffect;
 
@@ -199,41 +194,81 @@
     }
   }
 
-  function renderGreeting(festival, config, strings, visualState, themeName, animEnabled) {
+  function getPrefsLabels(uiDict, uiLang) {
+    return { ...(uiDict.en?.builder || {}), ...(uiDict[uiLang]?.builder || {}) };
+  }
+
+  // Scrive tutti i testi del biglietto (anche al cambio manuale di lingua)
+  function applyTexts(view) {
+    const { festival, config, strings } = view;
     const vars = { year: config.year };
-    const effects = window.GreetingEffects;
-    const effectOpts = { theme: themeName, accent: visualState.accent };
+    const title = interpolate(strings.title, vars);
+    const presetMessage = strings.messages[config.messageIndex] || strings.messages[0] || '';
 
     document.documentElement.lang = strings.langCode;
     document.documentElement.dir = strings.dir;
+    document.title = title;
+    document.getElementById('card-title').textContent = title;
+    document.getElementById('opener-cta').textContent = strings.openCta;
+    document.getElementById('create-own-label').textContent = strings.createOwn;
+    document.getElementById('create-own-link').href = `?mode=create&f=${encodeURIComponent(festival.id)}`;
+    updateDynamicTexts(strings, presetMessage, vars, config);
+  }
 
-    const renderedTitle = interpolate(strings.title, vars);
-    document.title = renderedTitle;
+  function startEffect(view) {
+    if (!view.animEnabled || !window.GreetingEffects) return;
+    view.effectRunning = true;
+    window.GreetingEffects.start(view.visualState.effect, {
+      theme: view.themeName,
+      accent: view.visualState.accent
+    });
+  }
 
+  // Toggle lingua/tema per chi riceve il biglietto
+  function mountCardPrefs(view, uiDict) {
+    const { festival, config } = view;
+    const languages = Object.keys(festival.translations || {});
+    const requested = (config.lang || '').split('-')[0];
+    const shell = document.getElementById('viewer-shell');
+    const labelsFor = () => getPrefsLabels(uiDict, resolveLanguage([view.strings.langCode], uiDict));
+
+    shell.classList.add('has-prefs');
+    const setLabels = prefs.mount({
+      slot: shell,
+      languages,
+      lang: languages.includes(requested) ? requested : prefs.lang,
+      theme: config.theme === 'auto' ? prefs.theme : config.theme,
+      labels: labelsFor(),
+      onLang(lang) {
+        view.strings = resolveStrings(festival, uiDict, lang);
+        applyTexts(view);
+        setLabels(labelsFor());
+      },
+      onTheme(theme) {
+        view.themeName = prefs.resolveTheme(theme);
+        view.visualState = applyVisuals(festival, config, view.themeName, view.animEnabled);
+        if (view.effectRunning) {
+          // Riavvia per rigenerare le particelle con i nuovi colori
+          window.GreetingEffects.stop();
+          startEffect(view);
+        }
+      }
+    });
+  }
+
+  function renderGreeting(view) {
+    const { festival, config, animEnabled } = view;
     const cardStage = document.getElementById('card-stage');
     const introStage = document.getElementById('intro-stage');
     const openBtn = document.getElementById('open-trigger');
-
-    const presetMessage = strings.messages[config.messageIndex] || strings.messages[0] || '';
     const icon = festival.icon || '🎉';
 
     document.getElementById('card-icon').textContent = icon;
-    document.getElementById('card-title').textContent = renderedTitle;
-    updateDynamicTexts(strings, presetMessage, vars, {
-      to: config.to,
-      from: config.from,
-      msg: config.msg
-    });
+    applyTexts(view);
 
     // Tasto "Crea il tuo" visibile solo fuori dalla modalità anteprima
     if (!config.preview) {
-      const fab = document.getElementById('create-own-link');
-      const fabLabel = document.getElementById('create-own-label');
-      if (fab && fabLabel) {
-        fabLabel.textContent = strings.createOwn;
-        fab.href = `?mode=create&f=${encodeURIComponent(festival.id)}`;
-        fab.classList.remove('hidden');
-      }
+      document.getElementById('create-own-link').classList.remove('hidden');
     } else {
       // Ascolta aggiornamenti testo live dal Builder (stessa origine)
       window.addEventListener('message', (event) => {
@@ -242,23 +277,22 @@
         const data = event.data;
         if (!data || data.type !== 'preview-update') return;
 
-        updateDynamicTexts(strings, presetMessage, vars, {
-          to: String(data.to || '').trim().slice(0, 120),
-          from: String(data.from || '').trim().slice(0, 120),
-          msg: String(data.msg || '').trim().slice(0, 500)
-        });
+        config.to = String(data.to || '').trim().slice(0, 120);
+        config.from = String(data.from || '').trim().slice(0, 120);
+        config.msg = String(data.msg || '').trim().slice(0, 500);
+        applyTexts(view);
       });
+      window.parent.postMessage({ type: 'preview-ready' }, window.location.origin);
     }
 
     const introType = ALLOWED_INTROS.has(config.intro)
       ? config.intro
       : (ALLOWED_INTROS.has(festival.defaults?.intro) ? festival.defaults.intro : 'envelope');
 
+    // Senza apertura non c'è un clic: ogni effetto parte subito
     if (introType === 'none') {
       cardStage.classList.remove('hidden');
-      if (animEnabled && effects && AMBIENT_EFFECTS.has(visualState.effect)) {
-        effects.start(visualState.effect, effectOpts);
-      }
+      startEffect(view);
       return;
     }
 
@@ -267,13 +301,9 @@
     });
     const visualEl = introStage.querySelector(`.visual-${introType}`);
     if (visualEl) visualEl.classList.remove('hidden');
-
-    document.getElementById('opener-cta').textContent = strings.openCta;
     introStage.classList.remove('hidden');
 
-    if (animEnabled && effects && AMBIENT_EFFECTS.has(visualState.effect)) {
-      effects.start(visualState.effect, effectOpts);
-    }
+    if (AMBIENT_EFFECTS.has(view.visualState.effect)) startEffect(view);
 
     openBtn.addEventListener('click', () => {
       openBtn.disabled = true;
@@ -287,10 +317,9 @@
       openBtn.classList.add('is-opening');
 
       setTimeout(() => {
-        if (effects) {
-          effects.burst(visualState.effect, effectOpts);
-          effects.start(visualState.effect, effectOpts);
-        }
+        // Prima start (che azzera le particelle), poi l'esplosione iniziale
+        startEffect(view);
+        window.GreetingEffects?.burst(view.visualState.effect);
       }, 280);
 
       setTimeout(() => {
@@ -305,7 +334,7 @@
   }
 
   function showError(uiDict, requestedLang, detail) {
-    const uiLang = resolveLanguage([requestedLang, ...getBrowserLanguages()], uiDict);
+    const uiLang = resolveLanguage([requestedLang, prefs.lang, ...getBrowserLanguages()], uiDict);
     const uiStrings = { ...FALLBACK_UI, ...(uiDict.en || {}), ...(uiDict[uiLang] || {}) };
 
     document.documentElement.lang = uiLang;
@@ -378,12 +407,14 @@
       return;
     }
 
-    const themeName = resolveTheme(config.theme);
+    const themeName = prefs.resolveTheme(config.theme);
     const animEnabled = resolveAnimation(config.anim);
     const strings = resolveStrings(festival, uiDict, config.lang);
     const visualState = applyVisuals(festival, config, themeName, animEnabled);
 
-    renderGreeting(festival, config, strings, visualState, themeName, animEnabled);
+    const view = { festival, config, strings, visualState, themeName, animEnabled, effectRunning: false };
+    renderGreeting(view);
+    if (!config.preview) mountCardPrefs(view, uiDict);
     document.body.classList.remove('loading');
   }
 

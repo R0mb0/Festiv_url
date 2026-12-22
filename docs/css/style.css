@@ -8,6 +8,24 @@
   --card-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
 }
 
+/* Tema scelto (prefs.js): adegua anche menu, scrollbar e controlli nativi */
+html[data-ui-theme="light"] { color-scheme: light; }
+html[data-ui-theme="dark"] {
+  color-scheme: dark;
+
+  /* Base scura (es. schermata di errore): i pacchetti festa la sovrascrivono */
+  --bg-page: #0b1120;
+  --bg-card: rgba(17, 24, 39, 0.92);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --card-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Evita il lampo chiaro durante il caricamento */
+html[data-ui-theme="dark"] body.loading {
+  background: #0b1120;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -94,6 +112,119 @@ body.loading .builder-shell {
   opacity: 1;
   transform: translateY(-2px);
   outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   TOGGLE LINGUA E TEMA (BIGLIETTO E CREATORE)
+   ========================================================= */
+.prefs-bar {
+  --p-surface: var(--bg-card);
+  --p-border: var(--card-border);
+  --p-text: var(--text-primary);
+  --p-muted: var(--text-secondary);
+  --p-accent: var(--accent);
+  --p-active-bg: color-mix(in srgb, var(--accent) 22%, transparent);
+  --p-active-text: var(--text-primary);
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.viewer-shell.has-prefs {
+  padding-top: 4.25rem;
+}
+
+.viewer-shell > .prefs-bar {
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 3;
+}
+
+.viewer-shell .prefs-pill {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.prefs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  height: 2.4rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--p-border);
+  background: var(--p-surface);
+  color: var(--p-muted);
+}
+
+.prefs-lang {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+}
+
+.prefs-lang .prefs-icon {
+  position: absolute;
+  inset-inline-start: 0.7rem;
+  pointer-events: none;
+}
+
+.prefs-icon {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.prefs-select {
+  height: 100%;
+  width: 100%;
+  max-width: 10rem;
+  text-overflow: ellipsis;
+  padding-inline: 2.1rem 0.7rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--p-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prefs-btn {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 100%;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.prefs-btn:hover {
+  color: var(--p-text);
+}
+
+.prefs-btn.is-active {
+  background: var(--p-active-bg);
+  color: var(--p-active-text);
+}
+
+.prefs-select:focus-visible,
+.prefs-btn:focus-visible {
+  outline: 2px solid var(--p-accent);
   outline-offset: 2px;
 }
 

@@ -19,18 +19,26 @@ body.mode-builder {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", "Hiragino Sans", "PingFang SC", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  body.mode-builder {
-    --b-bg: #0b1120;
-    --b-surface: #111827;
-    --b-surface-2: #1e293b;
-    --b-border: #263245;
-    --b-text: #f1f5f9;
-    --b-muted: #94a3b8;
-    --b-accent: #6366f1;
-    --b-accent-hover: #818cf8;
-    --b-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-  }
+html[data-ui-theme="dark"] body.mode-builder {
+  --b-bg: #0b1120;
+  --b-surface: #111827;
+  --b-surface-2: #1e293b;
+  --b-border: #263245;
+  --b-text: #f1f5f9;
+  --b-muted: #94a3b8;
+  --b-accent: #6366f1;
+  --b-accent-hover: #818cf8;
+  --b-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+body.mode-builder .prefs-bar {
+  --p-surface: var(--b-surface);
+  --p-border: var(--b-border);
+  --p-text: var(--b-text);
+  --p-muted: var(--b-muted);
+  --p-accent: var(--b-accent);
+  --p-active-bg: var(--b-accent);
+  --p-active-text: var(--b-accent-text);
 }
 
 .builder-shell {
@@ -56,6 +64,18 @@ body.mode-builder {
   display: flex;
   align-items: center;
   gap: 0.85rem;
+}
+
+.builder-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.builder-actions .b-btn {
+  flex: none;
 }
 
 .builder-logo {

@@ -5,7 +5,7 @@
   "defaults": {
     "intro": "seal",
     "font": "elegant",
-    "effect": "sparkles",
+    "effect": "hearts",
     "bg": "default"
   },
   "themes": {
