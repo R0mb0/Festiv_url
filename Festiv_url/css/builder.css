@@ -152,6 +152,7 @@ body.mode-builder .prefs-bar {
 .b-row {
   display: grid;
   grid-template-columns: 1fr;
+  align-items: end;
   gap: 0.85rem;
 }
 
@@ -167,7 +168,8 @@ body.mode-builder .prefs-bar {
   gap: 0.35rem;
 }
 
-.b-field label {
+.b-field label,
+.b-label {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--b-text);
@@ -214,6 +216,44 @@ body.mode-builder .prefs-bar {
   outline: none;
   border-color: var(--b-accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--b-accent) 22%, transparent);
+}
+
+.audience-modes {
+  display: flex;
+  background: var(--b-surface-2);
+}
+
+.audience-modes .b-chip {
+  flex: 1;
+}
+
+.b-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.b-suggestion {
+  padding: 0.62rem 0.78rem;
+  border-radius: 11px;
+  border: 1px solid var(--b-border);
+  background: var(--b-surface-2);
+  color: var(--b-text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.b-suggestion:hover {
+  border-color: var(--b-accent);
+}
+
+.b-suggestion.is-active {
+  border-color: var(--b-accent);
+  background: color-mix(in srgb, var(--b-accent) 14%, var(--b-surface-2));
 }
 
 .b-error {
@@ -317,6 +357,24 @@ body.mode-builder .prefs-bar {
   color: var(--b-muted);
   direction: ltr;
   text-align: left;
+}
+
+.chat-output {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: 11px;
+  border: 1px solid var(--b-border);
+  background: var(--b-surface-2);
+  color: var(--b-text);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.chat-output:focus {
+  outline: none;
+  border-color: var(--b-accent);
 }
 
 .b-url-warning {

@@ -2,6 +2,7 @@
   'use strict';
 
   const RTL_LANGS = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi']);
+  const GROUP_KINDS = ['everyone', 'family', 'friends', 'colleagues', 'honoree'];
   const WARN_URL_LEN = 1500;
   const DANGER_URL_LEN = 2000;
 
@@ -76,7 +77,23 @@
     loadError: 'Could not load the festival catalog.',
     uiLanguage: 'Interface language',
     uiTheme: 'Interface theme',
-    uiLangAuto: 'Automatic'
+    uiLangAuto: 'Automatic',
+    audience: 'Who is it for?',
+    audPerson: 'One person',
+    audGroup: 'A group',
+    groupKind: 'Type of group',
+    kindEveryone: 'Everyone',
+    kindFamily: 'Family',
+    kindFriends: 'Friends',
+    kindColleagues: 'Colleagues',
+    kindHonoree: "Someone we're celebrating",
+    groupName: 'Group name (optional)',
+    groupNamePlaceholder: 'e.g. The Smith family',
+    honoreeName: 'Who are you celebrating?',
+    groupFromPlaceholder: 'e.g. All of us',
+    suggestedMessages: 'Suggested messages',
+    chatMessage: 'Message for the group chat',
+    copyMessage: 'Copy message'
   };
 
   function getBrowserLanguages() {
@@ -196,11 +213,16 @@
       el('b-lbl-festival').textContent = labels.festival;
       el('b-lbl-lang').textContent = labels.language;
       el('b-lbl-year').textContent = labels.year;
-      el('b-lbl-to').textContent = labels.to;
-      el('b-to').placeholder = labels.toPlaceholder;
       el('b-lbl-from').textContent = labels.from;
-      el('b-from').placeholder = labels.fromPlaceholder;
-      el('b-lbl-preset').textContent = labels.presetMessage;
+      el('b-lbl-audience').textContent = labels.audience;
+      el('b-aud-person').textContent = labels.audPerson;
+      el('b-aud-group').textContent = labels.audGroup;
+      el('b-lbl-group-kind').textContent = labels.groupKind;
+      for (const opt of el('b-group-kind').options) {
+        opt.textContent = labels[`kind${opt.value[0].toUpperCase()}${opt.value.slice(1)}`];
+      }
+      el('b-lbl-chat').textContent = labels.chatMessage;
+      el('b-copy-chat-btn').textContent = labels.copyMessage;
       el('b-lbl-msg').textContent = labels.customMessage;
       el('b-msg').placeholder = labels.customMessagePlaceholder;
       el('b-lbl-theme').textContent = labels.theme;
@@ -255,6 +277,9 @@
 
     const festivalCache = new Map();
     const state = {
+      audience: options.initialGroup ? 'group' : 'person',
+      // '' = tipo di gruppo consigliato dal pacchetto festa
+      groupKind: GROUP_KINDS.includes(options.initialGroup) ? options.initialGroup : '',
       category: 'all',
       festivalId: '',
       lang: '',
@@ -275,7 +300,6 @@
     const baseUrl = new URL(window.location.pathname, window.location.origin);
     const frame = el('b-preview-frame');
     let reloadTimer = null;
-    let copyTimer = null;
 
     function showBuilderError(message) {
       const box = el('b-error');
@@ -439,7 +463,101 @@
       select.value = state.bg;
     }
 
+    // Tipo di gruppo attivo, oppure '' se il biglietto è per una persona
+    function getGroupKind() {
+      if (state.audience !== 'group') return '';
+      if (state.groupKind) return state.groupKind;
+      const suggested = getCurrentFestival().defaults?.group;
+      return GROUP_KINDS.includes(suggested) ? suggested : 'everyone';
+    }
+
+    // Lingua dei testi destinati a chi riceve (biglietto e chat)
+    function getCardLang() {
+      return resolveLangKey([state.lang, uiLang], uiDict);
+    }
+
+    function getGroupMessages() {
+      const kind = getGroupKind();
+      return uiDict[getCardLang()]?.group?.messages?.[kind] || uiDict.en?.group?.messages?.[kind] || [];
+    }
+
+    function syncAudience() {
+      const kind = getGroupKind();
+      for (const [id, active] of [['b-aud-person', !kind], ['b-aud-group', Boolean(kind)]]) {
+        el(id).classList.toggle('is-active', active);
+        el(id).setAttribute('aria-pressed', String(active));
+      }
+      for (const id of ['b-group-kind-field', 'b-suggestions', 'b-chat-box']) {
+        el(id).classList.toggle('hidden', !kind);
+      }
+      el('b-preset').classList.toggle('hidden', Boolean(kind));
+      if (kind) el('b-group-kind').value = kind;
+
+      const forHonoree = kind === 'honoree';
+      el('b-lbl-to').textContent = !kind ? labels.to : (forHonoree ? labels.honoreeName : labels.groupName);
+      el('b-to').placeholder = !kind || forHonoree ? labels.toPlaceholder : labels.groupNamePlaceholder;
+      el('b-from').placeholder = forHonoree ? labels.groupFromPlaceholder : labels.fromPlaceholder;
+      el('b-lbl-preset').textContent = kind ? labels.suggestedMessages : labels.presetMessage;
+    }
+
+    function markSuggestion() {
+      Array.from(el('b-suggestions').children).forEach((btn, index) => {
+        const active = !state.msg && index === state.messageIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    function populateSuggestions() {
+      const list = getGroupMessages();
+      if (state.messageIndex >= list.length) state.messageIndex = 0;
+
+      el('b-suggestions').replaceChildren(...list.map((text, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'b-suggestion';
+        btn.lang = getCardLang();
+        btn.dir = 'auto';
+        btn.textContent = text;
+        btn.addEventListener('click', () => {
+          state.messageIndex = index;
+          markSuggestion();
+          updateShareBar();
+          reloadPreview();
+        });
+        return btn;
+      }));
+      markSuggestion();
+    }
+
+    function getCardTitle() {
+      const dict = getCurrentFestival()?.translations || {};
+      const title = dict[getCardLang()]?.title || dict.en?.title || labels.heading;
+      return title.replaceAll('{year}', /^\d{4}$/.test(state.year) ? state.year : getAutoYear());
+    }
+
+    // Testo da incollare nel gruppo: si legge anche senza aprire il link
+    function buildChatMessage(url) {
+      const lang = getCardLang();
+      const strings = { ...uiDict.en, ...uiDict[lang] };
+      const group = strings.group || {};
+      const forHonoree = getGroupKind() === 'honoree';
+      const recipient = state.to
+        ? `${strings.forRecipient || ''} ${state.to}`.trim()
+        : (forHonoree ? '' : group.toAll);
+
+      const heading = [`${getCurrentFestival().icon || '🎉'} ${getCardTitle()}`, recipient].filter(Boolean).join('\n');
+      const body = state.msg || getGroupMessages()[state.messageIndex] || '';
+      const invite = forHonoree ? group.chatInviteHonoree : group.chatInvite;
+      return [heading, body, [invite, url].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
+    }
+
     function populatePresets() {
+      if (getGroupKind()) {
+        populateSuggestions();
+        return;
+      }
+
       const fest = getCurrentFestival();
       const select = el('b-preset');
       const previewLang = resolveLangKey([state.lang, uiLang, ...getBrowserLanguages()], fest.translations);
@@ -478,6 +596,7 @@
     function buildParams(forPreview = false) {
       const params = new URLSearchParams();
       params.set('f', state.festivalId);
+      if (getGroupKind()) params.set('g', getGroupKind());
 
       // In automatico l'anteprima segue lingua e tema scelti per l'interfaccia
       const lang = state.lang || (forPreview ? uiLang : '');
@@ -526,6 +645,12 @@
       const shareUrl = buildUrl(false);
       el('b-url-output').value = shareUrl;
       el('b-open-link').href = shareUrl;
+
+      if (getGroupKind()) {
+        const chatText = buildChatMessage(shareUrl);
+        el('b-chat-output').value = chatText;
+        el('b-whatsapp-link').href = `https://wa.me/?text=${encodeURIComponent(chatText)}`;
+      }
 
       const len = shareUrl.length;
       el('b-url-length').textContent = `${len} ${labels.charsUnit}`;
@@ -584,13 +709,35 @@
     });
 
     function syncAllControlsForFestival() {
+      syncAudience();
       updateYearVisibility();
       populateLanguages();
       populateBackgrounds();
       populatePresets();
     }
 
+    function changeAudience() {
+      state.messageIndex = 0;
+      syncAudience();
+      populatePresets();
+      updateShareBar();
+      reloadPreview();
+    }
+
     // --- Event Listeners ---
+    for (const [id, audience] of [['b-aud-person', 'person'], ['b-aud-group', 'group']]) {
+      el(id).addEventListener('click', () => {
+        if (state.audience === audience) return;
+        state.audience = audience;
+        changeAudience();
+      });
+    }
+
+    el('b-group-kind').addEventListener('change', (e) => {
+      state.groupKind = e.target.value;
+      changeAudience();
+    });
+
     catSelect.addEventListener('change', (e) => {
       state.category = e.target.value;
       const changed = populateFestivals();
@@ -646,6 +793,7 @@
       const raw = e.target.value;
       el('b-msg-count').textContent = `${raw.length} / 500`;
       state.msg = raw.trim();
+      markSuggestion();
       syncLiveText();
     });
 
@@ -700,41 +848,47 @@
       reloadPreview(true);
     });
 
-    el('b-copy-btn').addEventListener('click', async () => {
-      const url = el('b-url-output').value;
-      let copied = false;
-      try {
-        await navigator.clipboard.writeText(url);
-        copied = true;
-      } catch {
-        copied = copyFallback(url);
-      }
-      if (copied) {
-        const btn = el('b-copy-btn');
+    function bindCopy(btnId, outputId, labelKey) {
+      const btn = el(btnId);
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        const text = el(outputId).value;
+        let copied = false;
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch {
+          copied = copyFallback(text);
+        }
+        if (!copied) return;
         btn.textContent = labels.copied;
         btn.classList.add('is-copied');
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => {
-          btn.textContent = labels.copy;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = labels[labelKey];
           btn.classList.remove('is-copied');
         }, 1800);
-      }
-    });
+      });
+    }
+
+    bindCopy('b-copy-btn', 'b-url-output', 'copy');
+    bindCopy('b-copy-chat-btn', 'b-chat-output', 'copyMessage');
 
     el('b-share-btn').addEventListener('click', async () => {
       const url = el('b-url-output').value;
       try {
-        await navigator.share({
-          title: (getCurrentFestival()?.translations?.[state.lang || uiLang]?.title || labels.heading)
-            .replaceAll('{year}', state.year || getAutoYear()),
-          url
-        });
+        // Nei gruppi si condivide il messaggio completo, che contiene già il link
+        await navigator.share(getGroupKind()
+          ? { title: getCardTitle(), text: el('b-chat-output').value }
+          : { title: getCardTitle(), url });
       } catch {
         // Utente ha annullato la condivisione
       }
     });
 
     el('b-reset-btn').addEventListener('click', () => {
+      state.audience = 'person';
+      state.groupKind = '';
       state.category = 'all';
       state.lang = '';
       state.theme = 'auto';

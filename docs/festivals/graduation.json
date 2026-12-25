@@ -3,6 +3,7 @@
   "id": "graduation",
   "icon": "🎓",
   "defaults": {
+    "group": "honoree",
     "intro": "gift",
     "font": "elegant",
     "effect": "confetti",

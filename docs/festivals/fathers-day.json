@@ -3,6 +3,7 @@
   "id": "fathers-day",
   "icon": "👔",
   "defaults": {
+    "group": "honoree",
     "intro": "envelope",
     "font": "serif",
     "effect": "sparkles",

@@ -5,6 +5,7 @@
   const ALLOWED_FONTS = new Set(['sans', 'serif', 'elegant', 'handwriting', 'display', 'mono']);
   const ALLOWED_INTROS = new Set(['envelope', 'gift', 'seal', 'none']);
   const ALLOWED_EFFECTS = new Set(['confetti', 'snow', 'fireworks', 'sparkles', 'petals', 'lanterns', 'hearts', 'none']);
+  const GROUP_KINDS = new Set(['everyone', 'family', 'friends', 'colleagues', 'honoree']);
   const AMBIENT_EFFECTS = new Set(['snow', 'sparkles', 'petals', 'lanterns', 'hearts']);
   const prefs = window.GreetingPrefs;
 
@@ -32,6 +33,8 @@
     const parsedMsgIndex = rawMsgIndex !== null ? Number.parseInt(rawMsgIndex, 10) : 0;
     const messageIndex = Number.isInteger(parsedMsgIndex) && parsedMsgIndex >= 0 ? parsedMsgIndex : 0;
 
+    const rawGroup = params.get('g')?.trim().toLowerCase();
+
     const rawYear = params.get('year')?.trim();
     const now = new Date();
     const autoYear = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();
@@ -39,6 +42,8 @@
 
     return {
       festivalId,
+      // Tipo di gruppo destinatario; null = biglietto per una persona
+      group: GROUP_KINDS.has(rawGroup) ? rawGroup : null,
       lang: params.get('lang')?.trim().toLowerCase() || null,
       theme: params.get('theme')?.trim().toLowerCase() || 'auto',
       bg: params.get('bg')?.trim().toLowerCase() || null,
@@ -90,7 +95,7 @@
     return String(text).replaceAll('{year}', vars.year);
   }
 
-  function resolveStrings(festival, uiDict, requestedLang) {
+  function resolveStrings(festival, uiDict, requestedLang, groupKind) {
     const browserLangs = [prefs.lang, ...getBrowserLanguages()];
     const festLang = resolveLanguage([requestedLang, ...browserLangs], festival.translations);
     const uiLang = resolveLanguage([festLang, requestedLang, ...browserLangs], uiDict);
@@ -104,19 +109,22 @@
     const festEn = festival.translations?.en || {};
     const festT = festival.translations?.[festLang] || {};
 
-    const messages = Array.isArray(festT.messages) && festT.messages.length
+    const groupMessages = groupKind ? uiStrings.group?.messages?.[groupKind] : null;
+    const messages = groupMessages || (Array.isArray(festT.messages) && festT.messages.length
       ? festT.messages
       : (festT.defaultMessage
           ? [festT.defaultMessage]
           : (Array.isArray(festEn.messages) && festEn.messages.length
               ? festEn.messages
-              : [festEn.defaultMessage || '']));
+              : [festEn.defaultMessage || ''])));
 
     return {
       langCode: festLang,
       dir: festT.dir || uiStrings.dir || (RTL_LANGS.has(festLang.split('-')[0]) ? 'rtl' : 'ltr'),
       title: festT.title || festEn.title || '',
       messages,
+      // Saluto collettivo quando il gruppo non ha un nome
+      toAll: groupKind && groupKind !== 'honoree' ? uiStrings.group?.toAll || '' : '',
       toLabel: festT.toLabel ?? uiStrings.toLabel,
       fromLabel: festT.fromLabel ?? uiStrings.fromLabel,
       forRecipient: festT.forRecipient ?? uiStrings.forRecipient,
@@ -178,10 +186,10 @@
       openerTo.textContent = strings.forRecipient ? `${strings.forRecipient} ${fields.to}` : fields.to;
       openerTo.classList.remove('hidden');
     } else {
-      toEl.textContent = '';
-      toEl.classList.add('hidden');
-      openerTo.textContent = '';
-      openerTo.classList.add('hidden');
+      for (const target of [toEl, openerTo]) {
+        target.textContent = strings.toAll;
+        target.classList.toggle('hidden', !strings.toAll);
+      }
     }
 
     const fromEl = document.getElementById('card-from');
@@ -211,7 +219,7 @@
     document.getElementById('card-title').textContent = title;
     document.getElementById('opener-cta').textContent = strings.openCta;
     document.getElementById('create-own-label').textContent = strings.createOwn;
-    document.getElementById('create-own-link').href = `?mode=create&f=${encodeURIComponent(festival.id)}`;
+    document.getElementById('create-own-link').href = `?mode=create&f=${encodeURIComponent(festival.id)}${config.group ? `&g=${config.group}` : ''}`;
     updateDynamicTexts(strings, presetMessage, vars, config);
   }
 
@@ -240,7 +248,7 @@
       theme: config.theme === 'auto' ? prefs.theme : config.theme,
       labels: labelsFor(),
       onLang(lang) {
-        view.strings = resolveStrings(festival, uiDict, lang);
+        view.strings = resolveStrings(festival, uiDict, lang, config.group);
         applyTexts(view);
         setLabels(labelsFor());
       },
@@ -384,6 +392,7 @@
       document.getElementById('builder-shell').classList.remove('hidden');
       await window.GreetingBuilder.init(uiDict, {
         requestedLang: params.get('lang')?.trim().toLowerCase() || null,
+        initialGroup: params.get('g')?.trim().toLowerCase() || null,
         initialFestivalId: params.get('f')?.trim().toLowerCase() || null
       });
       document.body.classList.remove('loading');
@@ -409,7 +418,7 @@
 
     const themeName = prefs.resolveTheme(config.theme);
     const animEnabled = resolveAnimation(config.anim);
-    const strings = resolveStrings(festival, uiDict, config.lang);
+    const strings = resolveStrings(festival, uiDict, config.lang, config.group);
     const visualState = applyVisuals(festival, config, themeName, animEnabled);
 
     const view = { festival, config, strings, visualState, themeName, animEnabled, effectRunning: false };

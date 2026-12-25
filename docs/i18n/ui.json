@@ -7,6 +7,38 @@
     "errorTitle": "Festival not found",
     "errorNotFound": "We couldn't find this greeting package.",
     "createOwn": "Create your own",
+    "group": {
+      "toAll": "To all of you",
+      "chatInvite": "Open the card made for all of you 👇",
+      "chatInviteHonoree": "Here is the card from all of us 👇",
+      "messages": {
+        "everyone": [
+          "Warmest wishes to each and every one of you: may these days bring you joy and peace.",
+          "A big hug to the whole group! May there be plenty of reasons to smile together.",
+          "Wherever you are, today this wish reaches all of you. Enjoy the celebration!"
+        ],
+        "family": [
+          "To my wonderful family: thank you for being home, wherever we are.",
+          "Near or far, we are always together at heart. A big hug to you all!",
+          "May our family always find time to laugh, share, and celebrate together."
+        ],
+        "friends": [
+          "To the best friends anyone could ask for: here's to us and to our next adventures!",
+          "Life is more fun with you all. Enjoy the celebration, and see you soon!",
+          "Thank you for the laughter, the chats, and always being there. Happy celebrations, friends!"
+        ],
+        "colleagues": [
+          "Thank you all for the teamwork and the good company. Enjoy a well-deserved celebration!",
+          "Warm wishes to the whole team and your loved ones: may these be days of rest and joy.",
+          "It's a pleasure to share the journey with colleagues like you. Best wishes to everyone!"
+        ],
+        "honoree": [
+          "From all of us, a huge hug on your special day!",
+          "We all got together to tell you how much you mean to us. Enjoy every moment!",
+          "The whole group is celebrating with you today: thank you for being who you are!"
+        ]
+      }
+    },
     "builder": {
       "heading": "Create your greeting card",
       "subtitle": "Customize every detail and share a single link.",
@@ -78,7 +110,23 @@
       "loadError": "Could not load the festival catalog.",
       "uiLanguage": "Interface language",
       "uiTheme": "Interface theme",
-      "uiLangAuto": "Automatic"
+      "uiLangAuto": "Automatic",
+      "audience": "Who is it for?",
+      "audPerson": "One person",
+      "audGroup": "A group",
+      "groupKind": "Type of group",
+      "kindEveryone": "Everyone",
+      "kindFamily": "Family",
+      "kindFriends": "Friends",
+      "kindColleagues": "Colleagues",
+      "kindHonoree": "Someone we're celebrating",
+      "groupName": "Group name (optional)",
+      "groupNamePlaceholder": "e.g. The Smith family",
+      "honoreeName": "Who are you celebrating?",
+      "groupFromPlaceholder": "e.g. All of us",
+      "suggestedMessages": "Suggested messages",
+      "chatMessage": "Message for the group chat",
+      "copyMessage": "Copy message"
     }
   },
   "it": {
@@ -89,6 +137,38 @@
     "errorTitle": "Festa non trovata",
     "errorNotFound": "Impossibile trovare questo pacchetto di auguri.",
     "createOwn": "Crea il tuo",
+    "group": {
+      "toAll": "A tutti voi",
+      "chatInvite": "Aprite il biglietto pensato per tutti voi 👇",
+      "chatInviteHonoree": "Ecco il biglietto da parte di tutti noi 👇",
+      "messages": {
+        "everyone": [
+          "Un augurio di cuore a ciascuno di voi: che questi giorni vi portino gioia e serenità.",
+          "Un grande abbraccio a tutto il gruppo! Che ci siano tanti motivi per sorridere insieme.",
+          "Ovunque siate, oggi questo pensiero raggiunge tutti voi. Buona festa!"
+        ],
+        "family": [
+          "Alla mia splendida famiglia: grazie perché con voi mi sento sempre a casa.",
+          "Vicini o lontani, siamo sempre uniti nel cuore. Un grande abbraccio a tutti!",
+          "Che la nostra famiglia trovi sempre il tempo per ridere, condividere e festeggiare insieme."
+        ],
+        "friends": [
+          "Agli amici migliori che si possano desiderare: a noi e alle nostre prossime avventure!",
+          "Con voi la vita è più divertente. Buona festa a tutti, ci vediamo presto!",
+          "Grazie per le risate, le chiacchierate e per esserci sempre. Auguri, amici!"
+        ],
+        "colleagues": [
+          "Grazie a tutti per il lavoro di squadra e la bella compagnia. Godetevi una festa meritata!",
+          "Tanti auguri a tutto il team e ai vostri cari: che siano giorni di riposo e gioia.",
+          "È un piacere condividere il percorso con colleghi come voi. I migliori auguri a tutti!"
+        ],
+        "honoree": [
+          "Da tutti noi, un abbraccio enorme nel tuo giorno speciale!",
+          "Ci siamo riuniti per dirti quanto sei importante per noi. Goditi ogni momento!",
+          "Oggi tutto il gruppo festeggia con te: grazie di essere come sei!"
+        ]
+      }
+    },
     "builder": {
       "heading": "Crea il tuo biglietto d'auguri",
       "subtitle": "Personalizza ogni dettaglio e condividi un unico link.",
@@ -160,7 +240,23 @@
       "loadError": "Impossibile caricare il catalogo delle feste.",
       "uiLanguage": "Lingua dell'interfaccia",
       "uiTheme": "Tema dell'interfaccia",
-      "uiLangAuto": "Automatica"
+      "uiLangAuto": "Automatica",
+      "audience": "A chi è rivolto?",
+      "audPerson": "Una persona",
+      "audGroup": "Un gruppo",
+      "groupKind": "Tipo di gruppo",
+      "kindEveryone": "Tutti",
+      "kindFamily": "Famiglia",
+      "kindFriends": "Amici",
+      "kindColleagues": "Colleghi",
+      "kindHonoree": "Una persona da festeggiare",
+      "groupName": "Nome del gruppo (opzionale)",
+      "groupNamePlaceholder": "es. Famiglia Rossi",
+      "honoreeName": "Chi festeggiate?",
+      "groupFromPlaceholder": "es. Tutti noi",
+      "suggestedMessages": "Frasi suggerite",
+      "chatMessage": "Messaggio per la chat di gruppo",
+      "copyMessage": "Copia messaggio"
     }
   },
   "es": {
@@ -171,6 +267,38 @@
     "errorTitle": "Fiesta no encontrada",
     "errorNotFound": "No se pudo encontrar este paquete de felicitación.",
     "createOwn": "Crea el tuyo",
+    "group": {
+      "toAll": "Para todos vosotros",
+      "chatInvite": "Abrid la tarjeta pensada para todos vosotros 👇",
+      "chatInviteHonoree": "Aquí está la tarjeta de parte de todos 👇",
+      "messages": {
+        "everyone": [
+          "Mis mejores deseos para cada uno de vosotros: que estos días os traigan alegría y paz.",
+          "¡Un gran abrazo para todo el grupo! Que no falten motivos para sonreír juntos.",
+          "Estéis donde estéis, hoy este deseo os llega a todos. ¡Feliz celebración!"
+        ],
+        "family": [
+          "A mi maravillosa familia: gracias por ser siempre mi hogar.",
+          "Cerca o lejos, siempre estamos unidos de corazón. ¡Un gran abrazo a todos!",
+          "Que nuestra familia siempre encuentre tiempo para reír, compartir y celebrar unida."
+        ],
+        "friends": [
+          "A los mejores amigos del mundo: ¡por nosotros y por nuestras próximas aventuras!",
+          "Con vosotros la vida es más divertida. ¡Feliz celebración y hasta pronto!",
+          "Gracias por las risas, las charlas y por estar siempre ahí. ¡Felicidades, amigos!"
+        ],
+        "colleagues": [
+          "Gracias a todos por el trabajo en equipo y la buena compañía. ¡Disfrutad de una celebración merecida!",
+          "Muchas felicidades a todo el equipo y a vuestros seres queridos: que sean días de descanso y alegría.",
+          "Es un placer compartir el camino con compañeros como vosotros. ¡Mis mejores deseos para todos!"
+        ],
+        "honoree": [
+          "De parte de todos nosotros, ¡un abrazo enorme en tu día especial!",
+          "Nos hemos reunido para decirte cuánto significas para nosotros. ¡Disfruta de cada momento!",
+          "Hoy todo el grupo celebra contigo: ¡gracias por ser como eres!"
+        ]
+      }
+    },
     "builder": {
       "heading": "Crea tu tarjeta",
       "subtitle": "Personaliza cada detalle y comparte un solo enlace.",
@@ -242,7 +370,23 @@
       "loadError": "No se pudo cargar el catálogo de fiestas.",
       "uiLanguage": "Idioma de la interfaz",
       "uiTheme": "Tema de la interfaz",
-      "uiLangAuto": "Automático"
+      "uiLangAuto": "Automático",
+      "audience": "¿Para quién es?",
+      "audPerson": "Una persona",
+      "audGroup": "Un grupo",
+      "groupKind": "Tipo de grupo",
+      "kindEveryone": "Todos",
+      "kindFamily": "Familia",
+      "kindFriends": "Amigos",
+      "kindColleagues": "Compañeros de trabajo",
+      "kindHonoree": "Alguien a quien celebramos",
+      "groupName": "Nombre del grupo (opcional)",
+      "groupNamePlaceholder": "ej. Familia García",
+      "honoreeName": "¿A quién celebráis?",
+      "groupFromPlaceholder": "ej. Todos nosotros",
+      "suggestedMessages": "Mensajes sugeridos",
+      "chatMessage": "Mensaje para el chat de grupo",
+      "copyMessage": "Copiar mensaje"
     }
   },
   "fr": {
@@ -253,6 +397,38 @@
     "errorTitle": "Fête introuvable",
     "errorNotFound": "Impossible de trouver ce modèle de vœux.",
     "createOwn": "Créer la vôtre",
+    "group": {
+      "toAll": "À vous tous",
+      "chatInvite": "Ouvrez la carte pensée pour vous tous 👇",
+      "chatInviteHonoree": "Voici la carte de notre part à tous 👇",
+      "messages": {
+        "everyone": [
+          "Mes vœux les plus chaleureux à chacun de vous : que ces jours vous apportent joie et sérénité.",
+          "Une grosse accolade à tout le groupe ! Que les occasions de sourire ensemble soient nombreuses.",
+          "Où que vous soyez, cette pensée est pour vous tous aujourd'hui. Bonne fête !"
+        ],
+        "family": [
+          "À ma merveilleuse famille : merci d'être mon foyer, où que nous soyons.",
+          "Proches ou éloignés, nous sommes toujours unis par le cœur. Je vous embrasse tous !",
+          "Que notre famille trouve toujours le temps de rire, de partager et de faire la fête ensemble."
+        ],
+        "friends": [
+          "Aux meilleurs amis du monde : à nous et à nos prochaines aventures !",
+          "La vie est plus drôle avec vous. Bonne fête à tous et à très vite !",
+          "Merci pour les rires, les discussions et votre présence. Bonne fête, les amis !"
+        ],
+        "colleagues": [
+          "Merci à tous pour le travail d'équipe et la bonne ambiance. Profitez d'une fête bien méritée !",
+          "Meilleurs vœux à toute l'équipe et à vos proches : que ce soient des jours de repos et de joie.",
+          "C'est un plaisir de partager ce chemin avec des collègues comme vous. Meilleurs vœux à tous !"
+        ],
+        "honoree": [
+          "De notre part à tous, une énorme accolade pour ce jour spécial !",
+          "Nous nous sommes réunis pour te dire combien tu comptes pour nous. Profite de chaque instant !",
+          "Aujourd'hui, tout le groupe fait la fête avec toi : merci d'être comme tu es !"
+        ]
+      }
+    },
     "builder": {
       "heading": "Créez votre carte de vœux",
       "subtitle": "Personnalisez chaque détail et partagez un simple lien.",
@@ -324,7 +500,23 @@
       "loadError": "Impossible de charger le catalogue des fêtes.",
       "uiLanguage": "Langue de l'interface",
       "uiTheme": "Thème de l'interface",
-      "uiLangAuto": "Automatique"
+      "uiLangAuto": "Automatique",
+      "audience": "À qui s'adresse-t-elle ?",
+      "audPerson": "Une personne",
+      "audGroup": "Un groupe",
+      "groupKind": "Type de groupe",
+      "kindEveryone": "Tout le monde",
+      "kindFamily": "Famille",
+      "kindFriends": "Amis",
+      "kindColleagues": "Collègues",
+      "kindHonoree": "Une personne à fêter",
+      "groupName": "Nom du groupe (facultatif)",
+      "groupNamePlaceholder": "ex. Famille Martin",
+      "honoreeName": "Qui fêtez-vous ?",
+      "groupFromPlaceholder": "ex. Nous tous",
+      "suggestedMessages": "Messages suggérés",
+      "chatMessage": "Message pour la discussion de groupe",
+      "copyMessage": "Copier le message"
     }
   },
   "de": {
@@ -335,6 +527,38 @@
     "errorTitle": "Fest nicht gefunden",
     "errorNotFound": "Dieses Grußpaket wurde nicht gefunden.",
     "createOwn": "Eigene erstellen",
+    "group": {
+      "toAll": "Für euch alle",
+      "chatInvite": "Öffnet die Karte, die für euch alle gemacht ist 👇",
+      "chatInviteHonoree": "Hier ist die Karte von uns allen 👇",
+      "messages": {
+        "everyone": [
+          "Herzliche Grüße an jeden Einzelnen von euch: Mögen diese Tage euch Freude und Ruhe bringen.",
+          "Eine dicke Umarmung an die ganze Gruppe! Auf viele Gründe, gemeinsam zu lachen.",
+          "Wo auch immer ihr seid: Heute erreicht dieser Gruß euch alle. Feiert schön!"
+        ],
+        "family": [
+          "An meine wunderbare Familie: Danke, dass ihr mein Zuhause seid.",
+          "Ob nah oder fern, im Herzen sind wir immer zusammen. Fühlt euch alle umarmt!",
+          "Möge unsere Familie immer Zeit finden, gemeinsam zu lachen, zu teilen und zu feiern."
+        ],
+        "friends": [
+          "An die besten Freunde der Welt: auf uns und unsere nächsten Abenteuer!",
+          "Mit euch macht das Leben mehr Spaß. Feiert schön und bis bald!",
+          "Danke für das Lachen, die Gespräche und dafür, dass ihr immer da seid. Alles Liebe, Freunde!"
+        ],
+        "colleagues": [
+          "Danke euch allen für die Zusammenarbeit und die gute Gesellschaft. Genießt das verdiente Fest!",
+          "Alles Gute an das ganze Team und eure Lieben: auf Tage voller Erholung und Freude.",
+          "Es ist schön, den Weg mit Menschen wie euch zu teilen. Die besten Wünsche an alle!"
+        ],
+        "honoree": [
+          "Von uns allen eine riesige Umarmung zu deinem besonderen Tag!",
+          "Wir haben uns zusammengetan, um dir zu sagen, wie viel du uns bedeutest. Genieße jeden Moment!",
+          "Heute feiert die ganze Gruppe mit dir: Danke, dass du so bist, wie du bist!"
+        ]
+      }
+    },
     "builder": {
       "heading": "Grußkarte erstellen",
       "subtitle": "Passe jedes Detail an und teile einen einzigen Link.",
@@ -406,7 +630,23 @@
       "loadError": "Katalog konnte nicht geladen werden.",
       "uiLanguage": "Sprache der Oberfläche",
       "uiTheme": "Design der Oberfläche",
-      "uiLangAuto": "Automatisch"
+      "uiLangAuto": "Automatisch",
+      "audience": "Für wen ist die Karte?",
+      "audPerson": "Eine Person",
+      "audGroup": "Eine Gruppe",
+      "groupKind": "Art der Gruppe",
+      "kindEveryone": "Alle",
+      "kindFamily": "Familie",
+      "kindFriends": "Freunde",
+      "kindColleagues": "Kollegium",
+      "kindHonoree": "Jemand, den wir feiern",
+      "groupName": "Name der Gruppe (optional)",
+      "groupNamePlaceholder": "z. B. Familie Müller",
+      "honoreeName": "Wen feiert ihr?",
+      "groupFromPlaceholder": "z. B. Wir alle",
+      "suggestedMessages": "Vorgeschlagene Texte",
+      "chatMessage": "Nachricht für den Gruppenchat",
+      "copyMessage": "Nachricht kopieren"
     }
   },
   "pt": {
@@ -417,6 +657,38 @@
     "errorTitle": "Festa não encontrada",
     "errorNotFound": "Não foi possível encontrar este pacote.",
     "createOwn": "Crie o seu",
+    "group": {
+      "toAll": "Para todos vocês",
+      "chatInvite": "Abram o cartão feito para todos vocês 👇",
+      "chatInviteHonoree": "Aqui está o cartão de todos nós 👇",
+      "messages": {
+        "everyone": [
+          "Os melhores votos a cada um de vocês: que estes dias tragam alegria e paz.",
+          "Um grande abraço a todo o grupo! Que não faltem motivos para sorrirmos juntos.",
+          "Onde quer que estejam, hoje este carinho chega a todos vocês. Boa celebração!"
+        ],
+        "family": [
+          "À minha família maravilhosa: com vocês sinto-me sempre em casa.",
+          "Perto ou longe, estamos sempre unidos no coração. Um grande abraço a todos!",
+          "Que a nossa família encontre sempre tempo para rir, partilhar e celebrar em conjunto."
+        ],
+        "friends": [
+          "Aos melhores amigos do mundo: a nós e às nossas próximas aventuras!",
+          "Com vocês a vida é mais divertida. Boa celebração e até breve!",
+          "Pelas risadas, pelas conversas e por estarem sempre presentes: um grande abraço, amigos!"
+        ],
+        "colleagues": [
+          "Agradeço a todos o trabalho em equipe e a boa companhia. Aproveitem uma celebração merecida!",
+          "Muitas felicidades a toda a equipe e aos seus entes queridos: que sejam dias de descanso e alegria.",
+          "É um prazer partilhar o caminho com colegas como vocês. Os melhores votos a todos!"
+        ],
+        "honoree": [
+          "De todos nós, um abraço enorme no seu dia especial!",
+          "Juntamo-nos para dizer o quanto você é importante para nós. Aproveite cada momento!",
+          "Hoje todo o grupo celebra com você: que bom que você é assim!"
+        ]
+      }
+    },
     "builder": {
       "heading": "Crie o seu cartão",
       "subtitle": "Personalize cada detalhe e partilhe um único link.",
@@ -488,7 +760,23 @@
       "loadError": "Não foi possível carregar o catálogo.",
       "uiLanguage": "Idioma da interface",
       "uiTheme": "Tema da interface",
-      "uiLangAuto": "Automático"
+      "uiLangAuto": "Automático",
+      "audience": "Para quem é?",
+      "audPerson": "Uma pessoa",
+      "audGroup": "Um grupo",
+      "groupKind": "Tipo de grupo",
+      "kindEveryone": "Todos",
+      "kindFamily": "Família",
+      "kindFriends": "Amigos",
+      "kindColleagues": "Colegas",
+      "kindHonoree": "Alguém que celebramos",
+      "groupName": "Nome do grupo (opcional)",
+      "groupNamePlaceholder": "ex. Família Silva",
+      "honoreeName": "Quem estão celebrando?",
+      "groupFromPlaceholder": "ex. Todos nós",
+      "suggestedMessages": "Mensagens sugeridas",
+      "chatMessage": "Mensagem para o chat do grupo",
+      "copyMessage": "Copiar mensagem"
     }
   },
   "uk": {
@@ -499,6 +787,38 @@
     "errorTitle": "Свято не знайдено",
     "errorNotFound": "Не вдалося знайти цей пакет привітань.",
     "createOwn": "Створити свою",
+    "group": {
+      "toAll": "Для всіх вас",
+      "chatInvite": "Відкрийте листівку, створену для всіх вас 👇",
+      "chatInviteHonoree": "Ось листівка від усіх нас 👇",
+      "messages": {
+        "everyone": [
+          "Щирі вітання кожному з вас: нехай ці дні принесуть радість і спокій.",
+          "Міцно обіймаю всю групу! Нехай буде багато приводів усміхатися разом.",
+          "Де б ви не були, сьогодні це вітання для всіх вас. Гарного свята!"
+        ],
+        "family": [
+          "Моїй чудовій родині: дякую, що з вами я завжди вдома.",
+          "Поруч чи далеко, ми завжди разом серцем. Міцно обіймаю всіх!",
+          "Нехай наша родина завжди має час сміятися, ділитися й святкувати разом."
+        ],
+        "friends": [
+          "Найкращим друзям у світі: за нас і за наші нові пригоди!",
+          "З вами життя веселіше. Гарного всім свята й до зустрічі!",
+          "Дякую за сміх, розмови й за те, що ви завжди поруч. Вітаю, друзі!"
+        ],
+        "colleagues": [
+          "Дякую всім за командну роботу й гарну компанію. Насолоджуйтеся заслуженим святом!",
+          "Вітання всій команді та вашим близьким: нехай це будуть дні відпочинку й радості.",
+          "Приємно йти цим шляхом із такими колегами, як ви. Найкращі побажання всім!"
+        ],
+        "honoree": [
+          "Від усіх нас — величезні обійми у твій особливий день!",
+          "Ми зібралися, щоб сказати, як багато ти для нас значиш. Насолоджуйся кожною миттю!",
+          "Сьогодні вся група святкує з тобою: дякуємо, що ти є!"
+        ]
+      }
+    },
     "builder": {
       "heading": "Створіть листівку",
       "subtitle": "Налаштуйте деталі та поділіться одним посиланням.",
@@ -570,7 +890,23 @@
       "loadError": "Не вдалося завантажити каталог свят.",
       "uiLanguage": "Мова інтерфейсу",
       "uiTheme": "Тема інтерфейсу",
-      "uiLangAuto": "Автоматично"
+      "uiLangAuto": "Автоматично",
+      "audience": "Для кого листівка?",
+      "audPerson": "Одна людина",
+      "audGroup": "Група",
+      "groupKind": "Тип групи",
+      "kindEveryone": "Усі",
+      "kindFamily": "Родина",
+      "kindFriends": "Друзі",
+      "kindColleagues": "Колеги",
+      "kindHonoree": "Людина, яку вітаємо",
+      "groupName": "Назва групи (необов'язково)",
+      "groupNamePlaceholder": "напр. Родина Шевченків",
+      "honoreeName": "Кого ви вітаєте?",
+      "groupFromPlaceholder": "напр. Усі ми",
+      "suggestedMessages": "Запропоновані побажання",
+      "chatMessage": "Повідомлення для групового чату",
+      "copyMessage": "Копіювати повідомлення"
     }
   },
   "ar": {
@@ -582,6 +918,38 @@
     "errorTitle": "لم يتم العثور على المناسبة",
     "errorNotFound": "تعذر العثور على حزمة التهنئة المطلوبة.",
     "createOwn": "اصنع بطاقتك",
+    "group": {
+      "toAll": "إليكم جميعًا",
+      "chatInvite": "افتحوا البطاقة المعدّة لكم جميعًا 👇",
+      "chatInviteHonoree": "إليكم البطاقة منّا جميعًا 👇",
+      "messages": {
+        "everyone": [
+          "أطيب التمنيات لكل واحد منكم: عسى أن تحمل لكم هذه الأيام الفرح والسكينة.",
+          "تحية حارة لكل أفراد المجموعة! أتمنى أن تكثر الأسباب التي تجعلنا نبتسم معًا.",
+          "أينما كنتم، تصلكم اليوم هذه التهنئة جميعًا. احتفالًا سعيدًا!"
+        ],
+        "family": [
+          "إلى عائلتي الرائعة: شكرًا لأنكم بيتي أينما كنا.",
+          "قريبين كنا أم بعيدين، تبقى قلوبنا معًا دائمًا. محبتي لكم جميعًا!",
+          "أتمنى أن تجد عائلتنا دائمًا وقتًا للضحك والمشاركة والاحتفال معًا."
+        ],
+        "friends": [
+          "إلى أفضل الأصدقاء في العالم: لنا ولمغامراتنا القادمة!",
+          "الحياة أجمل معكم. احتفالًا سعيدًا للجميع وإلى لقاء قريب!",
+          "شكرًا على الضحكات والأحاديث وعلى وجودكم الدائم. أجمل التهاني يا أصدقائي!"
+        ],
+        "colleagues": [
+          "شكرًا لكم جميعًا على روح الفريق والصحبة الطيبة. استمتعوا باحتفال تستحقونه!",
+          "أجمل التهاني لكل الفريق ولأحبائكم: أتمنى لكم أيامًا من الراحة والفرح.",
+          "يسعدني أن أشارك الطريق مع زملاء مثلكم. أطيب التمنيات للجميع!"
+        ],
+        "honoree": [
+          "منّا جميعًا، أحرّ التهاني في هذا اليوم المميز!",
+          "اجتمعنا لنعبّر عن مكانتك الكبيرة في قلوبنا. نتمنى لك يومًا رائعًا!",
+          "اليوم تحتفل المجموعة كلها معك: شكرًا على وجودك بيننا!"
+        ]
+      }
+    },
     "builder": {
       "heading": "اصنع بطاقة التهنئة الخاصة بك",
       "subtitle": "خصّص كل التفاصيل وشارك رابطاً واحداً فقط.",
@@ -653,7 +1021,23 @@
       "loadError": "تعذر تحميل قائمة المناسبات.",
       "uiLanguage": "لغة الواجهة",
       "uiTheme": "مظهر الواجهة",
-      "uiLangAuto": "تلقائي"
+      "uiLangAuto": "تلقائي",
+      "audience": "لمن هذه البطاقة؟",
+      "audPerson": "شخص واحد",
+      "audGroup": "مجموعة",
+      "groupKind": "نوع المجموعة",
+      "kindEveryone": "الجميع",
+      "kindFamily": "العائلة",
+      "kindFriends": "الأصدقاء",
+      "kindColleagues": "زملاء العمل",
+      "kindHonoree": "شخص نحتفل به",
+      "groupName": "اسم المجموعة (اختياري)",
+      "groupNamePlaceholder": "مثال: عائلة أحمد",
+      "honoreeName": "بمن تحتفلون؟",
+      "groupFromPlaceholder": "مثال: جميعنا",
+      "suggestedMessages": "رسائل مقترحة",
+      "chatMessage": "رسالة لمحادثة المجموعة",
+      "copyMessage": "نسخ الرسالة"
     }
   },
   "hi": {
@@ -664,6 +1048,38 @@
     "errorTitle": "उत्सव नहीं मिला",
     "errorNotFound": "यह शुभकामना पैकेज नहीं मिला।",
     "createOwn": "अपना बनाएँ",
+    "group": {
+      "toAll": "आप सभी के लिए",
+      "chatInvite": "आप सभी के लिए बना यह कार्ड खोलें 👇",
+      "chatInviteHonoree": "हम सबकी ओर से यह कार्ड 👇",
+      "messages": {
+        "everyone": [
+          "आप में से हर एक को हार्दिक शुभकामनाएँ: ये दिन आपके लिए खुशी और शांति लाएँ।",
+          "पूरे समूह को ढेर सारा प्यार! साथ मुस्कुराने के मौके हमेशा मिलते रहें।",
+          "आप जहाँ भी हों, आज यह शुभकामना आप सभी के लिए है। जश्न का आनंद लें!"
+        ],
+        "family": [
+          "मेरे प्यारे परिवार को: हर जगह घर जैसा एहसास देने के लिए धन्यवाद।",
+          "पास हों या दूर, हम दिल से हमेशा साथ हैं। आप सभी को ढेर सारा प्यार!",
+          "हमारे परिवार को साथ हँसने, बाँटने और जश्न मनाने का समय हमेशा मिलता रहे।"
+        ],
+        "friends": [
+          "दुनिया के सबसे अच्छे दोस्तों को: हमारी दोस्ती और अगले रोमांच के नाम!",
+          "आप सबके साथ ज़िंदगी और मज़ेदार है। जश्न मनाएँ, जल्द मिलते हैं!",
+          "हँसी, बातों और हमेशा साथ रहने के लिए धन्यवाद। शुभकामनाएँ, दोस्तों!"
+        ],
+        "colleagues": [
+          "टीमवर्क और अच्छे साथ के लिए आप सभी का धन्यवाद। इस जश्न का भरपूर आनंद लें!",
+          "पूरी टीम और आपके प्रियजनों को शुभकामनाएँ: ये दिन आराम और खुशी से भरे हों।",
+          "आप जैसे सहकर्मियों के साथ काम करना खुशी की बात है। सभी को शुभकामनाएँ!"
+        ],
+        "honoree": [
+          "इस खास दिन पर हम सबकी ओर से ढेर सारा प्यार!",
+          "हम सब मिलकर कहना चाहते हैं कि आप हमारे लिए कितने खास हैं। हर पल का आनंद लें!",
+          "आज पूरा समूह आपके साथ जश्न मना रहा है: आप जैसे हैं, उसके लिए धन्यवाद!"
+        ]
+      }
+    },
     "builder": {
       "heading": "अपना शुभकामना कार्ड बनाएँ",
       "subtitle": "हर विवरण चुनें और बस एक लिंक साझा करें।",
@@ -735,7 +1151,23 @@
       "loadError": "उत्सव सूची लोड नहीं हो सकी।",
       "uiLanguage": "इंटरफ़ेस की भाषा",
       "uiTheme": "इंटरफ़ेस की थीम",
-      "uiLangAuto": "स्वचालित"
+      "uiLangAuto": "स्वचालित",
+      "audience": "यह किसके लिए है?",
+      "audPerson": "एक व्यक्ति",
+      "audGroup": "एक समूह",
+      "groupKind": "समूह का प्रकार",
+      "kindEveryone": "सभी",
+      "kindFamily": "परिवार",
+      "kindFriends": "दोस्त",
+      "kindColleagues": "सहकर्मी",
+      "kindHonoree": "जिनका जश्न मना रहे हैं",
+      "groupName": "समूह का नाम (वैकल्पिक)",
+      "groupNamePlaceholder": "जैसे शर्मा परिवार",
+      "honoreeName": "आप किसका जश्न मना रहे हैं?",
+      "groupFromPlaceholder": "जैसे हम सब",
+      "suggestedMessages": "सुझाए गए संदेश",
+      "chatMessage": "ग्रुप चैट के लिए संदेश",
+      "copyMessage": "संदेश कॉपी करें"
     }
   },
   "ja": {
@@ -746,6 +1178,38 @@
     "errorTitle": "お祝いが見つかりません",
     "errorNotFound": "このメッセージパッケージは見つかりませんでした。",
     "createOwn": "自分も作る",
+    "group": {
+      "toAll": "みなさんへ",
+      "chatInvite": "みなさんへのカードを開いてください 👇",
+      "chatInviteHonoree": "みんなからのカードです 👇",
+      "messages": {
+        "everyone": [
+          "みなさん一人ひとりに、喜びと安らぎに満ちた日々が訪れますように。",
+          "グループのみんなへ、心を込めて。一緒に笑える日がたくさんありますように。",
+          "どこにいても、今日はこの気持ちがみなさんに届きますように。楽しいひとときを！"
+        ],
+        "family": [
+          "大切な家族へ。いつも帰る場所でいてくれてありがとう。",
+          "近くにいても離れていても、心はいつも一緒です。みんなに感謝を込めて。",
+          "これからも家族みんなで笑い、分かち合い、お祝いできますように。"
+        ],
+        "friends": [
+          "最高の友だちへ。私たちと次の冒険に乾杯！",
+          "みんながいるから毎日が楽しい。素敵な時間を過ごしてね。また会おう！",
+          "たくさんの笑顔とおしゃべり、いつもそばにいてくれてありがとう！"
+        ],
+        "colleagues": [
+          "いつものチームワークと楽しい時間に感謝します。どうぞゆっくりお楽しみください。",
+          "チームのみなさんとご家族へ。安らぎと喜びに満ちた日々になりますように。",
+          "みなさんと一緒に歩めることをうれしく思います。心からの願いを込めて。"
+        ],
+        "honoree": [
+          "特別な日に、みんなから心を込めて贈ります！",
+          "あなたがどれほど大切な存在か伝えたくて、みんなで集まりました。素敵な一日を！",
+          "今日はみんなで一緒にお祝いします。いつもありがとう！"
+        ]
+      }
+    },
     "builder": {
       "heading": "グリーティングカードを作成",
       "subtitle": "自由にカスタマイズしてリンクを1つ送るだけ。",
@@ -817,7 +1281,23 @@
       "loadError": "カタログを読み込めませんでした。",
       "uiLanguage": "表示言語",
       "uiTheme": "表示テーマ",
-      "uiLangAuto": "自動"
+      "uiLangAuto": "自動",
+      "audience": "誰に贈りますか？",
+      "audPerson": "1人",
+      "audGroup": "グループ",
+      "groupKind": "グループの種類",
+      "kindEveryone": "みんな",
+      "kindFamily": "家族",
+      "kindFriends": "友だち",
+      "kindColleagues": "職場の仲間",
+      "kindHonoree": "お祝いする人",
+      "groupName": "グループ名（任意）",
+      "groupNamePlaceholder": "例：山田家",
+      "honoreeName": "誰をお祝いしますか？",
+      "groupFromPlaceholder": "例：みんなより",
+      "suggestedMessages": "おすすめメッセージ",
+      "chatMessage": "グループチャット用メッセージ",
+      "copyMessage": "メッセージをコピー"
     }
   },
   "zh": {
@@ -828,6 +1308,38 @@
     "errorTitle": "未找到节日",
     "errorNotFound": "无法加载该祝福包。",
     "createOwn": "制作我的卡片",
+    "group": {
+      "toAll": "致大家",
+      "chatInvite": "打开这张送给大家的贺卡 👇",
+      "chatInviteHonoree": "这是我们大家一起送上的贺卡 👇",
+      "messages": {
+        "everyone": [
+          "向你们每一位送上最温暖的祝福：愿这些日子带来喜悦与安宁。",
+          "给全群一个大大的拥抱！愿我们总有一起欢笑的理由。",
+          "无论身在何处，今天这份祝福都送给大家。节日愉快！"
+        ],
+        "family": [
+          "致我最亲爱的家人：谢谢你们，有你们的地方就是家。",
+          "无论远近，我们的心永远在一起。拥抱每一位家人！",
+          "愿我们一家人总有时间一起欢笑、分享和庆祝。"
+        ],
+        "friends": [
+          "致世界上最好的朋友们：为我们，也为下一次冒险干杯！",
+          "有你们，生活更有趣。祝大家玩得开心，很快再见！",
+          "谢谢你们的欢笑、陪伴和一直都在。祝福你们，朋友们！"
+        ],
+        "colleagues": [
+          "感谢大家的团队合作与陪伴。好好享受这个应得的节日吧！",
+          "祝全体团队成员和家人：愿这些日子充满休憩与欢乐。",
+          "很高兴能与你们这样的同事同行。祝福大家！"
+        ],
+        "honoree": [
+          "在这个特别的日子，我们大家送你一个大大的拥抱！",
+          "我们聚在一起，想告诉你：你对我们非常重要。享受每一刻吧！",
+          "今天全群和你一起庆祝：谢谢你，做这样的你！"
+        ]
+      }
+    },
     "builder": {
       "heading": "制作你的祝福贺卡",
       "subtitle": "自由定制样式，只需分享一条链接。",
@@ -899,7 +1411,23 @@
       "loadError": "无法加载节日目录。",
       "uiLanguage": "界面语言",
       "uiTheme": "界面主题",
-      "uiLangAuto": "自动"
+      "uiLangAuto": "自动",
+      "audience": "送给谁？",
+      "audPerson": "一个人",
+      "audGroup": "一个群组",
+      "groupKind": "群组类型",
+      "kindEveryone": "所有人",
+      "kindFamily": "家人",
+      "kindFriends": "朋友",
+      "kindColleagues": "同事",
+      "kindHonoree": "我们要祝贺的人",
+      "groupName": "群组名称（可选）",
+      "groupNamePlaceholder": "例如：王家大家庭",
+      "honoreeName": "你们要祝贺谁？",
+      "groupFromPlaceholder": "例如：我们大家",
+      "suggestedMessages": "推荐祝福语",
+      "chatMessage": "群聊消息",
+      "copyMessage": "复制消息"
     }
   }
 }

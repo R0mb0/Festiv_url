@@ -132,6 +132,25 @@
             <h2 id="b-sec-message" class="b-section-title">Message</h2>
 
             <div class="b-field">
+              <span id="b-lbl-audience" class="b-label">Who is it for?</span>
+              <div class="preview-modes audience-modes" role="group" aria-labelledby="b-lbl-audience">
+                <button id="b-aud-person" class="b-chip is-active" type="button" aria-pressed="true">One person</button>
+                <button id="b-aud-group" class="b-chip" type="button" aria-pressed="false">A group</button>
+              </div>
+            </div>
+
+            <div id="b-group-kind-field" class="b-field hidden">
+              <label for="b-group-kind" id="b-lbl-group-kind">Type of group</label>
+              <select id="b-group-kind">
+                <option value="everyone">Everyone</option>
+                <option value="family">Family</option>
+                <option value="friends">Friends</option>
+                <option value="colleagues">Colleagues</option>
+                <option value="honoree">Someone we're celebrating</option>
+              </select>
+            </div>
+
+            <div class="b-field">
               <label for="b-category" id="b-lbl-category">Category</label>
               <select id="b-category">
                 <option value="all" id="b-opt-cat-all">All categories</option>
@@ -171,6 +190,8 @@
             <div class="b-field">
               <label for="b-preset" id="b-lbl-preset">Preset message</label>
               <select id="b-preset"></select>
+              <!-- Frasi suggerite per i gruppi, leggibili per intero -->
+              <div id="b-suggestions" class="b-suggestions hidden" role="group" aria-labelledby="b-lbl-preset"></div>
             </div>
 
             <div class="b-field">
@@ -267,6 +288,16 @@
 
         <div class="preview-frame-wrap">
           <iframe id="b-preview-frame" class="preview-frame" title="Greeting card preview"></iframe>
+        </div>
+
+        <!-- Messaggio pronto da incollare nella chat di gruppo -->
+        <div id="b-chat-box" class="share-box hidden">
+          <label for="b-chat-output" id="b-lbl-chat" class="share-label">Message for the group chat</label>
+          <textarea id="b-chat-output" class="chat-output" rows="8" readonly></textarea>
+          <div class="share-actions">
+            <button id="b-copy-chat-btn" class="b-btn b-btn-primary" type="button">Copy message</button>
+            <a id="b-whatsapp-link" class="b-btn b-btn-secondary" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
         </div>
 
         <div class="share-box">

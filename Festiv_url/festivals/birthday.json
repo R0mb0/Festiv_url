@@ -3,6 +3,7 @@
   "id": "birthday",
   "icon": "🎂",
   "defaults": {
+    "group": "honoree",
     "intro": "gift",
     "font": "sans",
     "effect": "confetti",

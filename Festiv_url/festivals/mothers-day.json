@@ -3,6 +3,7 @@
   "id": "mothers-day",
   "icon": "💐",
   "defaults": {
+    "group": "honoree",
     "intro": "gift",
     "font": "handwriting",
     "effect": "confetti",
